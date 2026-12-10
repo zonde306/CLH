@@ -981,7 +981,7 @@ function queuePhaseLabel(item) {
   return item.state === 'active' ? (table[phase] || scope || '资源') : scope || '资源';
 }
 function queueStatusText(item) {
-  if (item.status === 'done') return item.state === 'partial' ? '已完成（部分缺失）' : '已完成';
+  if (item.status === 'done') return item.error ? '已完成（有警告）' : '已完成';
   if (item.status === 'failed') return '失败' + (item.error ? '：' + item.error : '');
   if (item.status === 'active') {
     const total = item.targets ?? 0, done = item.checked ?? 0;
