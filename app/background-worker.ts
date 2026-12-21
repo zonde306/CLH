@@ -47,9 +47,9 @@ async function handle(message) {
     const factory = message.discovery ? adapter.createDiscoveryService : adapter.createService;
     services.set(key, factory({ root, origin, fetchResource: proxyFetch ? fetchResource : fetchModuleResource }));
   }
-  const response = await services.get(key).handle(new Request(message.url, {
-    method: message.method, headers: message.headers, body: message.body,
-  }));
+  const init: any = { method: message.method, headers: message.headers };
+  if (!['GET', 'HEAD'].includes(String(message.method).toUpperCase())) init.body = message.body;
+  const response = await services.get(key).handle(new Request(message.url, init));
   return response ? { status: response.status, headers: [...response.headers], body: Buffer.from(await response.arrayBuffer()) } : null;
 }
 process.on('message', async (message: any) => {

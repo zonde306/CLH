@@ -40,7 +40,7 @@ function buildCatalog(manifests,captured=[],metadata: any={},master: any=null){
     if(card&&master){
       const links=sub?master.mSubunitOpenNovels.filter(row=>row.subunit_id===card.id):[...master.mLayerOpenNovels.filter(row=>row.layer_id===card.id),...master.mUnitLovePointOpenNovels.filter(row=>row.unit_id===card.unit_id&&String(unit?.default_layer_id)===id)];
       for(const link of links){const novel=novels.get(link.novel_id),name=scriptByCode.get(novel?.novel_script_id);if(name)stories.add(name);}
-      const words=sub?master.mSubunitWords.filter(row=>row.subunit_id===card.id):master.mUnitWords.filter(row=>row.unit_id===card.unit_id&&(!row.layer_id||row.layer_id===card.id));
+      const words=sub?master.mSubunitWords.filter(row=>row.subunit_id===card.id):master.mUnitWords.filter(row=>row.unit_id===card.unit_id&&(row.layer_id?String(row.layer_id)===id:String(unit?.default_layer_id)===id));
       for(const word of words){const file='notinit/voice/master/'+prefix+'unit_words/'+word.sound_asset+'.dmm';if(assets[file])voices.add(file);}
     }
     for(const name of stories){const code=path.posix.basename(name,'.dmm'),novel=[...novels.values()].find(n=>n.novel_script_id===code);
