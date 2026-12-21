@@ -1,8 +1,9 @@
-"""Only the game's original UI sprites are written to the user's local library."""
+"""Export original UI sprite metadata; the browser cuts and tints the frames."""
 import hashlib
 import io
 import json
-from images import sprite_image, stretchable_sprite
+from UnityPy.export import SpriteHelper  # type: ignore
+from UnityPy.enums import SpritePackingRotation  # type: ignore
 
 SPRITES = {
     'message': 'message_bg', 'messageAdd': 'message_bg_add', 'fullMessage': 'message_bg_all',
@@ -17,26 +18,63 @@ SPRITES = {
     'minus': 'btn_minus_s', 'plus': 'btn_add_s', 'sound': 'btn_mute_off', 'soundOff': 'btn_mute_on', 'help': 'btn_help', 'slider': 'btn_slider',
 }
 
+ROTATIONS = {
+    SpritePackingRotation.kSPRFlipHorizontal: 'flipH',
+    SpritePackingRotation.kSPRFlipVertical: 'flipV',
+    SpritePackingRotation.kSPRRotate180: 'rot180',
+    SpritePackingRotation.kSPRRotate90: 'rot270',
+}
+
+
+def sprite_descriptor(sprite, save_atlas):
+    """Describe Unity's trimmed sprite canvas so the browser can rebuild it."""
+    data = sprite.m_RD
+    if sprite.m_SpriteAtlas:
+        atlas = sprite.m_SpriteAtlas.read()
+        data = next(value for key, value in atlas.m_RenderDataMap if key == sprite.m_RenderDataKey)
+    texture = SpriteHelper.get_image(sprite, data.texture, data.alphaTexture)
+    file = save_atlas(texture)
+    rect, scale = data.textureRect, data.downscaleMultiplier or 1
+    left, top = round(rect.x * scale), round(rect.y * scale)
+    right, bottom = round((rect.x + rect.width) * scale), round((rect.y + rect.height) * scale)
+    settings = SpriteHelper.SpriteSettings(data.settingsRaw)
+    rotation = ROTATIONS.get(settings.packingRotation, 'none') if settings.packed else 'none'
+    width, height = round(sprite.m_Rect.width * scale), round(sprite.m_Rect.height * scale)
+    if width <= 0 or height <= 0 or width * height > 32 * 1024 * 1024:
+        raise ValueError('Sprite dimensions exceed limit')
+    output = [round(sprite.m_Rect.width), round(sprite.m_Rect.height)]
+    border = sprite.m_Border
+    borders = [border.w, border.z, border.y, border.x]
+    top_border, right_border, bottom_border, left_border = map(round, borders)
+    effective = [output[0] + (1 if left_border + right_border == output[0] else 0),
+                 output[1] + (1 if top_border + bottom_border == output[1] else 0)]
+    return {'file': file, 'texture': [texture.width, texture.height],
+            'rect': [left, top, right, bottom], 'rotation': rotation,
+            'offset': [round(data.textureRectOffset.x * scale), round(data.textureRectOffset.y * scale)],
+            'canvas': [width, height], 'target': output,
+            'stretchable': borders, 'name': sprite.m_Name,
+            'width': effective[0], 'height': effective[1], 'border': borders}
+
 
 def export_ui(env, root, save):
     available = {o.peek_name(): o for o in env.objects if o.type.name == 'Sprite'}
-    sprites, files = {}, []
-    for key, name in SPRITES.items():
-        sprite = available[name].read()
-        border = sprite.m_Border
-        borders = [border.w, border.z, border.y, border.x]
-        image = stretchable_sprite(sprite_image(sprite), borders)
-        if key == 'logRow':
-            # BackLogItem.Image in AdventureView: original vertex color.
-            from PIL import Image
-            image = Image.merge('RGBA', tuple(channel.point(lambda v, tint=tint: round(v * tint / 255)) for channel, tint in zip(image.convert('RGBA').split(), (77, 77, 141, 177))))
+    files = set()
+    def save_atlas(image):
         stream = io.BytesIO()
         image.save(stream, format='PNG')
         content = stream.getvalue()
         file = save(root, 'story-ui/' + hashlib.sha256(content).hexdigest() + '.png', content)
-        sprites[key] = {'file': file, 'width': image.width, 'height': image.height, 'border': [border.w, border.z, border.y, border.x]}
-        files.append(file)
+        files.add(file)
+        return file
+    sprites = {}
+    for key, name in SPRITES.items():
+        sprite = available[name].read()
+        descriptor = sprite_descriptor(sprite, save_atlas)
+        if key == 'logRow':
+            # BackLogItem.Image in AdventureView: original vertex color.
+            descriptor['tint'] = [77, 77, 141, 177]
+        sprites[key] = descriptor
     # Measurements read from AdventureView / MessageWindow in the native client.
-    theme = {'version': 3, 'width': 1280, 'height': 720, 'sprites': sprites}
+    theme = {'version': 4, 'width': 1280, 'height': 720, 'sprites': sprites}
     file = save(root, 'story-ui/theme.json', json.dumps(theme, ensure_ascii=False).encode('utf8'))
-    return {'file': file, 'files': sorted(set(files + [file]))}
+    return {'file': file, 'files': sorted(files | {file})}

@@ -1,13 +1,16 @@
 """Export the original character card artwork and layout for the local roster."""
 import json
 import sys
-import UnityPy
+import UnityPy  # type: ignore
 from export_unity import graph
 from export_window_ui import WindowExporter
 
 
 def main():
-    request = json.load(sys.stdin)
+    try:
+        request = json.load(sys.stdin)
+    except (json.JSONDecodeError, OSError) as error:
+        raise ValueError('Failed to read request') from error
     spec = request['prefab']
     env = UnityPy.load(*spec['inputs'])
     root = next(value.deref() for key, value in env.container.items() if key == spec['internalId'])

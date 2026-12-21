@@ -1,13 +1,12 @@
-"""Extract UI sprites from local game bundles; never bundle artwork with code."""
+"""Extract UI sprite metadata and raw atlases; the browser cuts the frames."""
 import hashlib
 import io
 import json
 import pathlib
 import sys
-import UnityPy
-from PIL import Image
-from UnityPy.export import SpriteHelper
-from UnityPy.enums import SpritePackingRotation
+import UnityPy  # type: ignore
+from UnityPy.export import SpriteHelper  # type: ignore
+from UnityPy.enums import SpritePackingRotation  # type: ignore
 
 SPRITES = {
     'message': 'MessageWindow', 'cgMessage': 'WhiteGradationFrame', 'cgLine': 'Line01Half', 'name': 'BaseName', 'next': 'DecoArrowBlack',
@@ -21,60 +20,71 @@ SPRITES = {
     'support4': 'SubCharaFrame_sr', 'support5': 'SubCharaFrame_ssr',
 }
 
+ROTATIONS = {
+    SpritePackingRotation.kSPRFlipHorizontal: 'flipH',
+    SpritePackingRotation.kSPRFlipVertical: 'flipV',
+    SpritePackingRotation.kSPRRotate180: 'rot180',
+    SpritePackingRotation.kSPRRotate90: 'rot270',
+}
 
-def sprite_image(sprite):
+
+def sprite_descriptor(sprite, save_atlas):
+    """Describe Unity's trimmed sprite canvas so the browser can rebuild it."""
     data = sprite.m_RD
     if sprite.m_SpriteAtlas:
         atlas = sprite.m_SpriteAtlas.read()
         data = next(value for key, value in atlas.m_RenderDataMap if key == sprite.m_RenderDataKey)
     texture = SpriteHelper.get_image(sprite, data.texture, data.alphaTexture)
+    file = save_atlas(texture)
     rect, scale = data.textureRect, data.downscaleMultiplier or 1
-    piece = texture.crop((round(rect.x * scale), round(rect.y * scale), round((rect.x + rect.width) * scale), round((rect.y + rect.height) * scale)))
+    left, top = round(rect.x * scale), round(rect.y * scale)
+    right, bottom = round((rect.x + rect.width) * scale), round((rect.y + rect.height) * scale)
     settings = SpriteHelper.SpriteSettings(data.settingsRaw)
-    rotations = {SpritePackingRotation.kSPRFlipHorizontal: Image.Transpose.FLIP_LEFT_RIGHT,
-                 SpritePackingRotation.kSPRFlipVertical: Image.Transpose.FLIP_TOP_BOTTOM,
-                 SpritePackingRotation.kSPRRotate180: Image.Transpose.ROTATE_180,
-                 SpritePackingRotation.kSPRRotate90: Image.Transpose.ROTATE_270}
-    if settings.packed and settings.packingRotation in rotations:
-        piece = piece.transpose(rotations[settings.packingRotation])
+    rotation = ROTATIONS.get(settings.packingRotation, 'none') if settings.packed else 'none'
     width, height = round(sprite.m_Rect.width * scale), round(sprite.m_Rect.height * scale)
     if width <= 0 or height <= 0 or width * height > 4 * 1024 * 1024:
         raise ValueError('UI sprite exceeds size limit')
-    canvas = Image.new('RGBA', (width, height))
-    canvas.paste(piece, (round(data.textureRectOffset.x * scale), round(data.textureRectOffset.y * scale)))
-    return canvas.transpose(Image.Transpose.FLIP_TOP_BOTTOM).resize((round(sprite.m_Rect.width), round(sprite.m_Rect.height)), Image.Resampling.LANCZOS)
+    output = [round(sprite.m_Rect.width), round(sprite.m_Rect.height)]
+    border = sprite.m_Border
+    return {'file': file, 'texture': [texture.width, texture.height],
+            'rect': [left, top, right, bottom], 'rotation': rotation,
+            'offset': [round(data.textureRectOffset.x * scale), round(data.textureRectOffset.y * scale)],
+            'canvas': [width, height], 'target': output,
+            'name': sprite.m_Name, 'width': output[0], 'height': output[1],
+            'border': [border.w, border.z, border.y, border.x]}
 
 
 def main():
-    request = json.load(sys.stdin)
+    try:
+        request = json.load(sys.stdin)
+    except (ValueError, OSError) as error:
+        raise SystemExit('界面导出请求无效：' + str(error)) from error
     root = pathlib.Path(request['output']).resolve()
     env = UnityPy.Environment()
     for item in request['assets']:
         env.load_file(item['input'])
     available = {o.peek_name(): o for o in env.objects if o.type.name == 'Sprite'}
-    sprites, files = {}, []
-    for key, name in SPRITES.items():
-        sprite = available[name].read()
-        image = sprite_image(sprite)
+    files = set()
+    def save_atlas(image):
         stream = io.BytesIO()
         image.save(stream, format='PNG')
         content = stream.getvalue()
         file = 'story-ui/girls-creation/' + hashlib.sha256(content).hexdigest() + '.png'
         target = root / file
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(content)
-        border = sprite.m_Border
-        sprites[key] = {'file': file, 'width': image.width, 'height': image.height,
-                        'border': [border.w, border.z, border.y, border.x]}
-        files.append(file)
-    # Layout uses the original 1920 x 1080 stage. Graphics are extracted above;
+        if not target.exists():
+            target.write_bytes(content)
+        files.add(file)
+        return file
+    sprites = {key: sprite_descriptor(available[name].read(), save_atlas) for key, name in SPRITES.items()}
+    # Layout uses the original 1920 x 1080 stage. Graphics are cut in the browser;
     # only these measurements and semantic bindings are part of the code.
-    theme = {'version': 1, 'width': 1920, 'height': 1080, 'sprites': sprites}
+    theme = {'version': 2, 'width': 1920, 'height': 1080, 'sprites': sprites}
     file = 'story-ui/girls-creation/theme.json'
     (root / file).write_text(json.dumps(theme, ensure_ascii=False), encoding='utf8')
-    print(json.dumps({'file': file, 'files': sorted(set(files + [file])), 'frames': {
-        'artist': sprites['artistFrame']['file'],
-        'impression': {str(rarity): sprites['support' + str(rarity)]['file'] for rarity in (3, 4, 5)}}}))
+    print(json.dumps({'file': file, 'files': sorted(files | {file}), 'frames': {
+        'artist': sprites['artistFrame'],
+        'impression': {str(rarity): sprites['support' + str(rarity)] for rarity in (3, 4, 5)}}}))
 
 
 if __name__ == '__main__':

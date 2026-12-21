@@ -7,8 +7,8 @@ import sys
 import warnings
 
 from window_export import WindowExporter, ref, components, graph, transform
-import UnityPy
-from UnityPy.exceptions import UnityVersionFallbackWarning
+import UnityPy  # type: ignore
+from UnityPy.exceptions import UnityVersionFallbackWarning  # type: ignore
 from PIL import Image
 
 UnityPy.config.FALLBACK_UNITY_VERSION = os.environ.get('MUVLUV_UNITY_VERSION', '6000.0.0f1')
@@ -30,7 +30,7 @@ class Exporter(WindowExporter):
             atlas = ref(obj, pointer).parse_as_object().image.convert('RGBA')
             alpha = atlas.getchannel('A')
             def contour(center):
-                image = Image.new('RGBA', atlas.size, (255, 255, 255, 0))
+                image = Image.new('RGBA', atlas.size, (255, 255, 255, 0))  # type: ignore
                 image.putalpha(alpha.point(lambda value: max(0, min(255, round((value - center + 8) * 255 / 16)))))
                 return image
             pages.append({'width': atlas.width, 'height': atlas.height, 'fill': self.png(contour(128), 'font'), 'outline': self.png(contour(99), 'font-outline')})
@@ -66,9 +66,12 @@ class Exporter(WindowExporter):
 
 
 def main():
-    request = json.load(sys.stdin)
+    try:
+        request = json.load(sys.stdin)
+    except (json.JSONDecodeError, OSError) as error:
+        raise ValueError('Failed to read request') from error
     writer = Exporter(pathlib.Path(request['output']) / 'story-ui/muvluv', {})
-    result = {'version': 1, 'game': 'muvluv-ggx', 'frame': {'width': 1920, 'height': 1080}, 'views': {}, 'fonts': {}}
+    result = {'version': 2, 'game': 'muvluv-ggx', 'frame': {'width': 1920, 'height': 1080}, 'views': {}, 'fonts': {}}
     for item in request['assets']:
         name = item['address'].split('/')[-1]
         if name not in ['Scenario', 'SystemSettingWindow', 'TextModalWindow']:

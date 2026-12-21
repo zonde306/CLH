@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import sharp from 'sharp';
 import { downloadUrls } from '../../../app/download.ts';
 import { loadPack, routeKey, sha256 } from '../../../app/pack.ts';
 import { writeAtomicFileSync, renameFileSync } from '../../../app/atomic-file.ts';
@@ -44,7 +43,7 @@ export function parseLayouts(bytes: Buffer) {
   const frame = views.menu.find(row => row.name === 'sideBarBackGround');
   const viewport = views.menu.find(row => row.name === 'showLayer');
   if (!frame || !viewport || viewport.x < 0 || viewport.y < 0 || viewport.x + viewport.w > frame.w || viewport.y + viewport.h > frame.h) throw new Error('花骑士剧情画面尺寸无效。');
-  return { version: 1, width: frame.w, height: frame.h, viewport, views, sprites: {} };
+  return { version: 2, width: frame.w, height: frame.h, viewport, views, atlases: {}, sprites: {} };
 }
 
 export function atlasImageUrl(name: string, atlas: any) {
@@ -52,6 +51,10 @@ export function atlasImageUrl(name: string, atlas: any) {
   // Resolve only the matching atlas image on the game's public CDN.
   if (typeof image !== 'string' || !new RegExp('^' + name + '\\.png(?:\\?[a-zA-Z0-9=_-]+)?$').test(image)) throw new Error('花骑士界面图集地址无效。');
   return BASE + 'layout/texture/pc/' + image;
+}
+function pngSize(bytes: Buffer) {
+  if (bytes.length < 24 || !bytes.subarray(0, 8).equals(PNG) || bytes.toString('latin1', 12, 16) !== 'IHDR') throw new Error('花骑士界面图集图片无效。');
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
 function safeFile(file: unknown): file is string {
   return typeof file === 'string' && file.startsWith(DIRECTORY + '/') && !file.includes('\\')
@@ -67,12 +70,27 @@ function uiFiles(output: string) {
     files.add(file); return target;
   };
   const theme = parse(fs.readFileSync(add(THEME_FILE)));
-  if (theme.version !== 1 || !theme.viewport || !theme.sprites || !(theme.width > 0) || !(theme.height > 0)) throw new Error('花骑士界面配置无效。');
+  if (![1, 2].includes(theme.version) || !theme.viewport || !theme.sprites || !(theme.width > 0) || !(theme.height > 0)) throw new Error('花骑士界面配置无效。');
+  if (theme.version === 2) {
+    if (!theme.atlases) throw new Error('花骑士界面配置无效。');
+    for (const atlas of Object.values<any>(theme.atlases)) {
+      if (!atlas || !Number.isSafeInteger(atlas.width) || atlas.width <= 0 || !Number.isSafeInteger(atlas.height) || atlas.height <= 0) throw new Error('花骑士界面配置无效。');
+      const target = add(atlas.file);
+      if (!fs.readFileSync(target).subarray(0, 8).equals(PNG)) throw new Error('花骑士界面图片无效。');
+    }
+  }
   for (const name of Object.keys(VIEWS)) {
     const rows = theme.views?.[name]; if (!Array.isArray(rows) || !rows.length || rows.length > 64) throw new Error('花骑士界面布局缺失。');
     for (const row of rows) for (const key of ['texture', 'textureon']) if (row[key]) {
-      const target = add(theme.sprites[row[key]]);
-      if (!fs.readFileSync(target).subarray(0, 8).equals(PNG)) throw new Error('花骑士界面图片无效。');
+      const id = row[key];
+      if (theme.version === 1) {
+        const target = add(theme.sprites[id]);
+        if (!fs.readFileSync(target).subarray(0, 8).equals(PNG)) throw new Error('花骑士界面图片无效。');
+        continue;
+      }
+      const sprite = theme.sprites[id], atlas = theme.atlases[sprite?.atlas];
+      if (!atlas || !Number.isSafeInteger(sprite.x) || !Number.isSafeInteger(sprite.y) || !Number.isSafeInteger(sprite.w) || !Number.isSafeInteger(sprite.h)
+        || sprite.x < 0 || sprite.y < 0 || sprite.w <= 0 || sprite.h <= 0 || sprite.x + sprite.w > atlas.width || sprite.y + sprite.h > atlas.height) throw new Error('花骑士界面图集裁剪范围无效。');
     }
   }
   for (const [view, names] of Object.entries({ menu: ['sideBarBackGround', 'showLayer', 'auto', 'autoSkip', 'log', 'option', 'hide', 'fullSkip', 'windowPosition'],
@@ -138,15 +156,17 @@ export async function ensureStoryUi(root: string, { fetchResource = fetchPublicR
   const parent = path.resolve(root, 'state'); fs.mkdirSync(parent, { recursive: true });
   const staging = path.join(parent, '.flower-ui-' + randomUUID()); fs.mkdirSync(staging);
   try {
-    const theme = parseLayouts(cached(LAYOUT_URL)), destination = path.join(staging, DIRECTORY, 'sprites'); fs.mkdirSync(destination, { recursive: true });
+    const theme = parseLayouts(cached(LAYOUT_URL)), destination = path.join(staging, DIRECTORY, 'atlases'); fs.mkdirSync(destination, { recursive: true });
     for (const [view, name] of Object.entries(VIEWS)) {
-      const atlas = atlases[view], bytes = cached(atlasImageUrl(name, atlas)), metadata = await sharp(bytes, { limitInputPixels: 4096 ** 2 }).metadata();
+      const atlas = atlases[view], bytes = cached(atlasImageUrl(name, atlas));
+      const metadata = pngSize(bytes), file = DIRECTORY + '/atlases/' + name + '.png';
+      fs.writeFileSync(path.join(staging, file), bytes);
+      theme.atlases[view] = { file, width: metadata.width, height: metadata.height };
       for (const row of theme.views[view]) for (const key of ['texture', 'textureon']) if (row[key] && !theme.sprites[row[key]]) {
         const id = row[key], frame = (atlas.frames[id] || atlas.frames[id + '.png'])?.frame;
         if (!frame || ![frame.x, frame.y, frame.w, frame.h].every(Number.isSafeInteger) || frame.x < 0 || frame.y < 0 || frame.w <= 0 || frame.h <= 0
           || frame.x + frame.w > metadata.width || frame.y + frame.h > metadata.height) throw new Error('花骑士界面图集裁剪范围无效。');
-        await sharp(bytes).extract({ left: frame.x, top: frame.y, width: frame.w, height: frame.h }).png().toFile(path.join(destination, id + '.png'));
-        theme.sprites[id] = DIRECTORY + '/sprites/' + id + '.png';
+        theme.sprites[id] = { atlas: view, x: frame.x, y: frame.y, w: frame.w, h: frame.h };
       }
     }
     fs.writeFileSync(path.join(staging, THEME_FILE), JSON.stringify(theme));
@@ -157,6 +177,7 @@ export async function ensureStoryUi(root: string, { fetchResource = fetchPublicR
     }
     saveInstallation(root, files);
     const result = readStoryUi(root); if (!result) throw new Error('花骑士播放器 UI 缓存校验失败。');
+    fs.rmSync(path.join(root, 'library', DIRECTORY, 'sprites'), { recursive: true, force: true });
     return result;
   } finally {
     if (path.dirname(staging) === parent && path.basename(staging).startsWith('.flower-ui-') && fs.realpathSync(staging) === staging) fs.rmSync(staging, { recursive: true, force: true });

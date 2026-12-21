@@ -1,18 +1,28 @@
+import { spriteUrl } from '../../../app/viewer/sprite-sheet.ts';
 const el=(tag,cls='',text=''):any=>{const node=document.createElement(tag);node.className=cls;if(text)node.textContent=text;return node;};
 const defaults=()=>({bgm:60,se:30,voice:30,speed:5,instant:false,autovoice:true});
 export const cleanText=text=>String(text||'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<\/?(?:color|size|b|i|ruby|rt|font)(?:=[^>]*)?>/gi,'').replace(/\\n/g,'\n');
+const spriteTokens=new WeakMap<any,number>();
 export function sprite(node,key,theme,asset){
   const data=theme?.sprites?.[key];if(!data)return;
-  const url='url("'+asset(data.file)+'")',border=data.border||[0,0,0,0];
-  if(border.some(x=>x>0)){
-    node.style.borderStyle='solid';node.style.borderColor='transparent';node.style.borderWidth='0';node.style.borderImageWidth=border.map(x=>`calc(${x} * var(--gc-unit))`).join(' ');
-    node.style.borderImageSource=url;node.style.borderImageSlice=border.join(' ')+' fill';
-  }else{node.style.backgroundImage=url;node.style.backgroundSize='100% 100%';}
+  const token=(spriteTokens.get(node)||0)+1;spriteTokens.set(node,token);
+  node.style.backgroundImage='';node.style.borderImageSource='';node.style.borderWidth='';node.style.borderStyle='';node.style.borderColor='';
+  const border=data.border||[0,0,0,0];
+  const apply=url=>{
+    if(spriteTokens.get(node)!==token)return;
+    const source=`url("${url}")`;
+    if(border.some(x=>x>0)){
+      node.style.borderStyle='solid';node.style.borderColor='transparent';node.style.borderWidth='0';node.style.borderImageWidth=border.map(x=>`calc(${x} * var(--gc-unit))`).join(' ');
+      node.style.borderImageSource=source;node.style.borderImageSlice=`${border.join(' ')} fill`;
+    }else{node.style.backgroundImage=source;node.style.backgroundSize='100% 100%';}
+  };
+  if(typeof data==='string'||!data.rect){apply(asset(data.file||data));return;}
+  spriteUrl(data,asset).then(apply).catch(error=>console.warn('界面素材裁剪失败',error));
 }
 export class StoryUi {
   host:any;panel:any;surface:any;speaker:any;text:any;textValue='';next:any;toolbar:any;modal:any;title:any;theme:any;separator:any;titleDone:any;titleWasHidden=false;mode='normal';hidden=false;buttons=new Map<string,any>();config=defaults();titleTimer:any;lastFocus:any;
   constructor(private stage,private asset,private actions){
-    try{const saved=JSON.parse(localStorage.getItem('girlscreation-reader-settings-v1')||'{}');for(const key of ['bgm','se','voice'])if(Number.isFinite(saved[key]))this.config[key]=Math.max(0,Math.min(100,saved[key]));if(Number.isFinite(saved.speed))this.config.speed=Math.max(1,Math.min(10,saved.speed));for(const key of ['instant','autovoice'])if(typeof saved[key]==='boolean')this.config[key]=saved[key];}catch{}
+    try{const saved=JSON.parse(localStorage.getItem('girlscreation-reader-settings-v1')||'{}');for(const key of ['bgm','se','voice'])if(Number.isFinite(saved[key]))this.config[key]=Math.max(0,Math.min(100,saved[key]));if(Number.isFinite(saved.speed))this.config.speed=Math.max(1,Math.min(10,saved.speed));for(const key of ['instant','autovoice'])if(typeof saved[key]==='boolean')this.config[key]=saved[key];}catch(error){console.debug('界面设置读取失败',error);}
     this.host=el('div','gc-native-ui');this.panel=el('div','gc-dialogue-panel');this.speaker=el('strong','gc-speaker');this.speaker.id='speaker';this.text=el('p','gc-dialogue-text');this.text.id='dialogue-text';this.text.setAttribute('aria-live','polite');this.toolbar=el('nav','gc-story-toolbar');this.toolbar.setAttribute('aria-label','剧情控制');
     this.surface=el('div','gc-dialogue-surface');this.surface.setAttribute('aria-hidden','true');
     for(const [key,label]of [['log','历史记录'],['auto','自动播放'],['skip','快进'],['hide','隐藏对白'],['settings','设置']]){
@@ -24,8 +34,10 @@ export class StoryUi {
     this.panel.append(this.surface,this.speaker,this.separator,this.text,this.toolbar,this.next);this.host.append(this.panel);stage.append(this.host);
   }
   async load(file){
-    if(!file)return;const response=await fetch(this.asset(file));if(!response.ok)throw Error('原版播放器界面未保存，请点击“下载播放器界面”。');
-    const theme=await response.json();if(theme.version!==1||!theme.sprites?.message)throw Error('播放器界面配置无效。');this.theme=theme;
+    if(!file)return;const fileUrl=this.asset(file);const response=await fetch(fileUrl);if(!response.ok)throw Error('原版播放器界面未保存，请点击“下载播放器界面”。');
+    const theme=await response.json();if(![1,2].includes(theme.version)||!theme.sprites?.message)throw Error('播放器界面配置无效。');
+    if(theme.version===2)await Promise.all(Object.values<any>(theme.sprites).map(data=>spriteUrl(data,this.asset)));
+    this.theme=theme;
     sprite(this.surface,'message',theme,this.asset);sprite(this.speaker,'name',theme,this.asset);sprite(this.next,'next',theme,this.asset);
     for(const [key,button]of this.buttons){sprite(button,'round',theme,this.asset);sprite(button.firstChild,key,theme,this.asset);}
     sprite(this.separator,'cgLine',theme,this.asset);
@@ -43,10 +55,10 @@ export class StoryUi {
     // changes its size. System CJK fonts wrap differently from the game's font.
     const probe=this.text.cloneNode(false);probe.removeAttribute('id');probe.setAttribute('aria-hidden','true');Object.assign(probe.style,{visibility:'hidden',height:'auto',bottom:'auto',overflow:'visible'});probe.textContent=this.textValue;this.panel.append(probe);
     const base=parseFloat(getComputedStyle(probe).fontSize);let size=base;
-    for(let i=0;i<24&&probe.scrollHeight>height+1;i++){size*=.96;probe.style.fontSize=size+'px';}
-    if(size<base)this.text.style.fontSize=size+'px';probe.remove();
+    for(let i=0;i<24&&probe.scrollHeight>height+1;i++){size*=.96;probe.style.fontSize=`${size}px`;}
+    if(size<base)this.text.style.fontSize=`${size}px`;probe.remove();
   }
-  saveSettings(){try{localStorage.setItem('girlscreation-reader-settings-v1',JSON.stringify(this.config));}catch{}}
+  saveSettings(){try{localStorage.setItem('girlscreation-reader-settings-v1',JSON.stringify(this.config));}catch(error){console.debug('界面设置保存失败',error);}}
   active(key,value){const button=this.buttons.get(key);button.setAttribute('aria-pressed',String(value));sprite(button,value?'roundOn':'round',this.theme,this.asset);if(key==='auto')sprite(button.firstChild,value?'autoOn':'auto',this.theme,this.asset);}
   hide(value){this.hidden=value;this.host.hidden=value;if(!value)this.fitText();}
   chapter(title){
@@ -63,9 +75,9 @@ export class StoryUi {
   showLog(){
     const modal=this.openModal('历史记录'),list=el('div','gc-history-list');
     for(const [index,line]of this.actions.history().entries()){
-      const row=el('div','gc-history-row'),jump=el('button','gc-history-jump');jump.type='button';jump.setAttribute('aria-label','回到第 '+(index+1)+' 句');sprite(row,'message',this.theme,this.asset);if(index===this.actions.cursor())row.classList.add('current');
+      const row=el('div','gc-history-row'),jump=el('button','gc-history-jump');jump.type='button';jump.setAttribute('aria-label',`回到第 ${index+1} 句`);sprite(row,'message',this.theme,this.asset);if(index===this.actions.cursor())row.classList.add('current');
       if(line.speaker)jump.append(el('strong','',line.speaker));jump.append(el('span','',line.text));jump.onclick=()=>{this.closeModal();this.actions.go(index);};row.append(jump);
-      if(line.voice){const replay=this.button('▶',()=>this.actions.replay(line.voice));replay.classList.add('gc-history-voice');replay.setAttribute('aria-label','重听第 '+(index+1)+' 句');row.append(replay);}list.append(row);
+      if(line.voice){const replay=this.button('▶',()=>this.actions.replay(line.voice));replay.classList.add('gc-history-voice');replay.setAttribute('aria-label',`重听第 ${index+1} 句`);row.append(replay);}list.append(row);
     }
     const footer=el('div','gc-modal-footer');footer.append(this.button('关闭',()=>this.closeModal()));modal.append(list,footer);list.lastElementChild?.scrollIntoView({block:'nearest'});
   }
@@ -77,7 +89,7 @@ export class StoryUi {
     const slider=(parent,key,label,min,max)=>{
       const row=el('div','gc-setting-row'),title=el('label','',label),input=el('input');input.type='range';input.min=min;input.max=max;input.value=draft[key];input.setAttribute('aria-label',label);const output=el('output','',String(draft[key])),track=el('div','gc-setting-track');
       const change=()=>{draft[key]=Number(input.value);output.value=input.value;};input.oninput=change;
-      const less=this.button('−',()=>{input.value=String(Math.max(min,Number(input.value)-1));change();}),more=this.button('＋',()=>{input.value=String(Math.min(max,Number(input.value)+1));change();});less.setAttribute('aria-label',label+' 降低');more.setAttribute('aria-label',label+' 提高');track.append(less,input,more,output);row.append(title,track);parent.append(row);controls.set(key,{input,output});
+      const less=this.button('−',()=>{input.value=String(Math.max(min,Number(input.value)-1));change();}),more=this.button('＋',()=>{input.value=String(Math.min(max,Number(input.value)+1));change();});less.setAttribute('aria-label',`${label} 降低`);more.setAttribute('aria-label',`${label} 提高`);track.append(less,input,more,output);row.append(title,track);parent.append(row);controls.set(key,{input,output});
     };
     for(const [key,label]of [['bgm','背景音乐'],['se','音效'],['voice','语音']])slider(sound,key,label,0,100);
     slider(text,'speed','显示速度',1,10);
@@ -86,6 +98,6 @@ export class StoryUi {
     const reset=this.button('恢复默认',()=>{Object.assign(draft,defaults());for(const [key,c]of controls){if(c.input.type==='checkbox')c.input.checked=draft[key];else{c.input.value=draft[key];c.output.value=String(draft[key]);}}});right.append(text,voices,reset);grid.append(sound,right);
     const footer=el('div','gc-modal-footer');footer.append(this.button('关闭',()=>this.closeModal()),this.button('保存设置',()=>{this.config=draft;this.saveSettings();this.actions.settings(draft);this.closeModal();},true));modal.append(heading,grid,footer);
   }
-  closeModal(){if(!this.modal)return;this.modal.remove();this.modal=null;this.stage.classList.remove('gc-modal-open');this.lastFocus?.isConnected&&this.lastFocus.focus();}
+  closeModal(){if(!this.modal)return;this.modal.remove();this.modal=null;this.stage.classList.remove('gc-modal-open');if(this.lastFocus?.isConnected)this.lastFocus.focus();}
   destroy(){this.dismissTitle();this.modal?.remove();this.host.remove();}
 }

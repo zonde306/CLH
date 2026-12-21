@@ -1,8 +1,10 @@
+import { spriteUrl } from '../../../app/viewer/sprite-sheet.ts';
+const paintTokens = new WeakMap<HTMLElement, number>();
 export const element = (tag: string, name = '', text = '') => { const node = document.createElement(tag); node.className = name; node.textContent = text; return node; };
 export const DEFAULT_SETTINGS = { bgm: 20, se: 60, voice: 70, bgVoice: 50, special: 50, bgVoiceDuck: true,
   stopVoice: true, stopHiddenAuto: true, voiceFirst: true, autoSpeed: 50, textSpeed: 50, opacity: 50 };
 export function readSettings(value: string) {
-  let input; try { input = JSON.parse(value || '{}'); } catch {}
+  let input; try { input = JSON.parse(value || '{}'); } catch (error) { console.error('剧情设置读取失败', error); }
   // Old saves inherited the overlapping-voice default. Migrate it once;
   // versioned saves preserve any later explicit choice in native settings.
   if (input?.version !== 2) input = { ...input, bgVoiceDuck: true };
@@ -28,7 +30,7 @@ export class NativeUi {
   previewTimer: any;
   previousFocus: HTMLElement;
   constructor(public canvas: HTMLElement, public options: any, public actions: any) {
-    try { this.settings = readSettings(localStorage.getItem('twinkle-story-settings')); } catch {}
+    try { this.settings = readSettings(localStorage.getItem('twinkle-story-settings')); } catch (error) { console.error('剧情设置读取失败', error); }
     this.paint(this.backdrop, 'message'); this.paint(this.speaker, 'name'); this.paint(this.next, 'next');
     const decoration = element('div', 'twinkle-message-decoration'); this.paint(decoration, 'messageAdd'); this.backdrop.append(decoration);
     this.speaker.hidden = true; this.dialogue.append(this.backdrop, this.speaker, this.text, this.next);
@@ -66,24 +68,40 @@ export class NativeUi {
   paint(node: HTMLElement, key: string, slice = false) {
     node.dataset.sprite = key; node.dataset.slice = String(slice);
     const s = this.theme?.sprites?.[key]; if (!s) return;
-    const url = `url("${this.options.asset(s.file)}")`;
+    const token = (paintTokens.get(node) || 0) + 1; paintTokens.set(node, token);
     node.style.backgroundImage = ''; node.style.borderImageSource = ''; node.style.borderWidth = '';
-    if (slice && s.border?.some(n => n > 0)) {
-      node.style.borderStyle = 'solid'; node.style.borderColor = 'transparent';
-      node.style.borderWidth = '0px';
-      node.style.borderImageSource = url; node.style.borderImageSlice = s.border.join(' ') + ' fill'; node.style.borderImageWidth = s.border.map(n => n + 'px').join(' ');
-    } else node.style.backgroundImage = url;
-    node.classList.add('has-sprite');
+    const apply = (url: string) => {
+      if (paintTokens.get(node) !== token) return;
+      const source = `url("${url}")`;
+      if (slice && s.border?.some(n => n > 0)) {
+        node.style.borderStyle = 'solid'; node.style.borderColor = 'transparent';
+        node.style.borderWidth = '0px';
+        node.style.borderImageSource = source; node.style.borderImageSlice = `${s.border.join(' ')} fill`; node.style.borderImageWidth = s.border.map(n => `${n}px`).join(' ');
+      } else node.style.backgroundImage = source;
+      node.classList.add('has-sprite');
+    };
+    if (typeof s === 'string') { apply(this.options.asset(s)); return; }
+    if (!s.rect) { apply(this.options.asset(s.file)); return; }
+    spriteUrl(s, this.options.asset).then(apply).catch(error => console.error('剧情界面素材渲染失败', error));
   }
   async load() {
     const file = this.options.library?.storyUi?.file; if (!file) return;
-    const response = await fetch(this.options.asset(file), { signal: this.abort.signal });
+    const themeUrl = this.options.asset(file);
+    const response = await fetch(themeUrl, { signal: this.abort.signal });
     if (!response.ok) throw new Error('原版剧情界面读取失败，请重新下载剧情资源。');
     const theme = await response.json(); if (this.abort.signal.aborted) return;
-    if (!theme.sprites?.message || !theme.sprites?.modal) throw new Error('原版剧情界面不完整，请重新下载剧情资源。');
+    if (![3, 4].includes(theme.version) || !theme.sprites?.message || !theme.sprites?.modal) throw new Error('原版剧情界面不完整，请重新下载剧情资源。');
     this.theme = theme;
+    await Promise.all(Object.values<any>(theme.sprites).filter(s => typeof s === 'object' && s?.rect).map(s => spriteUrl(s, this.options.asset)));
+    if (this.abort.signal.aborted) return;
     for (const node of this.root.querySelectorAll<HTMLElement>('[data-sprite]')) this.paint(node, node.dataset.sprite, node.dataset.slice === 'true');
-    if (theme.sprites.slider) this.root.style.setProperty('--twinkle-slider', `url("${this.options.asset(theme.sprites.slider.file)}")`);
+    const slider = theme.sprites.slider;
+    if (slider) {
+      const showSlider = (url: string) => { if (!this.abort.signal.aborted) this.root.style.setProperty('--twinkle-slider', `url("${url}")`); };
+      if (typeof slider === 'string') showSlider(this.options.asset(slider));
+      else if (!slider.rect) showSlider(this.options.asset(slider.file));
+      else spriteUrl(slider, this.options.asset).then(showSlider).catch(error => console.error('剧情界面素材渲染失败', error));
+    }
   }
   pressed(key: string, value: boolean) { this.buttons[key]?.setAttribute('aria-pressed', String(value)); if (this.buttons[key]) this.paint(this.buttons[key], value ? key + 'On' : key); }
   opacity(value: number) { this.backdrop.style.opacity = String(value / 100); }
@@ -180,7 +198,7 @@ export class NativeUi {
     sound.append(defaults); text.append(textDefaults);
     const original = { ...this.settings }; this.closeAction = () => { this.settings = original; this.actions.settings(original); this.opacity(original.opacity); };
     const footer = element('div', 'twinkle-modal-footer'); footer.append(this.button('取消', () => this.close()), this.button('确定', () => {
-      this.settings = { ...draft }; try { localStorage.setItem('twinkle-story-settings', JSON.stringify({ version: 2, ...this.settings })); } catch {}
+      this.settings = { ...draft }; try { localStorage.setItem('twinkle-story-settings', JSON.stringify({ version: 2, ...this.settings })); } catch (error) { console.error('剧情设置保存失败', error); }
       this.closeAction = null; this.close(); this.actions.settings(this.settings);
     }, 'confirm'));
     content.append(sound, text); panel.append(tabs, content, footer);

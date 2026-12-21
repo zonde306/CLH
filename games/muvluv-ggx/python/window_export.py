@@ -4,9 +4,9 @@ import io
 import math
 import pathlib
 
-from PIL import Image, ImageChops
+from PIL import Image  # type: ignore
 from unity_graph import ref, components, transform, graph
-from ui_export import ui_sprite_image
+from ui_export import sprite_descriptor
 
 
 class WindowExporter:
@@ -38,6 +38,9 @@ class WindowExporter:
         raw = stream.getvalue()
         return self.save('native/' + prefix + '-' + hashlib.sha256(raw).hexdigest()[:20] + '.png', raw)
 
+    def atlas(self, image):
+        return self.png(image, 'atlas')
+
     def font(self, obj):
         name = obj.peek_name()
         if name in self.fonts:
@@ -52,7 +55,7 @@ class WindowExporter:
         # used for the Japanese UI or dialogue glyphs present in this atlas.
         def contour(center):
             mask = alpha.point(lambda value: max(0, min(255, round((value - center + 8) * 255 / 16))))
-            result = Image.new('RGBA', atlas.size, (255, 255, 255, 0))
+            result = Image.new('RGBA', atlas.size, (255, 255, 255, 0))  # type: ignore
             result.putalpha(mask)
             return result
         face = data['m_FaceInfo']
@@ -101,15 +104,16 @@ class WindowExporter:
                     row['clip'] = True
                 if props.get('m_Sprite', {}).get('m_PathID'):
                     sprite = ref(component, props['m_Sprite']).parse_as_object()
-                    image = ui_sprite_image(sprite).convert('RGBA')
                     tint = props.get('m_Color', {'r': 1, 'g': 1, 'b': 1, 'a': 1})
-                    rgba = tuple(round(255 * tint[k]) for k in ['r', 'g', 'b']) + (255,)
-                    if rgba != (255, 255, 255, 255):
-                        image = ImageChops.multiply(image, Image.new('RGBA', image.size, rgba))
-                    row['image'] = {'file': self.png(image), 'name': sprite.m_Name, 'width': image.width, 'height': image.height,
-                                    'sliced': props.get('m_Type') == 1,
-                                    'border': [sprite.m_Border.w, sprite.m_Border.z, sprite.m_Border.y, sprite.m_Border.x],
-                                    'preserveAspect': bool(props.get('m_PreserveAspect')), 'opacity': tint['a']}
+                    descriptor = sprite_descriptor(sprite, self.atlas)
+                    border = sprite.m_Border
+                    rgba = [round(255 * tint[k]) for k in ['r', 'g', 'b']]
+                    if rgba != [255, 255, 255]:
+                        descriptor['tint'] = rgba + [255]
+                    descriptor.update({'sliced': props.get('m_Type') == 1,
+                                       'border': [border.w, border.z, border.y, border.x],
+                                       'preserveAspect': bool(props.get('m_PreserveAspect')), 'opacity': tint['a']})
+                    row['image'] = descriptor
                 if 'm_fontSize' in props:
                     font = self.font(ref(component, props['m_fontAsset'])) if props.get('m_fontAsset', {}).get('m_PathID') else None
                     material_pointer = props.get('m_sharedMaterial', {})

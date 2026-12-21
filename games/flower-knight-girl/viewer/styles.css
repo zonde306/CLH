@@ -11,11 +11,11 @@
 .flower-story-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#c8b78b;font-size:48px;background:radial-gradient(ellipse at 50% 35%,#48422b,#211b14 72%)}
 .flower-native-menu,.flower-native-message{position:absolute;inset:0;pointer-events:none}
 .flower-native-menu{z-index:3}.flower-native-message{z-index:2}
-.flower-native-node{position:absolute;box-sizing:border-box;background:var(--flower-sprite) center/100% 100% no-repeat;pointer-events:none}
+.flower-native-node{position:absolute;box-sizing:border-box;background-image:var(--flower-sprite);background-position:var(--flower-sprite-pos,center);background-size:var(--flower-sprite-size,100% 100%);background-repeat:no-repeat;pointer-events:none}
 .flower-native-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 .flower-speaker{text-align:center;line-height:1.35;color:#fff!important;text-shadow:0 1px 2px #000}
 .flower-native-button{pointer-events:auto;padding:0;min-height:0;border:0;border-radius:0;cursor:pointer;background-color:transparent;font:inherit;box-shadow:none}
-.flower-native-button:is(:hover,[data-active=true]){background-image:var(--flower-sprite-active,var(--flower-sprite))}
+.flower-native-button:is(:hover,[data-active=true]){background-image:var(--flower-sprite-active,var(--flower-sprite));background-position:var(--flower-sprite-active-pos,var(--flower-sprite-pos,center));background-size:var(--flower-sprite-active-size,var(--flower-sprite-size,100% 100%))}
 .flower-native-button:active{filter:brightness(1.2)}.flower-native-button:focus-visible{outline:2px solid #00ccbb;outline-offset:2px}
 .flower-continue{position:absolute;color:#e2cf82;font-size:calc(14 * var(--flower-unit));text-shadow:0 1px 2px #000;animation:flower-marker 1s ease-in-out infinite;pointer-events:none}
 .flower-reader-footer{background:#1d1711;color:#eadfc9}

@@ -17,7 +17,9 @@ function readOptions() {
       config.speed = clamp(saved.speed, config.speed, 3); config.mute = saved.mute === true;
       if (['normal', 'black', 'white'].includes(saved.window)) config.window = saved.window;
     }
-  } catch {}
+  } catch (error) {
+    console.debug('花骑士选项读取失败', error);
+  }
   return config;
 }
 export class FlowerStoryPlayer {
@@ -78,10 +80,11 @@ export class FlowerStoryPlayer {
     this.story = story; this.indices = story.commands.flatMap((row, index) => row.command === 'mess' ? [index] : []);
     if (!this.indices.length) throw new Error('此剧情没有可播放的对白。');
     // Old saved scenarios can use the shared UI cache without being re-downloaded.
-    const response = await fetch(this.asset(this.library.storyUi?.file || THEME_FILE), { signal: this.events.signal });
+    const themeUrl = this.asset(this.library.storyUi?.file || THEME_FILE);
+    const response = await fetch(themeUrl, { signal: this.events.signal });
     if (!response.ok) throw new Error('请先在角色剧情页点击“下载播放器 UI”，再打开剧情。');
     const theme = await response.json(); if (this.destroyed || generation !== this.generation) return;
-    if (theme.version !== 1 || !theme.views?.menu || !theme.views?.message || !theme.sprites || !theme.viewport) throw new Error('花骑士播放器 UI 不完整，请重新下载。');
+    if (![1, 2].includes(theme.version) || !theme.views?.menu || !theme.views?.message || !theme.sprites || (theme.version === 2 && !theme.atlases) || !theme.viewport) throw new Error('花骑士播放器 UI 不完整，请重新下载。');
     this.theme = theme; this.stage.style.aspectRatio = theme.width + ' / ' + theme.height; place(this.viewport, theme.viewport);
     this.menu = new NativeView(this.menuHost, theme.views.menu.filter(row => row.name !== 'showLayer'), theme, this.asset);
     this.message = new NativeView(this.messageHost, theme.views.message.filter(row => !['clickLayer', 'charaLayer'].includes(row.name)), theme, this.asset);
@@ -99,7 +102,7 @@ export class FlowerStoryPlayer {
     this.menu.bind('windowPosition', '切换对白框上下位置', () => this.moveWindow());
     this.menu.bind('fullSkip', '跳过本章', () => this.openSkip());
     this.setAuto(false); this.setFast(false); this.applyOptions(); this.fit();
-    let saved = 0; try { saved = Number(localStorage.getItem(this.positionKey)); } catch {}
+    let saved = 0; try { saved = Number(localStorage.getItem(this.positionKey)); } catch (error) { console.debug('花骑士进度读取失败', error); }
     this.cursor = Number.isInteger(saved) && saved >= 0 && saved < this.indices.length ? saved : 0;
     await this.showLine();
   }
@@ -116,7 +119,7 @@ export class FlowerStoryPlayer {
     const index = this.indices[this.cursor], line = this.story.commands[index], speaker = String(line.args?.[0] || '');
     this.speaker.textContent = speaker.includes('\ufffd') ? this.characterName(String(this.story.character).slice(0, 6)) : clean(speaker);
     this.fullText = clean(line.args?.[1]); this.text.textContent = ''; this.marker.hidden = true;
-    try { localStorage.setItem(this.positionKey, String(this.cursor)); } catch {}
+    try { localStorage.setItem(this.positionKey, String(this.cursor)); } catch (error) { console.debug('花骑士进度保存失败', error); }
     this.voiceFile = this.story.voices?.[line.args?.[2]] || null; this.updateControls();
     const scene = readScene(this.story, index, this.library.skeletons || [], this.library.images || []), model = scene.model;
     this.image.hidden = !scene.image; if (scene.image) this.image.src = this.asset(scene.image); else this.image.removeAttribute('src');
@@ -212,7 +215,7 @@ export class FlowerStoryPlayer {
   closeModal(save = false) {
     if (!this.modal) return;
     if (this.savedConfig) {
-      if (save) { try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(this.config)); } catch {} }
+      if (save) { try { localStorage.setItem(OPTIONS_KEY, JSON.stringify(this.config)); } catch (error) { console.debug('花骑士选项保存失败', error); } }
       else { this.config = this.savedConfig; this.applyOptions(); }
     }
     this.savedConfig = null; this.logVoice.pause(); this.popupEvents.abort(); this.modalView?.destroy(); this.modalView = null;

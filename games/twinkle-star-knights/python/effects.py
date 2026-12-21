@@ -76,6 +76,8 @@ def export_effect(env, selected, request, root, save, image):
             if not rd['m_Enabled'] or not rd['m_Materials']:
                 continue
             material = ref(renderer, rd['m_Materials'][0])
+            if material is None:
+                raise ValueError('Effect material reference is missing')
             md = material.parse_as_dict()
             props = md.get('m_SavedProperties', {})
             tex = dict(props.get('m_TexEnvs', [])).get('_MainTex')

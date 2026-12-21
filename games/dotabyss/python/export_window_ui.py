@@ -6,10 +6,10 @@ import math
 import pathlib
 import sys
 
-import UnityPy
-from PIL import Image, ImageChops
+import UnityPy  # type: ignore
+from PIL import Image  # type: ignore
 from export_unity import ref, components, transform, graph, helpers
-from ui_export import ui_sprite_image, export_ui, text_material
+from ui_export import sprite_descriptor, export_ui, text_material
 
 
 class WindowExporter:
@@ -41,6 +41,9 @@ class WindowExporter:
         raw = stream.getvalue()
         return self.save('native/' + prefix + '-' + hashlib.sha256(raw).hexdigest()[:20] + '.png', raw)
 
+    def atlas(self, image):
+        return self.png(image, 'atlas')
+
     def font(self, obj):
         name = obj.peek_name()
         if name in self.fonts:
@@ -55,7 +58,7 @@ class WindowExporter:
         # used for the Japanese UI or dialogue glyphs present in this atlas.
         def contour(center):
             mask = alpha.point(lambda value: max(0, min(255, round((value - center + 8) * 255 / 16))))
-            result = Image.new('RGBA', atlas.size, (255, 255, 255, 0))
+            result = Image.new('RGBA', atlas.size, (255, 255, 255, 0))  # type: ignore
             result.putalpha(mask)
             return result
         face = data['m_FaceInfo']
@@ -104,15 +107,16 @@ class WindowExporter:
                     row['clip'] = True
                 if props.get('m_Sprite', {}).get('m_PathID'):
                     sprite = ref(component, props['m_Sprite']).parse_as_object()
-                    image = ui_sprite_image(sprite).convert('RGBA')
                     tint = props.get('m_Color', {'r': 1, 'g': 1, 'b': 1, 'a': 1})
-                    rgba = tuple(round(255 * tint[k]) for k in ['r', 'g', 'b']) + (255,)
-                    if rgba != (255, 255, 255, 255):
-                        image = ImageChops.multiply(image, Image.new('RGBA', image.size, rgba))
-                    row['image'] = {'file': self.png(image), 'name': sprite.m_Name, 'width': image.width, 'height': image.height,
-                                    'sliced': props.get('m_Type') == 1,
-                                    'border': [sprite.m_Border.w, sprite.m_Border.z, sprite.m_Border.y, sprite.m_Border.x],
-                                    'preserveAspect': bool(props.get('m_PreserveAspect')), 'opacity': tint['a']}
+                    descriptor = sprite_descriptor(sprite, self.atlas)
+                    border = sprite.m_Border
+                    rgba = [round(255 * tint[k]) for k in ['r', 'g', 'b']]
+                    if rgba != [255, 255, 255]:
+                        descriptor['tint'] = rgba + [255]
+                    descriptor.update({'sliced': props.get('m_Type') == 1,
+                                       'border': [border.w, border.z, border.y, border.x],
+                                       'preserveAspect': bool(props.get('m_PreserveAspect')), 'opacity': tint['a']})
+                    row['image'] = descriptor
                 if 'm_fontSize' in props:
                     font = self.font(ref(component, props['m_fontAsset'])) if props.get('m_fontAsset', {}).get('m_PathID') else None
                     material_pointer = props.get('m_sharedMaterial', {})
@@ -139,6 +143,8 @@ class WindowExporter:
             props = material.parse_as_dict()['m_SavedProperties']
             textures = dict(props['m_TexEnvs'])
             tex = textures.get('_MainTex') or textures.get('_BaseMap')
+            if not tex or not tex.get('m_Texture', {}).get('m_PathID'):
+                raise ValueError('Click effect texture is missing')
             texture = ref(material, tex['m_Texture']).parse_as_object().image
             trans = transform(game).parse_as_dict()
             initial = data['InitialModule']
@@ -153,7 +159,10 @@ class WindowExporter:
 
 
 def main():
-    request = json.load(sys.stdin)
+    try:
+        request = json.load(sys.stdin)
+    except (json.JSONDecodeError, OSError) as error:
+        raise ValueError('Failed to read request') from error
     scene = UnityPy.load(*request['scene'])
     prefabs = [(item, UnityPy.load(*item['inputs'])) for item in request['prefabs']]
     templates = {}
@@ -169,7 +178,10 @@ def main():
     writer = WindowExporter(ui_root, templates)
     export_ui(scene, output, helpers, ref, components, transform)
     theme_file = ui_root / 'theme.json'
-    theme = json.loads(theme_file.read_text(encoding='utf8'))
+    try:
+        theme = json.loads(theme_file.read_text(encoding='utf8'))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError('Failed to read UI theme') from error
     # Keep every generated dependency under the UI cache, separate from CG.
     for part in ['normal', 'adult', 'marker']:
         source = output / theme[part]['file']
@@ -177,7 +189,7 @@ def main():
         theme[part]['file'] = writer.save(name, source.read_bytes())
     theme['native'] = 'story-ui/dotabyss/native/window.json'
     theme_file.write_text(json.dumps(theme, ensure_ascii=False), encoding='utf8')
-    result = {'version': 1, 'frame': {'width': 1920, 'height': 1080}, 'views': {}, 'fonts': {}}
+    result = {'version': 2, 'frame': {'width': 1920, 'height': 1080}, 'views': {}, 'fonts': {}}
     for name, key in [('MenuArea', 'menu'), ('MessageArea', 'message')]:
         root = next(obj for obj in scene.objects if obj.type.name == 'GameObject' and obj.peek_name() == name)
         result['views'][key] = writer.tree(root)

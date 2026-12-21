@@ -16,7 +16,7 @@ export function readStoryUi(root){
     if(meta?.version!==1||meta.file!==themeFile||!Array.isArray(meta.files)||meta.files.length>64)return null;
     for(const item of meta.files){if(!localFile(item.file))return null;const bytes=fs.readFileSync(path.join(root,'library',item.file));if(bytes.length!==item.bytes||sha256(bytes)!==item.sha256)return null;}
     const theme=readJson(path.join(root,'library',themeFile));
-    if(theme.version!==1||!theme.sprites?.message||!theme.sprites.cgMessage||!theme.sprites.cgLine||Object.values<any>(theme.sprites).some(s=>!localFile(s.file)||!meta.files.some(f=>f.file===s.file)))return null;
+    if(![1,2].includes(theme.version)||!theme.sprites?.message||!theme.sprites.cgMessage||!theme.sprites.cgLine||Object.values<any>(theme.sprites).some(s=>!localFile(s.file)||!meta.files.some(f=>f.file===s.file)))return null;
     return {file:themeFile,files:meta.files.map(f=>f.file),frames:meta.frames};
   }catch{return null;}
 }

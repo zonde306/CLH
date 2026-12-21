@@ -42,7 +42,7 @@ function uiFiles(output: string) {
   add(theme.webBackground); add(theme.fullscreen);
   for (const part of ['name', 'body']) if (theme[part]?.font) add(theme[part].font);
   const native = JSON.parse(fs.readFileSync(add(theme.native), 'utf8'));
-  if (native.version !== 1 || !native.views?.menu?.length || !native.views?.message?.length || !native.views?.options?.length
+  if (![1, 2].includes(native.version) || !native.views?.menu?.length || !native.views?.message?.length || !native.views?.options?.length
     || !native.fonts || !Object.keys(native.fonts).length || !native.click?.layers?.length) throw new Error('剧情界面布局不完整。');
   for (const rows of Object.values<any>(native.views)) for (const row of rows) if (row.image) add(row.image.file);
   for (const layer of native.click.layers) add(layer.file);
@@ -71,7 +71,7 @@ export function readStoryUi(root: string) {
         if (!item || item.bytes !== bytes.length || item.sha256 !== sha256(bytes)) return null;
       }
     }
-    return { file: THEME_FILE, files, exportVersion: 6, source: 'local-cache', origin: manifest.origin };
+    return { file: THEME_FILE, files, exportVersion: 7, source: 'local-cache', origin: manifest.origin };
   } catch { return null; }
 }
 

@@ -9,9 +9,9 @@ import re
 import sys
 import zlib
 
-import UnityPy
-from PIL import Image
-from UnityPy.classes.PPtr import PPtr
+import UnityPy  # type: ignore
+from PIL import Image  # type: ignore
+from UnityPy.classes.PPtr import PPtr  # type: ignore
 from animation import motion3, native_motion
 from animator import animator_program
 from ui_export import export_ui, ui_sprite_image
@@ -19,6 +19,8 @@ from materials import save_render_profile
 from effects import export_particles
 
 helper_spec = importlib.util.spec_from_file_location('local_unity_assets', pathlib.Path(__file__).with_name('unity_assets.py'))
+if helper_spec is None or helper_spec.loader is None:
+    raise ImportError('unity_assets helper is unavailable')
 helpers = importlib.util.module_from_spec(helper_spec)
 helper_spec.loader.exec_module(helpers)
 
@@ -171,7 +173,11 @@ def live2d(game, request, root):
         files.append(file)
         return name
     if previous:
-        texture_names = json.loads((root / output_folder / 'model.model3.json').read_text(encoding='utf8'))['FileReferences']['Textures']
+        try:
+            model3 = json.loads((root / output_folder / 'model.model3.json').read_text(encoding='utf8'))
+        except (OSError, json.JSONDecodeError) as error:
+            raise ValueError('Existing Live2D model metadata is invalid') from error
+        texture_names = model3['FileReferences']['Textures']
     else:
         save('model.moc3', moc)
         texture_names = []
@@ -263,7 +269,10 @@ def export(request, root, env):
 
 
 def main():
-    request = json.load(sys.stdin)
+    try:
+        request = json.load(sys.stdin)
+    except (json.JSONDecodeError, OSError) as error:
+        raise ValueError('Failed to read request') from error
     root = pathlib.Path(request['output']).resolve()
     root.mkdir(parents=True, exist_ok=True)
     result = {'resources': [], 'issues': []}

@@ -1,4 +1,5 @@
 import {getCatalogKind,setCatalogKind} from './character-content.ts';
+import {spriteUrl} from '../../../app/viewer/sprite-sheet.ts';
 const node=(tag,className='',text=''):any=>{const el=document.createElement(tag);el.className=className;if(text)el.textContent=text;return el;};
 export class CatalogView{
   constructor(private api){}
@@ -15,7 +16,7 @@ export class CatalogView{
       const card=this.api.characterCard(character),picture=card.querySelector('.character-thumbnail');
       card.dataset.kind=character.kind;card.dataset.rarity=character.rarityId||'';
       const frame=character.kind==='artist'?library.characterFrames?.artist:library.characterFrames?.impression?.[character.rarityId];
-      if(picture&&frame){const image=node('img','gc-card-frame');image.src=this.api.asset(frame);image.alt='';image.setAttribute('aria-hidden','true');picture.append(image);}
+      if(picture&&frame){const image=node('img','gc-card-frame');image.alt='';image.setAttribute('aria-hidden','true');picture.append(image);if(typeof frame==='string')image.src=this.api.asset(frame);else if(typeof frame.file==='string'&&!frame.rect)image.src=this.api.asset(frame.file);else spriteUrl(frame,this.api.asset).then(url=>{if(image.isConnected)image.src=url;}).catch(error=>console.warn('角色卡框渲染失败',error));}
       card.querySelector('.character-caption small').textContent=character.collected?'已保存资源':'尚未获取';
       grid.append(card);
     }

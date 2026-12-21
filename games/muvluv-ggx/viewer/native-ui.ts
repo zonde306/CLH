@@ -1,3 +1,5 @@
+import { spriteUrl } from '../../../app/viewer/sprite-sheet.ts';
+
 const cache=new Map();
 const rgba=color=>`rgba(${Math.round(color.r*255)},${Math.round(color.g*255)},${Math.round(color.b*255)},${color.a??1})`;
 const px=value=>`calc(${value} * var(--native-unit))`;
@@ -13,7 +15,7 @@ export async function loadNativeUi(file,asset){
   const key=asset(file);
   if(!cache.has(key))cache.set(key,(async()=>{
     const response=await fetch(key);if(!response.ok)throw new Error('原版窗口素材读取失败，请下载播放器 UI 后重试。');
-    const data=await response.json();if(data.version!==1||!data.views?.menu||!data.views?.options)throw new Error('原版窗口素材版本无效。');
+    const data=await response.json();if(![1,2].includes(data.version)||!data.views?.menu||!data.views?.options)throw new Error('原版窗口素材版本无效。');
     const fonts={};
     await Promise.all(Object.entries<any>(data.fonts||{}).map(async([name,file])=>{
       const response=await fetch(asset(file));if(!response.ok)throw new Error('原版字体图集读取失败。');
@@ -100,10 +102,14 @@ export class NativeUiView{
     this.rows=keyedRows(rows).map(row=>({...row,anchor:[...row.anchor],position:[...row.position],size:[...row.size]}));
     for(const row of this.rows){
       const el=document.createElement('div');el.className='muv-native-node';el.dataset.nativePath=row.path;el.hidden=!row.active;
-      if(row.image){const graphic=document.createElement('div');graphic.className='muv-native-image';const url='url("'+asset(row.image.file)+'")';
-        if(row.image.sliced&&row.image.border.some(v=>v>0)){graphic.style.borderImageSource=url;graphic.style.borderImageSlice=row.image.border.join(' ')+' fill';graphic.style.borderWidth=row.image.border.map(px).join(' ');graphic.style.borderStyle='solid';graphic.style.borderColor='transparent';}
-        else{graphic.style.backgroundImage=url;graphic.style.backgroundSize=row.image.preserveAspect?'contain':'100% 100%';}
-        graphic.style.opacity=String(row.image.opacity??1);el.append(graphic);
+      if(row.image){const graphic=document.createElement('div');graphic.className='muv-native-image';graphic.style.opacity=String(row.image.opacity??1);el.append(graphic);
+        const paint=(source)=>{const url=`url("${source}")`;
+          if(row.image.sliced&&row.image.border.some(v=>v>0)){graphic.style.borderImageSource=url;graphic.style.borderImageSlice=`${row.image.border.join(' ')} fill`;graphic.style.borderWidth=row.image.border.map(px).join(' ');graphic.style.borderStyle='solid';graphic.style.borderColor='transparent';}
+          else{graphic.style.backgroundImage=url;graphic.style.backgroundSize=row.image.preserveAspect?'contain':'100% 100%';}
+        };
+        if(typeof row.image==='string')paint(asset(row.image));
+        else if(!row.image.rect)paint(asset(row.image.file));
+        else spriteUrl(row.image,asset).then(paint).catch(error=>console.error('原版窗口图片渲染失败。',error));
       }
       let text;if(row.text){text=document.createElement('span');text.className='muv-native-text';el.append(text);}
       if(row.clip)el.style.overflow='hidden';
@@ -125,7 +131,7 @@ export class NativeUiView{
   setText(path,text,style?: any){const value=this.nodes.get(path);if(!value?.text)return;value.row.text={...value.row.text,...style,value:String(text)};
     const font=this.fonts[value.row.text.font]||Object.values<any>(this.fonts)[0];paintText(value.text,String(text),font,value.row.text,value.rect.width,value.rect.height);
   }
-  setImage(path,file){const el=this.get(path)?.querySelector(':scope > .muv-native-image');if(el){el.style.borderImageSource='none';el.style.borderWidth='0';el.style.backgroundImage='url("'+this.asset(file)+'")';el.style.backgroundSize='100% 100%';}}
+  setImage(path,file){const el=this.get(path)?.querySelector(':scope > .muv-native-image');if(el){el.style.borderImageSource='none';el.style.borderWidth='0';el.style.backgroundImage=`url("${this.asset(file)}")`;el.style.backgroundSize='100% 100%';}}
   setOpacity(path,value){const image=this.get(path)?.querySelector(':scope > .muv-native-image');if(image)image.style.opacity=String(value);}
   bind(path,label,action){const el=this.get(path);if(!el)throw new Error('原版窗口缺少控件：'+path);
     el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',label);el.classList.add('muv-native-button');

@@ -25,7 +25,7 @@ function uiFiles(output: string) {
     files.add(file); return target;
   };
   const native = JSON.parse(fs.readFileSync(add(WINDOW_FILE), 'utf8'));
-  if (native.version !== 1 || native.game !== 'muvluv-ggx'
+  if (![1, 2].includes(native.version) || native.game !== 'muvluv-ggx'
     || ['menu', 'options', 'confirm', 'logRow'].some(name => !Array.isArray(native.views?.[name]) || !native.views[name].length)
     || !native.fonts || !Object.keys(native.fonts).length) throw new Error('Muv-Luv 界面布局不完整。');
   for (const rows of Object.values<any>(native.views)) for (const row of rows) if (row.image) add(row.image.file);

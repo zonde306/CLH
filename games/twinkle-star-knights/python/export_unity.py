@@ -6,7 +6,7 @@ import pathlib
 import re
 import sys
 
-import UnityPy
+import UnityPy  # type: ignore
 from images import sprite_image
 
 
@@ -109,7 +109,10 @@ def main(request):
         if len(texts) != 1:
             raise ValueError('Expected one catalog TextAsset')
         data = raw(texts[0].parse_as_dict()['m_Script'])
-        json.loads(data)
+        try:
+            json.loads(data)
+        except (ValueError, TypeError) as error:
+            raise ValueError('Catalog TextAsset is not valid JSON') from error
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(data)
         return {'file': str(output)}
@@ -126,6 +129,8 @@ def main(request):
             key = tuple(item['files'])
             if key != current_key:
                 env, current_key = UnityPy.load(*key), key
+            if env is None:
+                raise ValueError('Game bundle is unavailable')
             matches = [obj for name, obj in env.container.items() if name.lower() == item['internalId'].lower() and obj.type.name == item['type'].split('.')[-1]]
             # Custom MonoBehaviours are exposed under their Unity base type.
             if not matches and item['kind'] in ('spine', 'story'):
@@ -163,4 +168,8 @@ def main(request):
 
 
 if __name__ == '__main__':
-    print(json.dumps(main(json.load(sys.stdin)), ensure_ascii=False))
+    try:
+        request = json.load(sys.stdin)
+    except (json.JSONDecodeError, OSError) as error:
+        raise ValueError('Failed to read request') from error
+    print(json.dumps(main(request), ensure_ascii=False))
