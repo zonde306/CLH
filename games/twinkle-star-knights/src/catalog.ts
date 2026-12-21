@@ -74,7 +74,9 @@ export async function prepareCatalog(root: string, { resources = new Resources(r
   }
   const master = groups[0].find(a => a.internalId === 'Assets/Adventure/Master.chapter.asset' && a.type === 'Utage.AdvChapterData');
   if (!master) throw new Error('缺少角色与场景配置。');
-  const files = []; for (const name of bundleNames(groups[0], master)) files.push(await resources.get(name));
+  // Master 配置包的地址固定不变，但内容会随版本更新；刷新目录时必须一并重下，
+  // 否则会继续用旧包导出 scene-settings，导致新角色被 catalogFromLocations 过滤掉。
+  const files = []; for (const name of bundleNames(groups[0], master)) files.push(await resources.get(name, refresh));
   const settingsPath = path.join(metadata, 'scene-settings.json');
   await runUnity({ command: 'settings', files, output: settingsPath });
   const catalog = catalogFromLocations(groups, readJson(settingsPath));
