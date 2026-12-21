@@ -135,6 +135,8 @@ export interface PageElements {
   'batch-scope': HTMLElementTagNameMap['select'];
   'batch-ids': HTMLElementTagNameMap['textarea'];
   'batch-ids-field': HTMLElementTagNameMap['div'];
+  'batch-uncollected': HTMLElementTagNameMap['input'];
+  'batch-uncollected-field': HTMLElementTagNameMap['label'];
   'batch-retry': HTMLElementTagNameMap['input'];
   'batch-summary': HTMLElementTagNameMap['p'];
   'queue-dialog': HTMLElementTagNameMap['dialog'];

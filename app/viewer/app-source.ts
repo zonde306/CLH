@@ -903,6 +903,16 @@ function batchCandidates(target) {
   if (target === 'missing') return items.filter(character => character.collected);
   return items;
 }
+function findLibraryCharacter(id) {
+  return library.characters.flatMap(character => [character, ...(character.skins || []), ...(character.styles || [])])
+    .find(character => character.id === id);
+}
+function batchSelectedIds() {
+  const custom = parseIds($('batch-ids').value);
+  const ids = custom.length ? custom : batchCandidates($('batch-target').value).map(character => character.id);
+  if (!$('batch-uncollected').checked) return ids;
+  return ids.filter(id => !findLibraryCharacter(id)?.collected);
+}
 function batchScopes() {
   const scopes = currentSession.profile.scopes || {};
   return Object.entries(scopes).filter(([, value]: any) => value && typeof value.label === 'string' && !value.cachedLabel);
@@ -935,6 +945,8 @@ function openBatchDialog({ mode = 'batch', id = null }: any = {}) {
   // and the free-form id box instead of showing the generic batch form.
   $('batch-target-field').hidden = single;
   $('batch-ids-field').hidden = single;
+  $('batch-uncollected-field').hidden = single;
+  $('batch-uncollected').checked = false;
   $('batch-retry').checked = false;
   $('batch-ids').value = single ? String(id) : '';
   $('batch-submit').textContent = single ? '加入队列' : '加入队列';
@@ -950,17 +962,14 @@ function updateBatchSummary() {
     $('batch-summary').textContent = `即将把「${name}」加入“${scopeLabel}”下载队列。`;
     return;
   }
-  const custom = parseIds($('batch-ids').value);
-  const count = custom.length ? custom.length : batchCandidates($('batch-target').value).length;
+  const count = batchSelectedIds().length;
   $('batch-summary').textContent = `即将把 ${count} 个角色加入“${scopeLabel}”下载队列。`;
 }
 async function submitBatch(event) {
   event.preventDefault();
   if (!currentSession || !library) return;
   const scope = $('batch-scope').value;
-  const ids = batchMode === 'role' && batchRoleId ? [String(batchRoleId)]
-    : (parseIds($('batch-ids').value).length ? parseIds($('batch-ids').value)
-      : batchCandidates($('batch-target').value).map(character => character.id));
+  const ids = batchMode === 'role' && batchRoleId ? [String(batchRoleId)] : batchSelectedIds();
   if (!ids.length) { $('batch-message').textContent = '没有可加入队列的角色。'; $('batch-message').hidden = false; return; }
   const button = $('batch-submit'); button.disabled = true;
   try {
@@ -1054,6 +1063,7 @@ $('batch-dialog').addEventListener('close', () => {});
 $('batch-target').addEventListener('change', updateBatchSummary);
 $('batch-scope').addEventListener('change', updateBatchSummary);
 $('batch-ids').addEventListener('input', updateBatchSummary);
+$('batch-uncollected').addEventListener('change', updateBatchSummary);
 $('batch-form').addEventListener('submit', submitBatch);
 $('batch-cancel').addEventListener('click', () => $('batch-dialog').close());
 $('batch-close').addEventListener('click', () => $('batch-dialog').close());

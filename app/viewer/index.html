@@ -135,6 +135,7 @@
         <label class="discovery-field" for="batch-ids">自定义编号 <span>可选，每行或逗号分隔，支持 ID 范围</span></label>
         <textarea id="batch-ids" class="batch-ids-input" rows="3" maxlength="12000" placeholder="留空按上面选择；也可填写编号或范围，例如 101, 102-105"></textarea>
       </div>
+      <label class="filter-check" id="batch-uncollected-field"><input type="checkbox" id="batch-uncollected">仅下载未获取的角色（跳过已保存资源的角色）</label>
       <label class="filter-check"><input type="checkbox" id="batch-retry">仅补齐缺失资源（已保存的跳过）</label>
       <p id="batch-summary" class="note"></p>
       <p id="batch-message" class="note" role="alert" hidden></p>
