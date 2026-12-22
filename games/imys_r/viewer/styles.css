@@ -1,0 +1,24 @@
+body[data-game="imys_r"] .story-dialog[data-story-engine="imys-r"]{width:min(1120px,calc(100vw - 24px),max(320px,calc(132dvh - 390px)));padding:16px 18px}
+.imys-reader{display:flex;flex-direction:column;gap:10px;outline-offset:3px}
+.imys-reader [hidden]{display:none!important}
+.imys-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 30% 20%,#3a4a68,#141c2d 60%,#090d16);color:#fff;cursor:pointer;user-select:none;touch-action:manipulation;container-type:inline-size;font-family:"Noto Sans JP","Yu Gothic","Microsoft YaHei",sans-serif;border:1px solid rgba(200,220,250,.18);border-radius:6px}
+.imys-scene{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 40%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 12px,rgba(0,0,0,.03) 12px 24px)}
+.imys-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.imys-background-label{position:absolute;left:1.4cqw;top:1.2cqw;z-index:1;padding:.35cqw .8cqw;border:1px solid rgba(220,235,255,.22);border-radius:999px;background:rgba(8,14,26,.48);color:rgba(235,244,255,.78);font-size:1.1cqw;line-height:1.35;letter-spacing:.02em;backdrop-filter:blur(3px)}
+.imys-voice-label{position:absolute;right:1.4cqw;top:1.2cqw;z-index:4;max-width:45%;padding:.35cqw .8cqw;border:1px solid rgba(220,235,255,.28);border-radius:999px;background:rgba(8,14,26,.58);color:#eaf3ff;font-size:1.05cqw;line-height:1.35;cursor:pointer;pointer-events:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imys-voice-label:hover{background:rgba(120,175,235,.42)}
+.imys-characters{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.imys-character{position:absolute;bottom:-3%;height:96%;transform:translateX(-50%);transition:left .18s ease;filter:drop-shadow(0 6px 12px rgba(0,0,0,.38))}
+.imys-character-image{display:block;height:100%;width:auto;max-width:none;object-fit:contain}
+.imys-dialogue{position:absolute;left:6%;right:6%;bottom:4%;z-index:3;min-height:24%;padding:1.5cqw 1.8cqw 1.3cqw;background:linear-gradient(180deg,rgba(11,18,34,.78),rgba(6,10,20,.94));border:1px solid rgba(190,215,250,.25);border-radius:.5cqw;box-shadow:0 8px 28px rgba(0,0,0,.38);pointer-events:none}
+.imys-dialogue.narration{background:linear-gradient(180deg,rgba(11,18,34,.66),rgba(6,10,20,.88))}
+.imys-speaker{display:inline-block;margin:0 0 .55cqw;padding:.15cqw 1.05cqw;border-radius:999px;background:rgba(120,175,235,.32);color:#f4f9ff;font-size:2.05cqw;line-height:1.35;letter-spacing:.04em}
+.imys-dialogue.narration .imys-speaker{display:none}
+.imys-text{margin:0;color:#fff;font-size:1.85cqw;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.75);min-height:5.4cqw}
+.imys-dialogue.narration .imys-text{color:#e8f0fb;font-size:1.72cqw}
+.imys-choices{display:flex;flex-direction:column;align-items:stretch;gap:.7cqw;margin-top:.6cqw;pointer-events:auto}
+.imys-choice{width:100%;padding:.9cqw 1.2cqw;border:1px solid rgba(200,225,255,.4);border-radius:.4cqw;background:linear-gradient(180deg,rgba(58,92,142,.85),rgba(28,46,78,.92));color:#f5faff;font-size:1.55cqw;line-height:1.4;text-align:left;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.imys-choice:hover,.imys-choice:focus-visible{background:linear-gradient(180deg,rgba(92,140,205,.95),rgba(44,76,124,.98));transform:translateX(.25cqw);outline:2px solid rgba(210,232,255,.65);outline-offset:2px}
+.imys-controls .story-controls-position{font-variant-numeric:tabular-nums}
+.imys-error{margin:24px;color:var(--ink);font-size:14px;line-height:1.7;text-align:center}
+@media(max-width:640px){body[data-game="imys_r"] .story-dialog[data-story-engine="imys-r"]{width:calc(100vw - 16px);padding:10px}.imys-background-label,.imys-voice-label{font-size:10px;padding:3px 7px}.imys-dialogue{left:4%;right:4%;bottom:3%;min-height:26%;padding:8px 10px}.imys-speaker{font-size:13px;margin-bottom:4px;padding:2px 8px}.imys-text{font-size:13px;line-height:1.55;min-height:64px}.imys-dialogue.narration .imys-text{font-size:12px}.imys-choice{font-size:12px;padding:7px 9px}.imys-choices{gap:5px}.imys-character{height:88%}}
