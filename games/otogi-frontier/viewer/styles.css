@@ -1,0 +1,45 @@
+body[data-game="otogi-frontier"] .story-dialog[data-story-engine="otogi"]{width:min(1260px,calc(100vw - 24px),max(300px,calc(132dvh - 390px)));padding:16px 18px}
+.otogi-reader{display:flex;flex-direction:column;gap:10px;outline-offset:3px}
+.otogi-reader [hidden]{display:none!important}
+.otogi-stage{position:relative;width:100%;aspect-ratio:1280/750;overflow:hidden;background:#080d18;color:#fff;cursor:pointer;user-select:none;touch-action:manipulation;container-type:inline-size;font-family:"Noto Sans JP","Yu Gothic","Microsoft YaHei",sans-serif}
+.otogi-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.otogi-actors{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.otogi-actor{position:absolute;top:50%;width:156.25%;height:266.6667%;transform:translate(-50%,-50%);filter:brightness(.6);transition:filter .18s,opacity .25s}
+.otogi-actor.talking{filter:brightness(1);z-index:2}
+.otogi-actor.fade-in{animation:otogi-actor-in .35s ease-out}
+.otogi-actor img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;max-width:none}
+@keyframes otogi-actor-in{from{opacity:0;transform:translate(-50%,-50%) translateY(1.5%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.otogi-motion{position:absolute;inset:0;z-index:2;pointer-events:none}
+.otogi-motion canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
+.otogi-fade{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.otogi-fade.play{animation:otogi-fade .5s ease-out}
+@keyframes otogi-fade{0%{opacity:0}22%{opacity:.9}100%{opacity:0}}
+.otogi-dialogue{position:absolute;left:14%;right:14%;bottom:3%;z-index:5;min-height:20%;padding:1.4cqw 1.8cqw 1.2cqw;background:linear-gradient(180deg,rgba(11,18,34,.72),rgba(6,10,20,.92));border:1px solid rgba(190,215,250,.22);border-radius:.5cqw;box-shadow:0 8px 28px rgba(0,0,0,.38);pointer-events:none}
+.otogi-speaker{display:inline-block;margin:0 0 .5cqw;padding:.15cqw 1.1cqw;border-radius:999px;background:rgba(120,175,235,.3);color:#f4f9ff;font-size:2.05cqw;line-height:1.35;letter-spacing:.04em}
+.otogi-text{margin:0;color:#fff;font-size:1.8cqw;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.75);min-height:5.2cqw}
+.otogi-tools{position:absolute;right:1.4cqw;top:1.4cqw;z-index:8;display:flex;flex-wrap:wrap;gap:.55cqw;justify-content:flex-end;pointer-events:none}
+.otogi-tool{pointer-events:auto;min-height:0;padding:.45cqw .85cqw;border:1px solid rgba(220,235,255,.45);border-radius:999px;background:rgba(10,18,34,.65);color:#eef6ff;font:inherit;font-size:1.15cqw;line-height:1.3;cursor:pointer;backdrop-filter:blur(4px)}
+.otogi-tool:hover{background:rgba(30,55,90,.8)}
+.otogi-tool[aria-pressed="true"]{background:#d7ebff;color:#13243d;border-color:#fff}
+.otogi-notice{position:absolute;left:1.4cqw;top:1.4cqw;z-index:7;max-width:52%;padding:.45cqw .9cqw;border-radius:.4cqw;background:rgba(58,42,15,.78);border:1px solid rgba(240,200,120,.45);color:#ffe7b4;font-size:1.1cqw;line-height:1.45;pointer-events:none}
+.otogi-end{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:6;padding:.9cqw 2cqw;border-radius:999px;background:rgba(8,14,26,.86);border:1px solid rgba(210,230,255,.35);color:#fff;font-size:1.7cqw;pointer-events:none}
+.otogi-overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:2.5cqw;background:rgba(4,8,18,.72);backdrop-filter:blur(3px);pointer-events:auto;cursor:default}
+.otogi-modal{width:min(78%,620px);max-height:86%;display:flex;flex-direction:column;gap:1.2cqw;padding:2cqw;border:1px solid rgba(200,220,250,.25);border-radius:.7cqw;background:#101a2d;color:#eaf3ff;box-shadow:0 18px 60px rgba(0,0,0,.55);font-size:1.35cqw;cursor:auto}
+.otogi-modal-title{margin:0;font-size:1.8cqw;font-weight:600}
+.otogi-history-list{overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:.55cqw;padding-right:.4cqw}
+.otogi-history-row{display:flex;flex-direction:column;gap:.25cqw;width:100%;padding:.7cqw .85cqw;border:1px solid rgba(190,215,250,.16);border-radius:.4cqw;background:rgba(255,255,255,.04);color:#eaf3ff;font:inherit;text-align:left;cursor:pointer}
+.otogi-history-row:hover{background:rgba(120,170,240,.16)}
+.otogi-history-row[aria-current="true"]{border-color:rgba(150,200,255,.65);background:rgba(100,155,225,.18)}
+.otogi-history-row strong{font-size:1.15cqw;color:#a9d4ff}
+.otogi-history-row span{font-size:1.25cqw;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.otogi-setting-row{display:flex;align-items:center;justify-content:space-between;gap:1.2cqw;font-size:1.3cqw}
+.otogi-setting-row input[type="range"]{width:55%;accent-color:#8dc4ff}
+.otogi-setting-row output{min-width:2.5em;text-align:right;font-variant-numeric:tabular-nums;color:#a9d4ff}
+.otogi-setting-check{display:flex;align-items:center;gap:.6cqw;font-size:1.3cqw;cursor:pointer}
+.otogi-setting-check input{accent-color:#8dc4ff}
+.otogi-modal-footer{display:flex;justify-content:flex-end;gap:.8cqw;flex-wrap:wrap}
+.otogi-modal-button{padding:.55cqw 1.1cqw;border:1px solid rgba(200,220,250,.3);border-radius:.4cqw;background:rgba(255,255,255,.06);color:#eaf3ff;font:inherit;font-size:1.25cqw;cursor:pointer}
+.otogi-modal-button:hover{background:rgba(140,190,250,.2)}
+.otogi-modal-button.primary{background:#9ecbff;color:#10203a;border-color:#cbe4ff}
+.otogi-error{margin:24px;color:var(--ink);font-size:14px;line-height:1.7;text-align:center}
+@media(max-width:640px){body[data-game="otogi-frontier"] .story-dialog[data-story-engine="otogi"]{width:calc(100vw - 16px);padding:10px}.otogi-tool{font-size:10px;padding:4px 7px}.otogi-notice{font-size:10px;max-width:60%}.otogi-modal{width:92%;font-size:11px;padding:12px}.otogi-modal-title{font-size:14px}.otogi-history-row strong{font-size:11px}.otogi-history-row span{font-size:11px}.otogi-setting-row,.otogi-setting-check{font-size:11px}.otogi-modal-button{font-size:11px;padding:5px 9px}}

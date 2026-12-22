@@ -4,8 +4,8 @@ export ={...{
   "label": "童话边境",
   "title": "OTOGI FRONTIER",
   "favoriteKey": "otogi-favorites-v1",
-  "description": "选择角色，鉴赏立绘、CG 与语音。",
-  "roleDescription": "立绘、CG 与语音鉴赏",
+  "description": "选择角色，鉴赏立绘、CG、剧情与语音。",
+  "roleDescription": "立绘、CG、剧情与语音鉴赏",
   "voiceDescription": "CG 配套语音，可逐段播放。",
   "note": "进化形态归在同一角色中。点收藏按钮可加入收藏。",
   "glyph": "♧",
@@ -14,7 +14,7 @@ export ={...{
     "presentation": true,
     "sections": true,
     "voices": true,
-    "stories": false,
+    "stories": true,
     "motions": true,
     "dynamicCg": false,
     "rarity": true,
@@ -55,6 +55,9 @@ export ={...{
     },
     "voices": {
       "label": "配套语音"
+    },
+    "stories": {
+      "label": "剧情"
     }
   }
 },...content,rarities:require('../src/rarity.ts').RARITIES};

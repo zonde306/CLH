@@ -12,10 +12,11 @@ function readFavorites(value, library) {
 }
 function readRoute(hash, library) {
   const [page, id, section] = String(hash || '').replace(/^#/, '').split('/');
-  return { tab: ['characters', 'favorites'].includes(page) ? page : 'characters', id: ['characters', 'favorites'].includes(page) ? canonicalId(id, library) : null, section: section === 'voices' ? section : 'presentation' };
+  return { tab: ['characters', 'favorites'].includes(page) ? page : 'characters', id: ['characters', 'favorites'].includes(page) ? canonicalId(id, library) : null, section: ['stories', 'voices'].includes(section) ? section : 'presentation' };
 }
 const routeHash = (tab, id, section = 'presentation') => '#' + tab + (id ? '/' + id + '/' + section : '');
 const portraitStatus = character => character.portraits?.length ? '已保存 ' + character.portraits.length + ' 张立绘' : '暂无已保存的立绘。';
-function roleContent(library, character) { return { portraits: character.portraits || [], cg: character.cg || [], stories: [],
+function roleContent(library, character) { return { portraits: character.portraits || [], cg: character.cg || [],
+  stories: (library.stories || []).filter(item => item.character === character.id).sort((a, b) => (a.chapter || 0) - (b.chapter || 0)),
   voices: (library.audio || []).filter(item => item.character === character.id && !['music', 'sound'].includes(item.context)), motions: (library.skeletons || []).filter(item => item.character === character.id) }; }
 export { catalogCharacters, readFavorites, readRoute, routeHash, portraitStatus, roleContent };

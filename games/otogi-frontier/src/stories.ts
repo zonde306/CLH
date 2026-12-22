@@ -12,7 +12,11 @@ function sourceFile(root, scene, kind) { if (!validId(scene) || !['scene', 'adul
 function validateSource(data, scene, kind) {
   if (kind === 'adult') {
     if (String(data?.Id) !== scene || !Array.isArray(data.MAdultDetails)) throw new Error('CG 剧情编号或格式不匹配。');
-  } else if (!Array.isArray(data) || !data.length || data.some(item => String(item.MSceneId) !== scene || !Array.isArray(item.MRichSceneDetails) || !Array.isArray(item.MSceneDetails))) throw new Error('剧情编号或格式不匹配。');
+  } else {
+    const scenes = Array.isArray(data) ? data : data && typeof data === 'object' ? [data] : [];
+    if (!scenes.length || scenes.some(item => String(item?.MSceneId ?? item?.Id) !== scene || !Array.isArray(item.MSceneDetails)
+      || item.MRichSceneDetails !== undefined && !Array.isArray(item.MRichSceneDetails))) throw new Error('剧情编号或格式不匹配。');
+  }
   return data;
 }
 const resourceName = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(value) ? value : null;
@@ -22,19 +26,29 @@ function normalizeStory(spec, sceneData, adultData, aliases: any = {}) {
   const dependency = (name, kind, url, extra: any = {}) => { dependencies.set(kind + ':' + name, { name, kind, url, ...extra }); return kind + ':' + name; };
   const voice = (scene, group) => dependency('voice_' + group + '_' + scene, 'voices', BASE + 'sound/voice/' + group + '/voice_' + group + '_' + scene, { group: group === 'still' ? 'CG 配音' : '剧情配音', scene });
   let voiceCounter = 0;
-  if (sceneData) for (const scene of [...sceneData].sort((a, b) => a.Order - b.Order)) {
-    const rows = scene.UseRichScene ? scene.MRichSceneDetails : scene.MSceneDetails;
+  const sceneList = sceneData ? (Array.isArray(sceneData) ? sceneData : [sceneData]) : [];
+  for (const scene of [...sceneList].sort((a, b) => (a.Order ?? 0) - (b.Order ?? 0))) {
+    const rows = scene.UseRichScene ? scene.MRichSceneDetails || [] : scene.MSceneDetails || [];
     if (rows.length) voice(spec.scene, 'adventure');
-    for (const row of [...rows].sort((a, b) => a.Order - b.Order)) {
+    for (const row of [...rows].sort((a, b) => (a.Order ?? a.ViewOrder ?? 0) - (b.Order ?? b.ViewOrder ?? 0))) {
       if (resourceName(row.BackgroundImage)) emit('spine_image', dependency(row.BackgroundImage, 'backgrounds', BASE + 'bg/adventure/' + row.BackgroundImage));
-      if (resourceName(row.Bgm)) emit('music', dependency(row.Bgm, 'music', BASE + 'sound/bgm/' + row.Bgm));
-      const actors = (row.Characters || []).filter(actor => validId(actor.MMonsterId)).map(actor => ({ id: String(actor.MMonsterId), position: actor.Position,
-        facial: actor.Facial, talking: !!actor.IsTalking, fadeIn: !!actor.FadeIn,
-        reference: dependency('chara/homestand/' + actor.MMonsterId, 'actors', BASE + 'chara/homestand/' + actor.MMonsterId, { assetCharacter: String(actor.MMonsterId) }) }));
-      emit('actors', actors); if (row.SceneChangeEffectType) emit('transition', 'fade');
-      let reference = resourceName(row.Voice || row.VoiceName) ? 'intro:' + (row.Voice || row.VoiceName) : '';
+      const bgm = row.Bgm ?? row.BGM;
+      if (resourceName(bgm)) emit('music', dependency(bgm, 'music', BASE + 'sound/bgm/' + bgm));
+      const richActors = Array.isArray(row.Characters)
+        ? row.Characters.filter(actor => validId(actor.MMonsterId)).map(actor => ({ id: String(actor.MMonsterId), position: actor.Position,
+          facial: actor.Facial, talking: !!actor.IsTalking, fadeIn: !!actor.FadeIn,
+          reference: dependency('chara/homestand/' + actor.MMonsterId, 'actors', BASE + 'chara/homestand/' + actor.MMonsterId, { assetCharacter: String(actor.MMonsterId) }) }))
+        : [];
+      const actors = richActors.length || Array.isArray(row.Characters) ? richActors
+        : validId(row.MMonsterId) ? [{ id: String(row.MMonsterId), position: row.Position, facial: row.EmotionId, talking: true, fadeIn: false,
+          reference: dependency('chara/homestand/' + row.MMonsterId, 'actors', BASE + 'chara/homestand/' + row.MMonsterId, { assetCharacter: String(row.MMonsterId) }) }] : [];
+      if (Array.isArray(row.Characters) || validId(row.MMonsterId)) emit('actors', actors);
+      if (row.SceneChangeEffectType) emit('transition', 'fade');
+      const voiceName = row.Voice || row.VoiceName || row.VoiceFileName;
+      let reference = resourceName(voiceName) ? 'intro:' + voiceName : '';
       if (!reference && actors.some(actor => actor.talking && (aliases[actor.id] || actor.id) === spec.character)) reference = 'adventure:' + (++voiceCounter);
-      if (typeof row.Serif === 'string' && row.Serif) emit('mess', String(row.Name || ''), row.Serif, reference);
+      const serif = typeof row.Serif === 'string' ? row.Serif : typeof row.Phrase === 'string' ? row.Phrase : '';
+      if (serif) emit('mess', String(row.Name || ''), serif, reference);
     }
   }
   if (adultData) {
@@ -48,20 +62,26 @@ function normalizeStory(spec, sceneData, adultData, aliases: any = {}) {
       if (typeof row.Serif === 'string' && row.Serif) emit('mess', String(row.Name || ''), row.Serif, resourceName(row.Voice) || '');
     }
   }
-  return { id: spec.id, character: spec.character, scene: spec.scene, commands, dependencies: [...dependencies.values()], dialogue: commands.filter(row => row.command === 'mess').length,
+  const story = { id: spec.id, character: spec.character, scene: spec.scene, commands, dependencies: [...dependencies.values()], dialogue: commands.filter(row => row.command === 'mess').length,
     resources: {}, voices: {}, format: 'otogi', sourceComplete: !!sceneData && (!spec.adult || !!adultData) };
+  return { ...story, ...classifyStory(spec, story, sceneData || adultData ? { scene: sceneData, adult: adultData } : null) };
 }
+function builtInStoryFile(root, spec) { return path.join(root, 'library/stories', spec.id + '.json'); }
 function cachedStories(root, catalog, roles?: any) {
   const stories = [];
   for (const character of catalog.characters.filter(character => !roles || roles.includes(character.id))) for (const spec of character.stories || []) {
     const scene = readJson(sourceFile(root, spec.scene, 'scene'), null), adult = spec.adult ? readJson(sourceFile(root, spec.scene, 'adult'), null) : null;
-    if (!scene && !adult) continue;
+    if (!scene && !adult) {
+      const story = readJson(builtInStoryFile(root, spec), null);
+      if (story?.dialogue) stories.push({ spec, story, source: null });
+      continue;
+    }
     if (scene) validateSource(scene, spec.scene, 'scene'); if (adult) validateSource(adult, spec.scene, 'adult');
     const story = normalizeStory(spec, scene, adult, catalog.aliases); if (story.dialogue) stories.push({ spec, story, source: { scene, adult } });
   }
   return stories;
 }
-function bindStory(story, index, catalog) {
+function bindStory(story, index, _catalog) {
   const resolve = ref => { const dependency = story.dependencies.find(item => item.kind + ':' + item.name === ref); if (!dependency) return null;
     const list = ['voices', 'music', 'sound'].includes(dependency.kind) ? index.audio : index.images;
     return list.find(item => item.resource === dependency.name && (dependency.kind === 'actors' || item.character === story.character))?.file || null; };
@@ -77,17 +97,37 @@ function bindStory(story, index, catalog) {
   }
   return story;
 }
+function classifyStory(spec, story, source: any = null) {
+  const commands = story.commands || [], spineIndex = commands.findIndex(row => row.command === 'spine');
+  const before = spineIndex >= 0 ? commands.slice(0, spineIndex) : commands;
+  const hasAdult = spineIndex >= 0;
+  const hasScene = before.some(row => row.command === 'mess' || row.command === 'spine_image'
+    || row.command === 'actors' && Array.isArray(row.args?.[0]) && row.args[0].length > 0);
+  const category = spec.adult ? 'cg' : 'character', categoryLabel = spec.adult ? 'CG 剧情' : '角色剧情';
+  const missing = [...(hasScene ? [] : ['scene']), ...(spec.adult && !hasAdult ? ['adult'] : [])];
+  const tags = [categoryLabel, spec.adult ? '含成人内容' : '全年龄'];
+  if (!source) tags.push('内置');
+  if (missing.includes('adult')) tags.push('缺 CG 剧情');
+  else if (missing.includes('scene')) tags.push('缺日常剧情');
+  else if (story.sourceComplete) tags.push('完整');
+  else tags.push('不完整');
+  return { adult: !!spec.adult, category, categoryLabel, parts: [...(hasScene ? ['scene'] : []), ...(hasAdult ? ['adult'] : [])],
+    missing, tags, builtIn: !source };
+}
 function writeStories(root, index, catalog) {
   const current = cachedStories(root, catalog);
   index.stories ||= [];
   for (const { spec, story, source } of current) {
     bindStory(story, index, catalog); const folder = path.join(root, 'library/stories'); fs.mkdirSync(folder, { recursive: true });
-    for (const [name, data] of [[spec.id + '.json', story], [spec.id + '.source.json', source]]) {
+    const files: [string, unknown][] = [[spec.id + '.json', story]];
+    if (source) files.push([spec.id + '.source.json', source]);
+    for (const [name, data] of files) {
       const file = path.join(folder, name); fs.writeFileSync(file + '.tmp', JSON.stringify(data)); renameFileSync(file + '.tmp', file);
     }
     const metadata = { id: spec.id, character: spec.character, parent: spec.character, chapter: spec.chapter, scene: spec.scene, title: spec.title,
-      file: 'stories/' + spec.id + '.json', script: 'stories/' + spec.id + '.source.json', scriptFormat: 'json', dialogue: story.dialogue,
-      voiceSaved: Object.values<any>(story.voices).filter(Boolean).length, voiceTotal: Object.keys(story.voices).length, complete: story.sourceComplete, motions: index.skeletons.filter(item => item.character === spec.character && item.scene === spec.scene).map(item => item.id) };
+      file: 'stories/' + spec.id + '.json', script: source ? 'stories/' + spec.id + '.source.json' : 'stories/' + spec.id + '.json', scriptFormat: 'json', dialogue: story.dialogue,
+      voiceSaved: Object.values<any>(story.voices).filter(Boolean).length, voiceTotal: Object.keys(story.voices).length, complete: story.sourceComplete,
+      ...classifyStory(spec, story, source), motions: index.skeletons.filter(item => item.character === spec.character && item.scene === spec.scene).map(item => item.id) };
     const before = index.stories.findIndex(item => item.id === spec.id); if (before < 0) index.stories.push(metadata); else index.stories[before] = metadata;
   }
   for (const character of index.characters) {
@@ -95,4 +135,4 @@ function writeStories(root, index, catalog) {
     if (character.stories.length) character.collected = true;
   }
 }
-export { API, storySources, sourceFile, validateSource, normalizeStory, cachedStories, bindStory, writeStories };
+export { API, storySources, sourceFile, builtInStoryFile, validateSource, normalizeStory, cachedStories, bindStory, classifyStory, writeStories };

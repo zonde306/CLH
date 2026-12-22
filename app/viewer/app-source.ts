@@ -21,7 +21,6 @@ const routeHash = (...args) => currentSession.profile.routeHash(...args);
 const combinedCg = () => currentSession.profile.features.motions && !currentSession.profile.features.dynamicCg;
 const motionLabel = () => currentSession?.profile.features.dynamicCg ? '动态 CG' : 'CG';
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: unknown) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = String(text); return node; };
-const clean = text => String(text || '').replace(/<br\s*\/?\s*>/gi, '\n').replace(/<\/?(?:color|size|b|i|ruby|rt|font)(?:=[^>]*)?>/gi, '').replace(/\\n/g, '\n');
 const sessions = new Map();
 const moduleLoads = new Map(), moduleRevisions = new Map();
 function forgetGameModule(id) {
@@ -54,12 +53,13 @@ const audition = $('role-voice-player');
 let catalogState;
 let library, tab = 'characters', limit = 72, selectedRole = null, roleSection = 'presentation', selectedVoiceFile = null;
 let searchTimer, toastTimer, polling, statusGeneration = 0, collectionRunning = false, collectionJob = null;
+let storyCategory = 'all', currentStories: any[] = [];
 let preview, previewGeneration = 0, storyReader, storyGeneration = 0;
 let inlineModel = null, inlinePlayer, motionGeneration = 0, inlineFailed = false;
 let portraitModel = null, portraitPlayer, portraitGeneration = 0, portraitFailed = false;
 let appliedHash = null;
 let gameView = null;
-let queueItems = [], queueGeneration = 0, queuePolling, queueOpen = false, queueRetry = false;
+let queueItems = [], queueGeneration = 0, queuePolling, queueOpen = false;
 const catalogSelects = [...document.querySelectorAll<HTMLSelectElement>('.catalog-select')].map(enhanceSelect);
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 let pageAnimation: Animation, renderedRoute = '';
@@ -72,7 +72,7 @@ function revealPage(page: HTMLElement) {
 reducedMotion?.addEventListener('change', () => { if (reducedMotion.matches) pageAnimation?.cancel(); });
 initializeThemeToggle($('theme-toggle'));
 let catalogLayout = 'grid';
-try { if (localStorage.getItem('vault-catalog-layout-v1') === 'list') catalogLayout = 'list'; } catch {}
+try { if (localStorage.getItem('vault-catalog-layout-v1') === 'list') catalogLayout = 'list'; } catch (error) { console.debug('读取目录布局失败', error); }
 const navigationMedia = window.matchMedia?.('(max-width:760px)');
 function syncNavigation() { $('sidebar-navigation').open = !navigationMedia?.matches; }
 function closeMobileNavigation() { if (navigationMedia?.matches) $('sidebar-navigation').open = false; }
@@ -161,7 +161,7 @@ async function activateGame(project, { focus = false }: any = {}) {
   previewGeneration++; preview?.destroy(); preview = null; storyGeneration++; storyReader?.destroy(); storyReader = null;
   document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach(dialog => dialog.close());
   if (!sessions.has(project.id)) {
-    const session = gameSession(project); try { session.favorites = session.profile.readFavorites(localStorage.getItem(session.profile.favoriteKey)); } catch {}
+    const session = gameSession(project); try { session.favorites = session.profile.readFavorites(localStorage.getItem(session.profile.favoriteKey)); } catch (error) { console.debug('读取收藏失败', error); }
     sessions.set(project.id, session);
   }
   currentSession = sessions.get(project.id); favorites = currentSession.favorites; catalogState = currentSession.views;
@@ -174,7 +174,7 @@ async function activateGame(project, { focus = false }: any = {}) {
   gameView = currentSession.profile.createView?.({ asset, openRole, toggleFavorite, getCharacter, characterCard, isBusy: () => collectionRunning, syncMedia: syncInlineMotion,
     rerender: () => { renderCatalog(); if (selectedRole) renderRole(selectedRole); } }) || null;
   applyCatalogLayout();
-  try { localStorage.setItem('vault-active-game-v1', project.id); } catch {}
+  try { localStorage.setItem('vault-active-game-v1', project.id); } catch (error) { console.debug('保存当前游戏失败', error); }
   try { await loadLibrary(currentSession); }
   catch (error) { if (generation !== gameGeneration) return; $('main-content').setAttribute('aria-busy', 'false'); $('page-description').textContent = error.message; throw error; }
   if (generation !== gameGeneration) return;
@@ -205,7 +205,7 @@ async function loadProjects() {
     $('page-game-title').textContent = 'CLH'; $('footer-game').textContent = '角色资源库'; $('game-note').textContent = '';
     $('header-game').textContent = '角色资源库'; updateGetButtons(); return true;
   }
-  let saved; try { saved = localStorage.getItem('vault-active-game-v1'); } catch {}
+  let saved; try { saved = localStorage.getItem('vault-active-game-v1'); } catch (error) { console.debug('读取当前游戏失败', error); }
   const id = gameFromPath(location.pathname) || saved;
   const project = active || projects.find(project => project.id === id) || projects[0];
   if (!gameFromPath(location.pathname) || project.id !== id) history.replaceState({}, '', '/games/' + project.id + '/' + (location.hash || '#characters'));
@@ -441,6 +441,59 @@ function renderVoices(items) {
     groups.get(groupName).append(button);
   }
 }
+function storyTagClass(tag: string) {
+  if (/成人/.test(tag)) return ' story-tag-adult';
+  if (tag === '内置') return ' story-tag-builtin';
+  if (/缺|不完整/.test(tag)) return ' story-tag-warn';
+  if (/完整/.test(tag)) return ' story-tag-complete';
+  return '';
+}
+function renderStoryFilters() {
+  const filters = $('story-filters'), groups = new Map<string, { key: string; label: string; count: number }>();
+  for (const story of currentStories) if (story.category) {
+    const key = story.category, group = groups.get(key) || { key, label: story.categoryLabel || key, count: 0 };
+    group.count++; groups.set(key, group);
+  }
+  if (!groups.has(storyCategory)) storyCategory = 'all';
+  filters.replaceChildren();
+  if (groups.size < 2) { filters.hidden = true; return; }
+  filters.hidden = false;
+  const add = (key: string, label: string, count: number) => {
+    const button = element('button', 'story-filter', label + ' (' + count + ')');
+    button.type = 'button'; button.setAttribute('aria-pressed', String(storyCategory === key));
+    button.addEventListener('click', () => { storyCategory = key; renderStoryFilters(); renderStoryList(); });
+    filters.append(button);
+  };
+  add('all', '全部', currentStories.length);
+  for (const group of groups.values()) add(group.key, group.label, group.count);
+}
+function renderStoryList() {
+  const list = storyCategory === 'all' ? currentStories : currentStories.filter(story => story.category === storyCategory);
+  $('role-stories').replaceChildren();
+  $('role-stories-empty').hidden = !!list.length;
+  if (!list.length && currentStories.length) $('role-stories-empty').textContent = '该分类暂无剧情。';
+  for (const metadata of list) {
+    const button = element('button', 'role-story-button', metadata.title || '角色剧情');
+    const missing = metadata.downloaded === false;
+    const incomplete = currentSession.profile.requiresCompleteStories && metadata.complete === false;
+    if (missing || incomplete) { button.disabled = true; button.textContent += missing ? ' · 未下载' : ' · 尚未完整'; }
+    if (metadata.dialogue || metadata.voiceTotal) button.title = `${metadata.dialogue || 0} 句 · 配音 ${metadata.voiceSaved || 0}/${metadata.voiceTotal || 0}`;
+    button.addEventListener('click', () => openStory(metadata));
+    const row = element('div', 'role-story-row'); row.append(button);
+    if (Array.isArray(metadata.tags) && metadata.tags.length) {
+      const tags = element('div', 'story-tags');
+      for (const tag of metadata.tags) tags.append(element('span', 'story-tag' + storyTagClass(String(tag)), String(tag)));
+      row.append(tags);
+    }
+    if (incomplete && !missing) row.append(element('span', 'note', (metadata.expectedSegments ? '脚本 ' + (metadata.segments || 0) + '/' + metadata.expectedSegments + ' 段 · ' : '') + '缺少 ' + (metadata.missingAssets ?? '?') + ' 项播放资源，可更新剧情补齐。'));
+    if (metadata.kind === 'audio') row.append(element('span', 'note', '语音短篇'));
+    if (metadata.script) {
+      const link = element('a', 'script-link', metadata.builtIn ? '导出内置脚本' : '下载演出脚本');
+      link.href = asset(metadata.script); link.download = metadata.id + '.' + (metadata.scriptFormat || 'csv'); row.append(link);
+    }
+    $('role-stories').append(row);
+  }
+}
 function renderRole(character) {
   gameView?.renderRole(character, library);
   const resources = roleContent(library, character);
@@ -470,24 +523,11 @@ function renderRole(character) {
   $('role-voice-count').textContent = resources.voices.length;
   $('role-cg-count').textContent = resources.cg.length;
   $('role-motion-count').textContent = resources.motions.length + (combinedCg() ? resources.cg.length : 0);
-  $('role-stories').replaceChildren(); $('role-stories-empty').hidden = !!resources.stories.length;
+  if (!sameRole) storyCategory = 'all';
+  currentStories = resources.stories;
   $('role-stories-empty').textContent = character.storyAvailable === false && currentSession.profile.missingStoryMessage
     ? currentSession.profile.missingStoryMessage : '暂无已保存的角色剧情。';
-  for (const metadata of resources.stories) {
-    const button = element('button', 'role-story-button', metadata.title || '角色剧情');
-    const missing = metadata.downloaded === false;
-    const incomplete = currentSession.profile.requiresCompleteStories && metadata.complete === false;
-    if (missing || incomplete) { button.disabled = true; button.textContent += missing ? ' · 未下载' : ' · 尚未完整'; }
-    button.addEventListener('click', () => openStory(metadata));
-    const row = element('div', 'role-story-row'); row.append(button);
-    if (incomplete && !missing) row.append(element('span', 'note', (metadata.expectedSegments ? '脚本 ' + (metadata.segments || 0) + '/' + metadata.expectedSegments + ' 段 · ' : '') + '缺少 ' + (metadata.missingAssets ?? '?') + ' 项播放资源，可更新剧情补齐。'));
-    if (metadata.kind === 'audio') row.append(element('span', 'note', '语音短篇'));
-    if (metadata.script) {
-      const link = element('a', 'script-link', '下载演出脚本');
-      link.href = asset(metadata.script); link.download = metadata.id + '.' + (metadata.scriptFormat || 'csv'); row.append(link);
-    }
-    $('role-stories').append(row);
-  }
+  renderStoryFilters(); renderStoryList();
   renderGallery(resources.cg);
   $('role-motions').replaceChildren(); $('role-motions-empty').hidden = !!resources.motions.length || combinedCg() && !!resources.cg.length;
   for (const [index, model] of resources.motions.entries()) {
@@ -700,7 +740,7 @@ async function loadLibrary(session = currentSession) {
   const previous = JSON.stringify([...session.favorites]);
   session.favorites = session.profile.readFavorites(previous, session.library);
   if (JSON.stringify([...session.favorites]) !== previous) {
-    try { localStorage.setItem(session.profile.favoriteKey, JSON.stringify([...session.favorites])); } catch {}
+    try { localStorage.setItem(session.profile.favoriteKey, JSON.stringify([...session.favorites])); } catch (error) { console.debug('保存收藏失败', error); }
   }
   if (generation !== gameGeneration || session !== currentSession) return false;
   library = session.library; favorites = session.favorites; applyRoute(); return true;
@@ -824,7 +864,7 @@ async function pollStatus(session = currentSession) {
 document.querySelectorAll<HTMLElement>('.nav-item').forEach(button => button.addEventListener('click', () => setTab(button.dataset.tab)));
 document.querySelectorAll<HTMLElement>('[data-catalog-layout]').forEach(button => button.addEventListener('click', () => {
   catalogLayout = button.dataset.catalogLayout === 'list' ? 'list' : 'grid'; applyCatalogLayout();
-  try { localStorage.setItem('vault-catalog-layout-v1', catalogLayout); } catch {}
+  try { localStorage.setItem('vault-catalog-layout-v1', catalogLayout); } catch (error) { console.debug('保存目录布局失败', error); }
 }));
 document.addEventListener('keydown', event => {
   if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || $('catalog-page').hidden || document.querySelector('dialog[open]') || (event.target as Element)?.closest?.('input,textarea,select,[role=combobox],[contenteditable]')) return;

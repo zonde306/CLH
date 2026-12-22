@@ -20,3 +20,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /games/girls-creation/seed/
+/.codegraph
+/.pi

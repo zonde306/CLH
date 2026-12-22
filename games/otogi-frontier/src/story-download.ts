@@ -14,13 +14,14 @@ async function storySession(root) {
   return session.headers || {};
 }
 async function downloadStories(root, catalog, roles, { fetchResource = fetchPublicResource, headers, refresh = false, onProgress = () => {} }: any = {}) {
-  const sources = catalog.characters.filter(character => roles.includes(character.id)).flatMap(character => (character.stories || []).flatMap(spec => spec.sources.map(source => ({ ...source, scene: spec.scene, character: character.id }))));
+  const sources = catalog.characters.filter(character => roles.includes(character.id)).flatMap(character => (character.stories || []).flatMap(spec => spec.sources.map(source => ({ ...source, scene: spec.scene, character: character.id, storyId: spec.id }))));
   const state = { saved: 0, skipped: 0, checked: 0, targets: sources.length, errors: [] };
   let session = headers;
   for (const source of sources) {
     const file = sourceFile(root, source.scene, source.kind);
     try {
-      if (!refresh && fs.existsSync(file)) { validateSource(readJson(file, null), source.scene, source.kind); state.skipped++; }
+      if (fs.existsSync(file) && !refresh) { validateSource(readJson(file, null), source.scene, source.kind); state.skipped++; }
+      else if (!fs.existsSync(file) && fs.existsSync(path.join(root, 'library/stories', source.storyId + '.json'))) state.skipped++;
       else {
         const url = new URL(source.url);
         if (url.origin !== API || !/^\/api\/(MScenes|MAdults\/MonsterMAdults)\/\d{4,8}$/.test(url.pathname) || url.search) throw new Error('剧情接口地址无效。');

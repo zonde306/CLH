@@ -44,7 +44,26 @@ function mergeSeedStories(indexFile: string, seedIndex: any): void {
   current.stories = Array.isArray(current.stories) ? current.stories : [];
   const ids = new Set(current.stories.map((story: any) => story.id));
   let changed = false;
-  for (const story of seedIndex.stories) if (story && !ids.has(story.id)) { current.stories.push(story); ids.add(story.id); changed = true; }
+  const classification = ['adult', 'category', 'categoryLabel', 'parts', 'missing', 'tags', 'builtIn'];
+  for (const story of seedIndex.stories) {
+    if (!story) continue;
+    if (!ids.has(story.id)) { current.stories.push(story); ids.add(story.id); changed = true; continue; }
+    const existing = current.stories.find((item: any) => item.id === story.id);
+    if (!existing) continue;
+    const sourced = typeof existing.script === 'string' && existing.script.endsWith('.source.json');
+    if (sourced) {
+      for (const field of ['adult', 'category', 'categoryLabel']) if (field in story && JSON.stringify(existing[field]) !== JSON.stringify(story[field])) {
+        existing[field] = story[field]; changed = true;
+      }
+      if (existing.builtIn !== false) { existing.builtIn = false; changed = true; }
+      const tags = [story.categoryLabel, story.adult ? '含成人内容' : '全年龄', existing.complete === false ? '不完整' : '完整'];
+      if (JSON.stringify(existing.tags) !== JSON.stringify(tags)) { existing.tags = tags; changed = true; }
+      continue;
+    }
+    for (const field of classification) if (field in story && JSON.stringify(existing[field]) !== JSON.stringify(story[field])) {
+      existing[field] = story[field]; changed = true;
+    }
+  }
   for (const seedCharacter of seedIndex.characters || []) {
     const character = current.characters.find((item: any) => item.id === seedCharacter.id);
     if (!character || !Array.isArray(seedCharacter.stories)) continue;

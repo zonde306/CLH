@@ -48,10 +48,10 @@ function buildCharacters(rows, scenes: any = {}, records = []) {
       if (captured) { captured.source = 'captured-voice'; captured.group = 'CG ' + (index + 1) + ' 配音'; }
       else character.voices.push({ name, url, scene: spec.scene, group: 'CG ' + (index + 1) + ' 配音', source: 'id-template' });
     }
-    character.stories = character.cg.map((spec, index) => ({ id: 'otogi-' + spec.scene, character: character.id, scene: spec.scene, chapter: index + 1, adult: true, title: 'CG ' + (index + 1) + ' · 剧情与演出', sources: [
+    character.stories = character.cg.map((spec, index) => ({ id: 'otogi-' + spec.scene, character: character.id, scene: spec.scene, chapter: index + 1, adult: true, category: 'cg', categoryLabel: 'CG 剧情', title: 'CG ' + (index + 1) + ' · 剧情与演出', sources: [
       { kind: 'scene', url: 'https://otogi-rest.otogi-frontier.com/api/MScenes/' + spec.scene }, { kind: 'adult', url: 'https://otogi-rest.otogi-frontier.com/api/MAdults/MonsterMAdults/' + spec.scene }
     ] }));
-    if (character.extraStory && character.id.endsWith('1')) { const scene = '2' + character.id.slice(0, -1) + '3'; character.stories.push({ id: 'otogi-' + scene, character: character.id, scene, chapter: 3, adult: false, title: '角色剧情 3', sources: [{ kind: 'scene', url: 'https://otogi-rest.otogi-frontier.com/api/MScenes/' + scene }] }); }
+    if (character.extraStory && character.id.endsWith('1')) { const scene = '2' + character.id.slice(0, -1) + '3'; character.stories.push({ id: 'otogi-' + scene, character: character.id, scene, chapter: 3, adult: false, category: 'character', categoryLabel: '角色剧情', title: '角色剧情 3', sources: [{ kind: 'scene', url: 'https://otogi-rest.otogi-frontier.com/api/MScenes/' + scene }] }); }
     delete character.extraStory;
   }
   characters.sort((a, b) => Number(a.id) - Number(b.id));
