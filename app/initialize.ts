@@ -14,7 +14,7 @@ export function initializeGameData(game: GameInfo, root: string): void {
   const seed: Seed = JSON.parse(gunzipSync(fs.readFileSync(seedFile), { maxOutputLength: 128 * 1024 ** 2 }).toString('utf8'));
   if (seed.version !== 1 || seed.game !== game.id || !seed.files) throw new Error('游戏初始目录无效。');
   for (const [relative, data] of Object.entries(seed.files)) {
-    if (!/^(?:metadata\/[a-z0-9-]+\.json|library\/index\.json)$/.test(relative)) throw new Error('游戏初始目录包含无效路径。');
+    if (!/^(?:metadata\/[a-z0-9-]+\.json|library\/index\.json|library\/stories\/[a-z0-9-]+\.json)$/.test(relative)) throw new Error('游戏初始目录包含无效路径。');
     const target = path.join(root, relative);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     try { fs.writeFileSync(target, JSON.stringify(data), { flag: 'wx' }); }

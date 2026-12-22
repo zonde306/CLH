@@ -1,0 +1,22 @@
+.miss-reader { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.miss-stage { display: flex; flex-direction: column; gap: 10px; width: 100%; min-height: 300px; padding: 24px 26px; border-radius: 6px; background: radial-gradient(circle at 75% 0%, #2c2244, #0d0b15 70%); border: 1px solid rgba(220, 200, 255, .18); box-shadow: inset 0 0 40px rgba(0, 0, 0, .35); overflow: auto; }
+.miss-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.miss-group { color: #ffe6f4; background: rgba(190, 132, 220, .28); border-radius: 999px; padding: 2px 12px; font-size: 12px; letter-spacing: .04em; }
+.miss-label { color: #cdb8e8; font-size: 12px; }
+.miss-title { color: #fff; font-size: 19px; line-height: 1.45; }
+.miss-description { margin: 0; color: #f7f3ff; font-size: 15px; line-height: 1.85; white-space: pre-wrap; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.miss-position { font-variant-numeric: tabular-nums; }
+.miss-reader-footer { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .miss-stage { padding: 16px 14px; min-height: 220px; }
+  .miss-title { font-size: 16px; }
+  .miss-description { font-size: 13px; line-height: 1.7; }
+}
+.miss-profile { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 12px 0 0; padding: 12px 14px; border-radius: 6px; background: rgba(120, 86, 170, .14); border: 1px solid rgba(220, 200, 255, .16); text-align: left; }
+.miss-profile dt { color: #cdb8e8; font-size: 12px; }
+.miss-profile dd { margin: 0; color: #f7f3ff; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+@media (max-width: 600px) {
+  .miss-profile { grid-template-columns: 1fr; gap: 2px 0; padding: 10px 12px; }
+  .miss-profile dt { margin-top: 6px; }
+  .miss-profile dt:first-child { margin-top: 0; }
+}
