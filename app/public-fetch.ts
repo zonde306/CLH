@@ -108,7 +108,7 @@ async function requestResource(input, { signal, headers = {}, method = 'GET', bo
     }, response => {
       try {
         const headers = new Headers(Object.entries<any>(response.headers).filter(([, value]) => value != null)
-          .map(([name, value]) => [name, Array.isArray(value) ? value.join(', ') : value]));
+          .map(([name, value]): [string, string] => [name, Array.isArray(value) ? value.join(', ') : String(value)]));
         if ([204, 205, 304].includes(response.statusCode)) { response.resume(); resolve(new Response(null, { status: response.statusCode, headers })); return; }
         let stream = response;
         const compression = { gzip: zlib.createGunzip, br: zlib.createBrotliDecompress, deflate: zlib.createInflate }[headers.get('content-encoding')];
