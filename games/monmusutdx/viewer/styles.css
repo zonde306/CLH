@@ -1,0 +1,19 @@
+.monmusu-reader { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.monmusu-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: radial-gradient(circle at 50% 25%, #332433, #0f0b12 72%); cursor: pointer; }
+.monmusu-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; user-select: none; pointer-events: none; }
+.monmusu-sprites { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.monmusu-sprite { position: absolute; right: 6%; top: 8%; max-width: 40%; max-height: 55%; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .45)); }
+.monmusu-character { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.monmusu-character-slot { position: absolute; inset: 0; padding-bottom: 16%; box-sizing: border-box; }
+.monmusu-character-slot.cg { padding-bottom: 0; }
+.monmusu-character-slot canvas { display: block; max-width: 100%; max-height: 100%; }
+.monmusu-dialogue { position: absolute; left: 3%; right: 3%; bottom: 3%; z-index: 2; padding: 16px 20px; border-radius: 6px; background: linear-gradient(180deg, rgba(42, 27, 42, .9), rgba(15, 11, 18, .95)); border: 1px solid rgba(240, 200, 220, .22); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); min-height: 112px; }
+.monmusu-speaker { display: inline-block; margin-bottom: 8px; padding: 2px 12px; border-radius: 999px; color: #ffe6f4; background: rgba(190, 110, 150, .35); font-size: 13px; letter-spacing: .06em; }
+.monmusu-text { margin: 0; color: #fff4fa; font-size: 16px; line-height: 1.75; white-space: pre-wrap; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.monmusu-position { font-variant-numeric: tabular-nums; }
+.monmusu-reader-footer { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .monmusu-dialogue { padding: 10px 12px; min-height: 96px; }
+  .monmusu-text { font-size: 13px; line-height: 1.6; }
+  .monmusu-speaker { font-size: 11px; }
+}
