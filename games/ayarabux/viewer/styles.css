@@ -1,0 +1,18 @@
+.ayarabux-reader { position: relative; display: flex; flex-direction: column; gap: 12px; outline: none; }
+.ayarabux-reader .ab-scene { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #0f1117; }
+.ayarabux-reader .ab-background, .ayarabux-reader .ab-cg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ayarabux-reader .ab-dialogue { min-height: 96px; padding: 14px 16px; border-radius: 12px; background: rgba(16, 18, 26, 0.92); color: #f3f4f8; }
+.ayarabux-reader .ab-speaker { display: block; margin-bottom: 6px; color: #ffd166; }
+.ayarabux-reader .ab-text { margin: 0; line-height: 1.7; white-space: pre-wrap; }
+.ayarabux-reader .ab-controls { display: flex; align-items: center; gap: 8px; }
+.ayarabux-reader .ab-characters { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 24px; padding: 0 4% 2%; pointer-events: none; }
+.ayarabux-reader .ab-character { position: relative; height: 86%; display: flex; align-items: flex-end; filter: brightness(0.72); }
+.ayarabux-reader .ab-character.is-speaking { filter: none; }
+.ayarabux-reader .ab-character.is-left { margin-right: auto; }
+.ayarabux-reader .ab-character.is-right { margin-left: auto; }
+.ayarabux-reader .ab-character-art { position: relative; height: 100%; display: inline-block; }
+.ayarabux-reader .ab-character-base { display: block; height: 100%; width: auto; max-width: none; }
+.ayarabux-reader .ab-character-face { position: absolute; max-width: none; pointer-events: none; }
+.ayarabux-reader .ab-motion { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.ayarabux-reader .ab-motion-video { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.ayarabux-reader .ab-movie { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; z-index: 2; }
