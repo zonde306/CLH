@@ -1,0 +1,22 @@
+.maokarinx-reader { display: flex; flex-direction: column; gap: 12px; outline: none; }
+.maokarinx-reader .mk-scene { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #12151b; }
+.maokarinx-reader .mk-background, .maokarinx-reader .mk-cg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.maokarinx-reader .mk-cg { z-index: 30; object-fit: contain; background: rgba(10, 12, 16, 0.85); }
+.maokarinx-reader .mk-anime { position: absolute; inset: 0; z-index: 35; pointer-events: none; transform-origin: center; }
+.maokarinx-reader .mk-anime canvas { display: block; width: 100%; height: 100%; }
+.maokarinx-reader .mk-characters { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.maokarinx-reader .mk-character { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 92%; display: flex; align-items: flex-end; justify-content: center; transition: left 0.18s ease; }
+.maokarinx-reader .mk-character.is-left { left: 25%; }
+.maokarinx-reader .mk-character.is-right { left: 75%; }
+.maokarinx-reader .mk-character.is-center { left: 50%; }
+.maokarinx-reader .mk-character-image { max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5)); }
+.maokarinx-reader .mk-character:not(.is-speaking) .mk-character-image { filter: brightness(0.72) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5)); }
+.maokarinx-reader .mk-character-name { position: absolute; bottom: 0.5rem; left: 50%; transform: translateX(-50%); padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(10, 12, 16, 0.72); color: #fff; font-size: 0.82rem; white-space: nowrap; }
+.maokarinx-reader .mk-dialogue { min-height: 8.5rem; padding: 1rem 1.25rem; border-radius: 16px; background: rgba(15, 18, 24, 0.92); border: 1px solid rgba(255, 255, 255, 0.1); color: #f4f6fb; }
+.maokarinx-reader .mk-speaker { display: block; margin-bottom: 0.35rem; color: #ffd166; font-size: 1rem; }
+.maokarinx-reader .mk-text { margin: 0; white-space: pre-wrap; line-height: 1.7; font-size: 1rem; }
+.maokarinx-reader .mk-controls { margin-top: 4px; }
+@media (max-width: 640px) {
+  .maokarinx-reader .mk-dialogue { min-height: 7rem; padding: 0.75rem 0.9rem; }
+  .maokarinx-reader .mk-text { font-size: 0.94rem; }
+}
