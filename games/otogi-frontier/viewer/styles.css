@@ -4,11 +4,11 @@ body[data-game="otogi-frontier"] .story-dialog[data-story-engine="otogi"]{width:
 .otogi-stage{position:relative;width:100%;aspect-ratio:1280/750;overflow:hidden;background:#080d18;color:#fff;cursor:pointer;user-select:none;touch-action:manipulation;container-type:inline-size;font-family:"Noto Sans JP","Yu Gothic","Microsoft YaHei",sans-serif}
 .otogi-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 .otogi-actors{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.otogi-actor{position:absolute;top:50%;width:156.25%;height:266.6667%;transform:translate(-50%,-50%);filter:brightness(.6);transition:filter .18s,opacity .25s}
+.otogi-actor{position:absolute;bottom:0;height:94%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;filter:brightness(.6);transition:filter .18s,opacity .25s}
 .otogi-actor.talking{filter:brightness(1);z-index:2}
 .otogi-actor.fade-in{animation:otogi-actor-in .35s ease-out}
-.otogi-actor img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;max-width:none}
-@keyframes otogi-actor-in{from{opacity:0;transform:translate(-50%,-50%) translateY(1.5%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.otogi-actor img{display:block;width:auto;height:auto;max-height:100%;max-width:70cqw;object-fit:contain;object-position:bottom;pointer-events:none}
+@keyframes otogi-actor-in{from{opacity:0;transform:translateX(-50%) translateY(1.5%)}to{opacity:1;transform:translateX(-50%)}}
 .otogi-motion{position:absolute;inset:0;z-index:2;pointer-events:none}
 .otogi-motion canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
 .otogi-fade{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
