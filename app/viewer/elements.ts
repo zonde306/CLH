@@ -110,6 +110,14 @@ export interface PageElements {
   'discovery-har-meta': HTMLElementTagNameMap['small'];
   'discovery-har-action': HTMLElementTagNameMap['span'];
   'discovery-ids': HTMLElementTagNameMap['textarea'];
+  'discovery-session-field': HTMLElementTagNameMap['div'];
+  'discovery-session-input': HTMLElementTagNameMap['textarea'];
+  'discovery-copy-code': HTMLElementTagNameMap['button'];
+  'discovery-toggle-code': HTMLElementTagNameMap['button'];
+  'discovery-session-site': HTMLAnchorElement;
+  'discovery-session-status': HTMLElementTagNameMap['p'];
+  'discovery-console-code': HTMLElementTagNameMap['pre'];
+  'discovery-session-help': HTMLElementTagNameMap['p'];
   'discovery-hint': HTMLElementTagNameMap['p'];
   'discovery-submit': HTMLElementTagNameMap['button'];
   'discovery-result': HTMLElementTagNameMap['section'];

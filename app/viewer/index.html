@@ -113,6 +113,18 @@
         </div>
         <p class="note">只读取资源清单和名称表，不保存完整 HAR，也不导入其中的账号请求、立绘或 CG。</p>
       </div>
+      <div id="discovery-session-field" hidden>
+        <label class="discovery-field" for="discovery-session-input">已登录会话参数 <span>粘贴下方 JSON 或控制台原始输出</span></label>
+        <textarea id="discovery-session-input" rows="2" maxlength="4000" spellcheck="false" placeholder='{"userId":"…","token":"…"}'></textarea>
+        <div class="session-actions">
+          <button id="discovery-copy-code" class="secondary-button" type="button">复制控制台提取代码</button>
+          <button id="discovery-toggle-code" class="secondary-button" type="button" aria-expanded="false">查看代码与步骤</button>
+          <a id="discovery-session-site" class="secondary-button" target="_blank" rel="noopener" hidden>打开游戏页 ↗</a>
+        </div>
+        <p id="discovery-session-status" class="note session-status" aria-live="polite"></p>
+        <pre id="discovery-console-code" class="session-code" hidden></pre>
+        <p id="discovery-session-help" class="note session-help" hidden></p>
+      </div>
       <p id="discovery-hint" class="note"></p><p class="note">立绘、CG 与语音可进入角色后按需下载。</p>
       <div class="discovery-actions"><button id="discovery-submit" class="primary-button" type="submit">开始拉取</button></div>
     </form>

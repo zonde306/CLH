@@ -121,6 +121,19 @@ function configureGame() {
   $('discover-characters').textContent = $('discovery-title').textContent = profile.discoveryLabel || (harImport ? '导入角色清单' : '拉取新角色');
   $('discovery-ids-field').hidden = harImport || profile.discoveryIds === false; $('discovery-har-field').hidden = !harImport;
   $('discovery-har').value = ''; $('discovery-har').required = harImport; renderHarFile();
+  const sessionCfg = profile.discoverySession;
+  $('discovery-session-field').hidden = !sessionCfg;
+  if (sessionCfg) {
+    $('discovery-session-input').value = currentSession.discoverySessionText || '';
+    $('discovery-console-code').textContent = sessionCfg.code || '';
+    $('discovery-console-code').hidden = true; $('discovery-session-help').hidden = true;
+    $('discovery-session-help').textContent = sessionCfg.help || '';
+    $('discovery-session-site').hidden = !sessionCfg.siteUrl;
+    if (sessionCfg.siteUrl) { $('discovery-session-site').href = sessionCfg.siteUrl; $('discovery-session-site').textContent = sessionCfg.siteLabel || '打开游戏页 ↗'; }
+    $('discovery-toggle-code').setAttribute('aria-expanded', 'false');
+    $('discovery-copy-code').textContent = sessionCfg.buttonLabel || '复制控制台提取代码';
+    updateSessionParamStatus();
+  }
   document.querySelector<HTMLElement>('.voice-introduction').textContent = profile.voiceDescription || '日常、战斗、养成与季节语音。剧情配音在剧情中播放。';
   $('search').placeholder = profile.features.artists ? '名字、编号或画师' : '角色名字或编号';
   const combined = combinedCg(), label = motionLabel();
@@ -653,6 +666,7 @@ function updateGetButtons() {
   $('discovery-submit').textContent = collectionRunning && collectionJob?.type === 'catalog' ? '正在' + verb + '…' : '开始' + verb;
   $('discovery-ids').disabled = collectionRunning;
   $('discovery-har').disabled = collectionRunning;
+  $('discovery-session-input').disabled = collectionRunning;
   const resources = selectedRole ? roleContent(library, selectedRole) : null;
   const downloadRole = selectedRole && (currentSession.profile.downloadCharacter?.(selectedRole) || selectedRole);
   const jobScope = collectionJob?.scope || (collectionJob?.voicesOnly ? 'voices' : 'all');
@@ -746,6 +760,7 @@ async function loadLibrary(session = currentSession) {
   library = session.library; favorites = session.favorites; applyRoute(); return true;
 }
 function discoverySummary(state) {
+  if (currentSession.profile.discoverySession) return '角色与剧情目录已更新：新增 ' + (state.added || 0) + ' 个角色/合集、' + (state.newStories || 0) + ' 篇新剧本（剧本 JSON 已缓存）。';
   if (currentSession.profile.discoveryIds === false) return '角色列表已更新，新增 ' + (state.added || 0) + ' 项角色或样式。';
   if (currentSession.profile.catalogHarImport) return '导入完成，新增 ' + (state.added || 0) + ' 位角色。';
   if (currentSession.profile.groupedCharacters) return '目录已更新' + (state.assetVersion ? '至 ' + state.assetVersion : '') + '，新增 ' + (state.added || 0) + ' 项角色或皮肤资源。';
@@ -768,7 +783,7 @@ function renderDiscoveryResult(state = collectionJob) {
   $('discovery-roles').replaceChildren(); $('discovery-warning').hidden = true;
   if (!valid) return;
   if (state.state === 'running') {
-    const phase = { client: '首次检查正在准备公开客户端配置', version: '正在检查游戏资源版本', catalog: '正在更新角色清单', icons: '正在补齐角色头像', indexing: '正在整理角色资料' }[state.phase] || '正在拉取新角色';
+    const phase = { client: '首次检查正在准备公开客户端配置', version: '正在检查游戏资源版本', catalog: '正在更新角色与剧情目录', stories: '正在缓存新剧本', extracting: '正在整理本地索引', icons: '正在补齐角色头像', indexing: '正在整理角色资料' }[state.phase] || '正在拉取新角色';
     $('discovery-message').textContent = phase + (state.targets ? ' · ' + (state.checked || 0) + ' / ' + state.targets : '') + '…'; return;
   }
   $('discovery-message').textContent = state.error || discoverySummary(state) + (state.missingIds?.length ? '有 ' + state.missingIds.length + ' 个编号未能确认。' : '');
@@ -781,10 +796,56 @@ function renderDiscoveryResult(state = collectionJob) {
     button.addEventListener('click', () => { if (style) character.activeStyleId = id; $('discovery-dialog').close(); openRole(character); }); $('discovery-roles').append(button);
   }
 }
+function updateSessionParamStatus() {
+  const text = $('discovery-session-input').value.trim();
+  if (!text) { $('discovery-session-status').textContent = ''; return; }
+  const token = text.match(/[0-9a-f]{16,64}/i)?.[0] || '';
+  const uid = text.match(/\d{5,20}/)?.[0] || '';
+  $('discovery-session-status').textContent = token && uid ? '✓ 已识别 userId 与 token，可点击开始拉取。' : '尚未识别到有效的 userId 与 token，请检查粘贴内容。';
+}
+async function copyTextToClipboard(text) {
+  try {
+    await Promise.race([
+      navigator.clipboard.writeText(text),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('剪贴板请求超时')), 800))
+    ]);
+    return;
+  } catch { /* 剪贴板权限受限或超时则回退到 execCommand */ }
+  const area = document.createElement('textarea');
+  area.value = text; area.style.position = 'fixed'; area.style.opacity = '0';
+  document.body.append(area); area.focus(); area.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } finally { area.remove(); }
+  if (!ok) throw new Error('浏览器阻止了自动复制');
+}
+$('discovery-session-input').addEventListener('input', () => {
+  if (currentSession) currentSession.discoverySessionText = $('discovery-session-input').value;
+  updateSessionParamStatus();
+});
+$('discovery-copy-code').addEventListener('click', async () => {
+  const cfg = currentSession?.profile.discoverySession; if (!cfg) return;
+  try {
+    await copyTextToClipboard(cfg.code || '');
+    const button = $('discovery-copy-code');
+    button.textContent = '已复制代码 ✓';
+    setTimeout(() => { button.textContent = currentSession?.profile.discoverySession?.buttonLabel || '复制控制台提取代码'; }, 2200);
+    $('discovery-session-status').textContent = '代码已复制，请粘贴到已登录游戏页的 Console 执行（内嵌游戏框架需切上下文为对应 iframe 项）。';
+  } catch (error) {
+    $('discovery-console-code').hidden = false;
+    $('discovery-session-help').hidden = false;
+    $('discovery-toggle-code').setAttribute('aria-expanded', 'true');
+    $('discovery-session-status').textContent = '自动复制失败，请从下方代码框手动全选复制：' + (error?.message || '');
+  }
+});
+$('discovery-toggle-code').addEventListener('click', () => {
+  const show = $('discovery-console-code').hidden;
+  $('discovery-console-code').hidden = !show; $('discovery-session-help').hidden = !show;
+  $('discovery-toggle-code').setAttribute('aria-expanded', String(show));
+});
 $('discover-characters').addEventListener('click', () => {
   if (!currentSession?.profile.features.discovery || collectionRunning) return;
   openDialog($('discovery-dialog')); renderDiscoveryResult();
-  (currentSession.profile.catalogHarImport ? $('discovery-har') : currentSession.profile.discoveryIds === false ? $('discovery-submit') : $('discovery-ids')).focus();
+  (currentSession.profile.catalogHarImport ? $('discovery-har') : currentSession.profile.discoverySession ? $('discovery-session-input') : currentSession.profile.discoveryIds === false ? $('discovery-submit') : $('discovery-ids')).focus();
 });
 $('discovery-form').addEventListener('submit', async event => {
   event.preventDefault();
@@ -797,6 +858,12 @@ $('discovery-form').addEventListener('submit', async event => {
   updateGetButtons(); renderDiscoveryResult();
   try {
     let payload: any = { ids: session.discoveryIds };
+    if (session.profile.discoverySession) {
+      const sessionText = $('discovery-session-input').value.trim();
+      session.discoverySessionText = sessionText;
+      if (!sessionText) throw new Error('请粘贴会话参数 JSON，或先点击「复制控制台提取代码」到游戏页控制台执行获取。');
+      payload.sessionJson = sessionText;
+    }
     if (session.profile.catalogHarImport) {
       if (!file) throw new Error('请先选择千年战争的 HAR 文件。');
       if (file.size > 512 * 1024 ** 2) throw new Error('HAR 文件超过 512 MiB，请只记录进入游戏时的请求后重新导出。');
