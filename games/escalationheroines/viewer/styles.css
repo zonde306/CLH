@@ -1,0 +1,13 @@
+.eh-reader { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: min(78vh, 760px); background: #120d1c; color: #fff; overflow: hidden; outline: none; }
+.eh-scene { position: relative; min-height: 0; overflow: hidden; background: linear-gradient(#1b132b, #09060f); }
+.eh-background, .eh-cg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.eh-cg { z-index: 10; object-fit: contain; }
+.eh-characters { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; pointer-events: none; }
+.eh-character { position: relative; flex: 0 1 36%; height: 94%; display: flex; align-items: flex-end; justify-content: center; }
+.eh-character.is-left { justify-content: flex-start; }
+.eh-character.is-right { justify-content: flex-end; }
+.eh-character-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.eh-dialogue { position: relative; z-index: 20; min-height: 7.5em; padding: 1em 1.4em 1.2em; background: rgba(10, 7, 18, .88); border-top: 1px solid rgba(255, 255, 255, .18); }
+.eh-speaker { display: block; margin-bottom: .35em; color: #ffd37a; font-size: 1.05em; }
+.eh-text { margin: 0; white-space: pre-wrap; line-height: 1.7; font-size: 1.05em; }
+.eh-controls { background: #171022; }
