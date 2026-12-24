@@ -1,0 +1,31 @@
+body[data-game="edensgrenzex"] .story-dialog[data-story-engine="eg-story"]{width:min(1120px,calc(100vw - 24px),max(320px,calc(132dvh - 390px)));padding:16px 18px}
+.eg-reader{display:flex;flex-direction:column;gap:10px;outline-offset:3px}
+.eg-reader [hidden]{display:none!important}
+.eg-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 30% 20%,#3a2f4a,#161224 60%,#090812);color:#fff;cursor:pointer;user-select:none;touch-action:manipulation;container-type:inline-size;font-family:"Noto Sans JP","Yu Gothic","Microsoft YaHei",sans-serif;border:1px solid rgba(230,205,250,.18);border-radius:6px}
+.eg-scene{position:absolute;inset:0}
+.eg-scene.grayscale .eg-background,.eg-scene.grayscale .eg-characters{filter:grayscale(1)}
+.eg-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.eg-background-label{position:absolute;left:1.4cqw;top:1.2cqw;z-index:5;padding:.35cqw .8cqw;border:1px solid rgba(230,215,250,.22);border-radius:999px;background:rgba(14,10,24,.5);color:rgba(240,232,255,.8);font-size:1.1cqw;line-height:1.35;backdrop-filter:blur(3px)}
+.eg-bgm-label{position:absolute;left:1.4cqw;top:4.2cqw;z-index:5;padding:.3cqw .75cqw;border-radius:999px;background:rgba(14,10,24,.42);color:rgba(230,220,255,.75);font-size:1cqw;line-height:1.3}
+.eg-voice-label{position:absolute;right:1.4cqw;top:1.2cqw;z-index:6;max-width:45%;padding:.35cqw .8cqw;border:1px solid rgba(230,215,250,.28);border-radius:999px;background:rgba(14,10,24,.62);color:#f3ebff;font-size:1.05cqw;line-height:1.35;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eg-voice-label:hover:not(:disabled){background:rgba(170,120,230,.42)}
+.eg-voice-label:disabled{cursor:default;opacity:.72}
+.eg-characters{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.eg-character{position:absolute;bottom:-2%;height:97%;transform:translateX(-50%);transition:left .18s ease;filter:drop-shadow(0 6px 14px rgba(0,0,0,.42))}
+.eg-character-image{display:block;height:100%;width:auto;max-width:none;object-fit:contain}
+.eg-overlay{position:absolute;inset:0;z-index:4;pointer-events:none}
+.eg-overlay.eg-flash{animation:eg-flash-anim .6s ease-out}
+.eg-overlay.eg-fade{animation:eg-fade-anim .7s ease-in-out}
+.eg-scene.eg-shake{animation:eg-shake-anim .45s ease-in-out}
+@keyframes eg-flash-anim{0%{background:rgba(255,255,255,0)}20%{background:rgba(255,255,255,.92)}100%{background:rgba(255,255,255,0)}}
+@keyframes eg-fade-anim{0%{background:rgba(0,0,0,0)}45%{background:rgba(0,0,0,.92)}100%{background:rgba(0,0,0,0)}}
+@keyframes eg-shake-anim{0%,100%{transform:translate(0,0)}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
+.eg-dialogue{position:absolute;left:6%;right:6%;bottom:4%;z-index:3;min-height:24%;padding:1.5cqw 1.8cqw 1.3cqw;background:linear-gradient(180deg,rgba(18,12,32,.78),rgba(10,6,20,.94));border:1px solid rgba(220,190,250,.25);border-radius:.5cqw;box-shadow:0 8px 28px rgba(0,0,0,.38);pointer-events:none}
+.eg-dialogue.narration{background:linear-gradient(180deg,rgba(18,12,32,.66),rgba(10,6,20,.88))}
+.eg-speaker{display:inline-block;margin:0 0 .55cqw;padding:.15cqw 1.05cqw;border-radius:999px;background:rgba(170,115,225,.34);color:#f9f2ff;font-size:2.05cqw;line-height:1.35;letter-spacing:.04em}
+.eg-dialogue.narration .eg-speaker{display:none}
+.eg-text{margin:0;color:#fff;font-size:1.85cqw;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.75);min-height:5.4cqw}
+.eg-dialogue.narration .eg-text{color:#f0e8fc;font-size:1.72cqw}
+.eg-controls .story-controls-position{font-variant-numeric:tabular-nums}
+.eg-error{margin:24px;color:var(--ink);font-size:14px;line-height:1.7;text-align:center}
+@media(max-width:640px){body[data-game="edensgrenzex"] .story-dialog[data-story-engine="eg-story"]{width:calc(100vw - 16px);padding:10px}.eg-background-label,.eg-voice-label{font-size:10px;padding:3px 7px}.eg-bgm-label{font-size:9px;top:28px;padding:2px 6px}.eg-dialogue{left:4%;right:4%;bottom:3%;min-height:26%;padding:8px 10px}.eg-speaker{font-size:13px;margin-bottom:4px;padding:2px 8px}.eg-text{font-size:13px;line-height:1.55;min-height:64px}.eg-character{height:89%}}
