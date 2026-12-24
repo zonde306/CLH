@@ -1,0 +1,23 @@
+.tenshoku-reader { display: flex; flex-direction: column; gap: 12px; width: 100%; outline: none; }
+.tenshoku-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: radial-gradient(circle at 50% 25%, #3a2029, #120b0e 72%); cursor: pointer; }
+.tenshoku-scene-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; user-select: none; pointer-events: none; }
+.tenshoku-spine { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.tenshoku-spine canvas { display: block; width: 100%; height: 100%; }
+.tenshoku-standing { position: absolute; right: 6%; bottom: 13%; z-index: 2; max-width: 44%; max-height: 78%; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5)); pointer-events: none; user-select: none; }
+.tenshoku-dialogue { position: absolute; left: 3%; right: 3%; bottom: 3%; z-index: 4; padding: 16px 20px; border-radius: 6px; background: linear-gradient(180deg, rgba(46, 27, 35, .92), rgba(16, 10, 13, .96)); border: 1px solid rgba(240, 200, 170, .22); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); min-height: 108px; }
+.tenshoku-speaker { display: inline-block; margin-bottom: 8px; padding: 2px 12px; border-radius: 999px; color: #ffe7d6; background: rgba(190, 95, 95, .35); font-size: 13px; letter-spacing: .06em; }
+.tenshoku-text { margin: 0; color: #fff6ee; font-size: 16px; line-height: 1.75; white-space: pre-wrap; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.tenshoku-position { font-variant-numeric: tabular-nums; }
+.tenshoku-reader-footer { flex-wrap: wrap; }
+.tenshoku-flash { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; }
+.tenshoku-flash.is-active { animation: tenshoku-flash .4s ease-out; }
+@keyframes tenshoku-flash {
+  0% { opacity: .92; }
+  100% { opacity: 0; }
+}
+@media (max-width: 600px) {
+  .tenshoku-dialogue { padding: 10px 12px; min-height: 92px; }
+  .tenshoku-text { font-size: 13px; line-height: 1.6; }
+  .tenshoku-speaker { font-size: 11px; }
+  .tenshoku-standing { max-width: 52%; max-height: 70%; }
+}
