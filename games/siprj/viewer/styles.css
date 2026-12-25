@@ -1,0 +1,32 @@
+#siprj-story-reader.siprj-reader{display:flex;flex-direction:column;gap:10px;outline:none;position:relative}
+.sp-stage{position:relative;width:100%;aspect-ratio:16/9;background:#05070c;border-radius:8px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.35);cursor:pointer}
+.sp-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.sp-curtain{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:8;transition:opacity .6s ease}
+.sp-curtain-label{color:#cfd8e6;font:500 15px/1.5 system-ui,sans-serif;letter-spacing:.08em}
+.sp-emotion-layer{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.sp-emotion{position:absolute;transform:translate(-50%,-100%);font-size:56px;animation:sp-pop 2.6s ease forwards;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+@keyframes sp-pop{0%{opacity:0;transform:translate(-50%,-60%) scale(.4)}12%{opacity:1;transform:translate(-50%,-110%) scale(1.15)}22%{transform:translate(-50%,-100%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-135%) scale(.9)}}
+.sp-dialogue{position:absolute;left:4%;right:4%;bottom:3.2%;z-index:5;background:linear-gradient(180deg,rgba(18,22,36,.84),rgba(10,13,22,.92));backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:14px 26px 16px;color:#f4f6fb;min-height:108px;box-sizing:border-box;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.sp-speaker{display:inline-block;font:700 20px/1.35 system-ui,sans-serif;color:#ffb7d9;margin-bottom:6px;padding:2px 14px;border-radius:999px;background:rgba(255,183,217,.12);border:1px solid rgba(255,183,217,.3)}
+.sp-speaker[data-alias="narration"]{display:none}
+.sp-text{font:400 21px/1.62 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.6);word-break:break-word}
+.sp-text ruby rt{font-size:.55em;color:#d3d8ea}
+.sp-hint{position:absolute;right:20px;bottom:10px;font-size:14px;color:#ffb7d9;animation:sp-blink 1.2s infinite}
+@keyframes sp-blink{0%,100%{opacity:.3}50%{opacity:1}}
+.sp-show-ui{position:absolute;right:12px;top:12px;z-index:7;padding:6px 12px;border-radius:6px;background:rgba(15,20,32,.75);color:#fff;border:1px solid rgba(255,255,255,.25);cursor:pointer}
+.sp-toast{position:absolute;left:14px;top:14px;z-index:9;background:rgba(20,26,40,.88);color:#ffd9ec;padding:6px 12px;border-radius:6px;font:12px/1.4 system-ui,sans-serif;pointer-events:none;border:1px solid rgba(255,183,217,.25)}
+.sp-overlay{position:absolute;inset:0;z-index:20;background:rgba(8,11,18,.93);color:#eef2f8;padding:16px 20px;display:flex;flex-direction:column;gap:12px;cursor:default;backdrop-filter:blur(6px)}
+.sp-overlay[hidden]{display:none!important}
+.sp-overlay-head{display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.sp-backlog-list,.sp-jump-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:6px}
+.sp-backlog-item{padding:8px 10px;border-radius:6px;background:rgba(255,255,255,.05);cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.sp-backlog-item:hover{background:rgba(255,183,217,.14)}
+.sp-bl-name{color:#ffb7d9;font-size:13px}
+.sp-bl-text{font-size:13px;line-height:1.5;color:#e6eaf2}
+.sp-jump-filter{padding:8px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:14px}
+.sp-jump-item{text-align:left;padding:7px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#e8ecf5;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-jump-item:hover,.sp-jump-item.active{background:rgba(255,183,217,.18);border-color:rgba(255,183,217,.4)}
+.sp-controls{position:relative;border-radius:8px}
+.sp-extra-buttons{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-bottom:4px}
+.sp-extra-buttons .secondary-button{min-height:30px;padding:4px 10px;font-size:12px}
+.sp-extra-buttons [aria-pressed="true"]{background:rgba(255,183,217,.22)!important;border-color:#ffb7d9!important}
