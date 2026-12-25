@@ -1,0 +1,681 @@
+body[data-game="tenkeiprdx"] .tkp-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 14px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(130, 140, 190, 0.22);
+  background: linear-gradient(180deg, rgba(40, 44, 74, 0.9), rgba(22, 24, 42, 0.95));
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+body[data-game="tenkeiprdx"] .tkp-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(140, 170, 255, 0.6);
+}
+
+body[data-game="tenkeiprdx"] .tkp-card-agg {
+  border-color: rgba(255, 205, 112, 0.45);
+  background: linear-gradient(180deg, rgba(66, 48, 34, 0.95), rgba(32, 25, 38, 0.95));
+}
+
+body[data-game="tenkeiprdx"] .tkp-open {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+body[data-game="tenkeiprdx"] .tkp-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, rgba(90, 110, 170, 0.25), rgba(10, 12, 24, 0.6));
+  position: relative;
+}
+
+body[data-game="tenkeiprdx"] .tkp-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body[data-game="tenkeiprdx"] .tkp-agg-glyph {
+  font-size: 54px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-caption {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-caption strong {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+body[data-game="tenkeiprdx"] .tkp-card-sub {
+  color: #b9c2e0;
+  font-size: 12px;
+  line-height: 1.35;
+  min-height: 16px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(120, 140, 210, 0.16);
+  color: #cfd8ff;
+}
+
+body[data-game="tenkeiprdx"] .tkp-badge-accent {
+  background: rgba(255, 198, 92, 0.2);
+  color: #ffd88a;
+}
+
+body[data-game="tenkeiprdx"] .tkp-star {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  border: 0;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 19px;
+  cursor: pointer;
+  background: rgba(10, 12, 22, 0.68);
+  color: #d6dcf7;
+}
+
+body[data-game="tenkeiprdx"] .tkp-star.is-fav {
+  color: #ffcc4d;
+}
+
+body[data-game="tenkeiprdx"] .tkp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(120, 140, 210, 0.08);
+  flex-wrap: wrap;
+}
+
+body[data-game="tenkeiprdx"] .tkp-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+body[data-game="tenkeiprdx"] .tkp-btn-accent {
+  border-color: rgba(255, 198, 92, 0.5) !important;
+}
+
+body[data-game="tenkeiprdx"] .tkp-toolbar-note {
+  font-size: 12px;
+  color: #aeb8d8;
+}
+
+body[data-game="tenkeiprdx"] .tkp-pack-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: rgba(110, 135, 220, 0.08);
+  font-size: 12px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-pack-hint {
+  flex: 1 1 280px;
+  color: #b7c1e2;
+}
+
+body[data-game="tenkeiprdx"] .tkp-role-meta {
+  font-weight: 600;
+  color: #d7deff;
+  margin-bottom: 4px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-role-intro {
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-line;
+  margin-top: 4px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-expr-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-expr-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-expr-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(130, 150, 220, 0.3);
+  background: rgba(30, 34, 58, 0.8);
+  color: #dfe5ff;
+  cursor: pointer;
+}
+
+body[data-game="tenkeiprdx"] .tkp-expr-btn[aria-pressed="true"] {
+  background: rgba(110, 145, 255, 0.32);
+  border-color: #8aa5ff;
+}
+
+body[data-game="tenkeiprdx"] .tkp-expr-hint {
+  font-size: 12px;
+  color: #9aa4c8;
+}
+
+body[data-game="tenkeiprdx"] .tkp-skin-select {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+body[data-game="tenkeiprdx"] .voice-choice.tkp-voice-pending .voice-label {
+  color: #c8d2f5;
+}
+
+body[data-game="tenkeiprdx"] .voice-choice.tkp-voice-loading {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+body[data-game="tenkeiprdx"] .tkp-voice-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #aeb9df;
+  white-space: normal;
+  word-break: break-word;
+}
+
+body[data-game="tenkeiprdx"] .role-story-button.tkp-story-locked {
+  opacity: 0.82;
+  border-style: dashed !important;
+}
+
+body[data-game="tenkeiprdx"] .tkp-extra-tag {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(120, 140, 210, 0.12);
+  color: #aab6df;
+}
+
+body[data-game="tenkeiprdx"] .tkp-cg-item {
+  position: relative;
+  min-height: 120px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-cg-item:not(.tkp-cg-ready) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(42, 48, 82, 0.9), rgba(24, 28, 50, 0.9));
+}
+
+body[data-game="tenkeiprdx"] .tkp-cg-ph {
+  font-size: 12px;
+  color: #b9c4ea;
+  padding: 18px 10px 28px;
+  text-align: center;
+}
+
+body[data-game="tenkeiprdx"] .tkp-cg-loading .tkp-cg-ph {
+  color: #ffd88a;
+}
+
+/* ---------------- Story player ---------------- */
+
+body[data-game="tenkeiprdx"] .story-dialog[data-story-engine="tenkeiprdx"] {
+  width: min(1220px, calc(100vw - 20px));
+  padding: 12px 14px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-reader {
+  width: 100%;
+  outline: none;
+  user-select: none;
+}
+
+body[data-game="tenkeiprdx"] .tkp-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #06070c;
+  container-type: inline-size;
+}
+
+body[data-game="tenkeiprdx"] .tkp-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #07080e;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+body[data-game="tenkeiprdx"] .tkp-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+
+body[data-game="tenkeiprdx"] .tkp-bg-prev {
+  opacity: 0;
+}
+
+body[data-game="tenkeiprdx"] .tkp-pixi {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+body[data-game="tenkeiprdx"] .tkp-pixi canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body[data-game="tenkeiprdx"] .tkp-insert {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+body[data-game="tenkeiprdx"] .tkp-insert-img {
+  max-width: 520px;
+  max-height: 400px;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
+}
+
+body[data-game="tenkeiprdx"] .tkp-insert-icon .tkp-insert-img {
+  max-width: 220px;
+  max-height: 220px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-dim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 100%);
+  pointer-events: none;
+}
+
+body[data-game="tenkeiprdx"] .tkp-center-text {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 40%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: #ffffff;
+  font-size: 32px;
+  line-height: 1.65;
+  font-weight: 600;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.95);
+  white-space: pre-line;
+  pointer-events: none;
+  z-index: 8;
+}
+
+body[data-game="tenkeiprdx"] .tkp-dialog {
+  position: absolute;
+  left: 3.5%;
+  right: 3.5%;
+  bottom: 3.2%;
+  min-height: 132px;
+  padding: 18px 170px 18px 26px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: rgba(14, 17, 30, 0.84);
+  border: 1px solid rgba(160, 180, 255, 0.24);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+
+body[data-game="tenkeiprdx"] .tkp-dialog-minimal {
+  background: rgba(14, 17, 30, 0.45);
+  min-height: 46px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-dialog-minimal .tkp-speaker,
+body[data-game="tenkeiprdx"] .tkp-dialog-minimal .tkp-text {
+  display: none;
+}
+
+body[data-game="tenkeiprdx"] .tkp-speaker {
+  font-size: 23px;
+  font-weight: 700;
+  color: #ffd789;
+  margin-bottom: 8px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-text {
+  font-size: 27px;
+  line-height: 1.55;
+  color: #f6f7ff;
+  white-space: pre-line;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+body[data-game="tenkeiprdx"] .tkp-voice-btn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  padding: 7px 12px;
+  font-size: 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 137, 0.45);
+  background: rgba(48, 38, 24, 0.85);
+  color: #ffd789;
+  cursor: pointer;
+}
+
+body[data-game="tenkeiprdx"] .tkp-status {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  font-size: 16px;
+  color: rgba(235, 240, 255, 0.88);
+  text-shadow: 0 1px 4px #000;
+  z-index: 12;
+  pointer-events: none;
+}
+
+body[data-game="tenkeiprdx"] .tkp-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+body[data-game="tenkeiprdx"] .tkp-flash-active {
+  animation: tkpFlash 0.5s ease-out forwards;
+}
+
+@keyframes tkpFlash {
+  0% { opacity: 0.72; }
+  100% { opacity: 0; }
+}
+
+body[data-game="tenkeiprdx"] .tkp-shake {
+  animation: tkpShake 0.45s ease-in-out;
+}
+
+@keyframes tkpShake {
+  0%, 100% { margin-left: 0; margin-top: 0; }
+  20% { margin-left: -12px; margin-top: 6px; }
+  40% { margin-left: 10px; margin-top: -8px; }
+  60% { margin-left: -8px; margin-top: 4px; }
+  80% { margin-left: 6px; margin-top: -3px; }
+}
+
+body[data-game="tenkeiprdx"] .tkp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-extra-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-right: auto;
+}
+
+body[data-game="tenkeiprdx"] .tkp-jump {
+  max-width: 300px;
+  font-size: 12px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-position {
+  font-variant-numeric: tabular-nums;
+  min-width: 90px;
+  text-align: center;
+}
+
+body[data-game="tenkeiprdx"] .tkp-ui-hidden .tkp-dialog,
+body[data-game="tenkeiprdx"] .tkp-ui-hidden .tkp-controls,
+body[data-game="tenkeiprdx"] .tkp-ui-hidden .tkp-center-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-game="tenkeiprdx"] .tkp-log {
+  position: absolute;
+  inset: 20px 30px 56px;
+  background: rgba(12, 14, 26, 0.95);
+  border: 1px solid rgba(140, 160, 235, 0.3);
+  border-radius: 12px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-log-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-log-row {
+  display: flex;
+  gap: 10px;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(90, 110, 180, 0.08);
+  color: inherit;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body[data-game="tenkeiprdx"] .tkp-log-row:hover {
+  background: rgba(90, 110, 180, 0.2);
+}
+
+body[data-game="tenkeiprdx"] .tkp-log-name {
+  color: #ffd789;
+  flex-shrink: 0;
+}
+
+/* ---------------- Import modal & toast ---------------- */
+
+body[data-game="tenkeiprdx"] .tkp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 16, 0.72);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-modal-backdrop[hidden],
+body[data-game="tenkeiprdx"] .tkp-reader [hidden],
+body[data-game="tenkeiprdx"] .tkp-modal [hidden],
+body[data-game="tenkeiprdx"] #tkp-expr-bar [hidden] {
+  display: none !important;
+}
+
+body[data-game="tenkeiprdx"] .tkp-modal {
+  width: min(720px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #181c30;
+  border: 1px solid rgba(140, 160, 235, 0.35);
+  padding: 16px 20px 20px;
+  color: #e8ecff;
+}
+
+body[data-game="tenkeiprdx"] .tkp-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-import-target {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 200, 100, 0.1);
+  margin-bottom: 10px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-import-target p,
+body[data-game="tenkeiprdx"] .tkp-import-p {
+  margin: 6px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c5ceee;
+}
+
+body[data-game="tenkeiprdx"] .tkp-import-list {
+  font-size: 12px;
+  color: #b0bae0;
+  line-height: 1.6;
+  padding-left: 20px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-import-sec {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(130, 150, 220, 0.16);
+}
+
+body[data-game="tenkeiprdx"] .tkp-import-sec h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-dropzone {
+  border: 2px dashed rgba(140, 165, 255, 0.45);
+  border-radius: 12px;
+  padding: 24px 12px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: #d5deff;
+  background: rgba(90, 115, 210, 0.07);
+}
+
+body[data-game="tenkeiprdx"] .tkp-dropzone.is-over,
+body[data-game="tenkeiprdx"] .tkp-dropzone:hover {
+  background: rgba(90, 115, 210, 0.2);
+}
+
+body[data-game="tenkeiprdx"] .tkp-import-dir {
+  font-size: 12px;
+  color: #b8c2e6;
+  word-break: break-all;
+}
+
+body[data-game="tenkeiprdx"] .tkp-import-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+body[data-game="tenkeiprdx"] .tkp-path-input {
+  flex: 1 1 320px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(130, 150, 220, 0.35);
+  background: rgba(8, 10, 20, 0.65);
+  color: #eef2ff;
+  font-size: 13px;
+}
+
+body[data-game="tenkeiprdx"] .tkp-import-status {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #b7c6f7;
+  white-space: pre-line;
+}
+
+body[data-game="tenkeiprdx"] .tkp-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 460px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #1f2642;
+  border: 1px solid rgba(255, 200, 110, 0.45);
+  color: #f3f5ff;
+  font-size: 13px;
+  z-index: 10000;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+}

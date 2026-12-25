@@ -41,13 +41,14 @@ function createServer({ dataRoot = DEFAULT_DATA, gamesRoot = DEFAULT_GAMES, fetc
   function gameProject(id) {
     try {
       const project = readProject(id, dataRoot), game = registry.list().find(game => game.id === (project.adapter || id));
-      if (game) initializeGameData(game, project.root);
+      if (game) { initializeGameData(game, project.root); getAdapter(game.id)?.initializeData?.(project.root); }
       return project;
     }
     catch (error) {
       const game = registry.list().find(game => game.id === id);
       if (error.status !== 404 || !game) throw error;
       initializeGameData(game, projectPath(id, dataRoot));
+      getAdapter(game.id)?.initializeData?.(projectPath(id, dataRoot));
       return { id, adapter: id, name: game.name, root: projectPath(id, dataRoot) };
     }
   }
@@ -182,7 +183,8 @@ function createServer({ dataRoot = DEFAULT_DATA, gamesRoot = DEFAULT_GAMES, fetc
           const discovery = relative === 'api/discover';
           const serviceKey = discovery ? key + '|discover' : key;
           if (discovery && !adapter.createDiscoveryService) throw fail('这款游戏暂不支持拉取新角色。', 400);
-          const payload = req.method === 'POST' ? JSON.stringify(await readJson(req, discovery && adapter.catalogHarImport ? 24 * 1024 ** 2 : 8192)) : undefined;
+          const postLimit = discovery && adapter.catalogHarImport ? 24 * 1024 ** 2 : relative === 'api/import-scenes' ? 64 * 1024 ** 2 : 8192;
+          const payload = req.method === 'POST' ? JSON.stringify(await readJson(req, postLimit)) : undefined;
           const request = new Request(origin + '/' + relative + url.search, { method: req.method, headers: req.headers, body: payload });
           let response;
           if (req.method === 'POST') response = await background.handle(project, game, request, discovery);
