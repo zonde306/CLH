@@ -80,7 +80,7 @@ export default {
   storyEngine: () => 'tenkeiprdx',
   Player,
   createStoryPlayer: (host: HTMLElement, options: any, metadata: any) => new TenkeiStoryPlayer(host, options, metadata),
-  description: '天啟悖論（Tenkei Paradox / 天啟パラドクス）角色立绘（Spine 3.8 多表情切换）、动态 CG、静态 CG、角色语音与全量剧情鉴赏。原游戏已关服，1,200+ 篇内置离线剧情开箱即看，其余剧本可从公开 CDN 目录或本地导入播放。',
+  description: '天啟悖論（Tenkei Paradox / 天啟パラドクス）角色立绘（Spine 3.8 多表情切换）、动态 CG、静态 CG、角色语音与剧情鉴赏。原游戏已关服，2,963 篇内置离线剧情（含全部主线）开箱即看。',
   roleDescription: 'Spine 立绘与表情差分、动态/静态 CG、角色语音与剧情鉴赏',
   note: '立绘、动态 CG、静态 CG 与语音均在点击或滚动到对应位置时按需从公开 CDN 下载 bundle 并在本地解包缓存，首次加载需数秒至数十秒（跨境外网速度决定）。角色头像与立绘无需手动下载即可直接查看。',
   voiceDescription: '角色语音与语音台词文本（首次点击时自动导出整包本地 m4a，之后秒播）。',

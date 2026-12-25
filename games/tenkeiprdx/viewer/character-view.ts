@@ -29,6 +29,8 @@ export class TenkeiCatalogView {
   importDefaultDir = '';
   importBusy = false;
   hooksInstalled = false;
+  abortController = new AbortController();
+  destroyed = false;
 
   constructor(api: any) {
     this.api = api;
@@ -36,6 +38,7 @@ export class TenkeiCatalogView {
     this.assetRoot = String(probe).replace(/__probe__$/, '');
     this.mediaApi = mediaApiUrl(this.assetRoot);
     this.iconObserver = new IntersectionObserver(entries => {
+      if (this.destroyed) return;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const img = entry.target as HTMLImageElement;
@@ -46,6 +49,7 @@ export class TenkeiCatalogView {
     }, { rootMargin: '300px' });
 
     this.cgObserver = new IntersectionObserver(entries => {
+      if (this.destroyed) return;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const btn = entry.target as HTMLElement;
@@ -59,16 +63,35 @@ export class TenkeiCatalogView {
   }
 
   installGlobalHooks() {
+    const signal = this.abortController.signal;
     document.addEventListener('tkp-player-ready', event => {
+      if (this.destroyed) return;
       const ev = event as CustomEvent;
       const player = ev.detail?.player;
       if (!player || player.container?.id !== 'role-portrait-motion') return;
       this.renderExprBar();
-    });
+    }, { signal });
     document.addEventListener('tkp-animation-change', (event: Event) => {
+      if (this.destroyed) return;
       const target = (event as CustomEvent).target as HTMLElement | null;
       if (target?.id === 'role-portrait-motion') this.highlightActiveExpr();
-    });
+    }, { signal });
+  }
+
+  destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.abortController.abort();
+    this.iconObserver?.disconnect();
+    this.iconObserver = null;
+    this.cgObserver?.disconnect();
+    this.cgObserver = null;
+    clearTimeout((this as any).toastTimer);
+    this.iconPending.clear();
+    this.closeImportModal();
+    this.modal?.remove();
+    this.modal = null;
+    this.modalBody = null;
   }
 
   ensureRoleHooks() {
@@ -79,10 +102,12 @@ export class TenkeiCatalogView {
     const filtersEl = document.getElementById('story-filters');
     const formsEl = document.getElementById('portrait-forms');
 
-    voicesEl?.addEventListener('click', event => this.onVoiceClickCapture(event), true);
-    mediaEl?.addEventListener('click', event => this.onCgClickCapture(event), true);
-    storiesEl?.addEventListener('click', event => this.onStoryClickCapture(event), true);
+    const signal = this.abortController.signal;
+    voicesEl?.addEventListener('click', event => { if (!this.destroyed) this.onVoiceClickCapture(event); }, { signal, capture: true });
+    mediaEl?.addEventListener('click', event => { if (!this.destroyed) this.onCgClickCapture(event); }, { signal, capture: true });
+    storiesEl?.addEventListener('click', event => { if (!this.destroyed) this.onStoryClickCapture(event); }, { signal, capture: true });
     filtersEl?.addEventListener('click', event => {
+      if (this.destroyed) return;
       const btn = (event.target as HTMLElement).closest('button');
       if (!btn || !this.currentCharacter) return;
       const label = btn.textContent || '';
@@ -103,9 +128,9 @@ export class TenkeiCatalogView {
       });
     });
     formsEl?.addEventListener('click', () => {
-      setTimeout(() => this.renderExprBar(), 120);
-      setTimeout(() => this.renderExprBar(), 1200);
-    });
+      setTimeout(() => { if (!this.destroyed) this.renderExprBar(); }, 120);
+      setTimeout(() => { if (!this.destroyed) this.renderExprBar(); }, 1200);
+    }, { signal });
     this.hooksInstalled = true;
   }
 
