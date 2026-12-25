@@ -1,0 +1,202 @@
+#kamipror-reader.kp-reader,
+.kp-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  outline: none;
+}
+
+.kp-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0a0a12;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.kp-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 960px;
+  height: 640px;
+  transform-origin: 0 0;
+  background: #0a0a12;
+  overflow: hidden;
+  user-select: none;
+}
+
+.kp-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.kp-portraits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kp-portrait {
+  position: absolute;
+  bottom: -2%;
+  max-height: 96%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease, left 0.2s ease;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+}
+
+.kp-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  pointer-events: none;
+}
+
+.kp-film-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  pointer-events: none;
+}
+
+.kp-pixi {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kp-pixi-canvas {
+  width: 960px !important;
+  height: 640px !important;
+  display: block;
+}
+
+.kp-status {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  padding: 14px 24px;
+  border-radius: 10px;
+  background: rgba(10, 12, 24, 0.85);
+  color: #f3e8ff;
+  font-size: 17px;
+  max-width: 80%;
+  text-align: center;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.kp-dialogue {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  min-height: 118px;
+  box-sizing: border-box;
+  padding: 14px 20px 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(18, 20, 38, 0.82), rgba(10, 12, 26, 0.93));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  z-index: 10;
+}
+
+.kp-dialogue.kp-hidden-box {
+  opacity: 0.08;
+}
+
+.kp-dialogue:hover.kp-hidden-box {
+  opacity: 0.75;
+}
+
+.kp-speaker {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffd479;
+  margin-bottom: 6px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.kp-text {
+  font-size: 19px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  min-height: 60px;
+  padding-right: 140px;
+}
+
+.kp-d-tools {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.kp-voice-btn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.kp-voice-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.kp-bgm-badge {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.kp-controls .kp-jump-select {
+  max-width: 230px;
+  margin-left: 6px;
+}
+
+.kp-log-panel {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.1);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.kp-log-row {
+  margin-bottom: 4px;
+}
+
+@keyframes kp-shake {
+  0%, 100% { margin-left: 0; }
+  20% { margin-left: -8px; }
+  40% { margin-left: 8px; }
+  60% { margin-left: -6px; }
+  80% { margin-left: 6px; }
+}
+
+.kp-stage.kp-quake {
+  animation: kp-shake 0.4s linear;
+}
