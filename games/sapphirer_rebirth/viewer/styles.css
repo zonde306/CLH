@@ -1,0 +1,302 @@
+.sapp-catalog-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 16px;
+}
+.sapp-card .sapp-card-thumb {
+  aspect-ratio: 1 / 1.05;
+  background: linear-gradient(155deg, #1f2942, #101521);
+  overflow: hidden;
+}
+.sapp-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.sapp-spine-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Story player */
+.sapp-reader {
+  width: 100%;
+  outline: none;
+}
+.sapp-stage-outer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 76vh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #23314f 0%, #101523 65%, #070a12 100%);
+  border-radius: 10px 10px 0 0;
+  user-select: none;
+}
+.sapp-stage-shake {
+  position: absolute;
+  inset: 0;
+}
+.sapp-shaking {
+  animation: sapp-shake 0.38s linear;
+}
+@keyframes sapp-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 4px); }
+  40% { transform: translate(7px, -5px); }
+  60% { transform: translate(-5px, -3px); }
+  80% { transform: translate(4px, 3px); }
+}
+.sapp-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+.sapp-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+.sapp-actors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sapp-slot {
+  position: absolute;
+  height: 720px;
+  transition: filter 0.22s ease;
+  filter: brightness(0.68) grayscale(0.22);
+}
+.sapp-slot.is-dim {
+  filter: brightness(0.68) grayscale(0.25);
+}
+.sapp-slot:not(.is-dim) {
+  filter: brightness(1) grayscale(0);
+}
+.sapp-actor-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.sapp-actor-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.sapp-face-img {
+  position: absolute;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+}
+
+.sapp-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0.78), rgba(6, 10, 20, 0));
+  color: #e8eefc;
+  font-size: 13px;
+}
+.sapp-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.sapp-title-badge {
+  max-width: 38%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+.sapp-voice-badge {
+  border: 1px solid rgba(130, 185, 255, 0.4);
+  background: rgba(24, 48, 86, 0.7);
+  color: #bfe0ff;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sapp-tool-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 24, 42, 0.76);
+  color: #f0f4ff;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sapp-tool-btn:hover, .sapp-tool-btn.is-on {
+  background: rgba(62, 110, 180, 0.75);
+}
+.sapp-tool-btn[aria-pressed="true"].sapp-toggle-auto {
+  border-color: #6ec1ff;
+}
+
+.sapp-dialogue {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 18px;
+  z-index: 12;
+  min-height: 122px;
+  padding: 16px 24px 22px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(12, 18, 32, 0.84), rgba(8, 12, 24, 0.92));
+  border: 1px solid rgba(160, 195, 255, 0.24);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+  color: #f3f6ff;
+}
+.sapp-speaker {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(72, 124, 196, 0.38);
+  border: 1px solid rgba(132, 188, 255, 0.36);
+  font-size: 15px;
+  font-weight: 600;
+  color: #cfe4ff;
+}
+.sapp-speaker.is-narration {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #c6cede;
+  font-weight: 400;
+}
+.sapp-text {
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 56px;
+  max-height: 115px;
+  overflow-y: auto;
+}
+.sapp-hint {
+  position: absolute;
+  right: 20px;
+  bottom: 8px;
+  font-size: 12px;
+  color: #9fc2ef;
+}
+.sapp-choices {
+  position: absolute;
+  left: 50%;
+  bottom: 180px;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 340px;
+}
+.sapp-choice-btn {
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(136, 190, 255, 0.5);
+  background: rgba(16, 32, 62, 0.92);
+  color: #eaf3ff;
+  font-size: 16px;
+  cursor: pointer;
+}
+.sapp-choice-btn:hover {
+  background: rgba(42, 86, 146, 0.95);
+}
+
+.sapp-end-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(6, 10, 20, 0.72);
+  color: #eef4ff;
+}
+.sapp-end-overlay[hidden] { display: none; }
+.sapp-end-label { font-size: 20px; letter-spacing: 1px; }
+
+.sapp-backlog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.sapp-backlog-overlay[hidden] { display: none; }
+.sapp-backlog-box {
+  width: min(780px, 94vw);
+  max-height: 80vh;
+  background: #111827;
+  color: #e5edff;
+  border: 1px solid rgba(150, 180, 230, 0.3);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sapp-backlog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sapp-backlog-list {
+  padding: 12px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sapp-backlog-speaker {
+  display: block;
+  color: #8cc2ff;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.sapp-backlog-text {
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.sapp-controls {
+  margin-top: 8px;
+}
+.sapp-position {
+  font-variant-numeric: tabular-nums;
+}
+.sapp-player-error {
+  padding: 10px 14px;
+  color: #ff9c9c;
+}
