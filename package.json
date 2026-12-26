@@ -24,10 +24,14 @@
     "pixi-spine": "4.0.6",
     "pixi.js": "7.4.3",
     "sharp": "0.35.5",
-    "tsx": "4.23.15"
+    "three": "^0.170.0",
+    "tsx": "4.23.15",
+    "unity-asset-reader": "^2.1.0",
+    "unity-asset-reader-animation": "^2.0.1"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
+    "@types/three": "^0.170.0",
     "esbuild": "0.28.2",
     "jsdom": "26.1.0",
     "typescript": "6.0.3"
