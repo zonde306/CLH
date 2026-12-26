@@ -1,0 +1,5 @@
+UnityPy>=1.10
+Pillow>=9.0
+pycryptodome>=3.19
+lz4>=4.3
+msgpack>=1.0
