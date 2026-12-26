@@ -1,0 +1,81 @@
+/* osayurrequest player & story player styles */
+
+.osayu-player{position:relative;width:100%;height:100%;min-height:320px;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;background:radial-gradient(circle at 50% 35%,rgba(72,88,140,.35),rgba(14,18,30,.92));overflow:hidden;border-radius:var(--radius,10px)}
+.inline-motion-stage .osayu-player,.motion-stage .osayu-player{position:absolute;inset:0}
+.osayu-player canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.osayu-zone-toolbar{position:relative;z-index:4;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 10px;background:rgba(10,14,24,.62);backdrop-filter:blur(6px)}
+.osayu-spine-toolbar{position:absolute;top:0;left:0;right:0}
+.osayu-zone-btn,.osayu-skin-select{border:1px solid rgba(255,255,255,.18);background:rgba(30,40,64,.75);color:#e8edf7;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;line-height:1.3}
+.osayu-zone-btn:hover,.osayu-zone-btn.active{background:rgba(96,132,232,.45);border-color:rgba(140,170,255,.65)}
+.osayu-zone-btn[data-zone="chest"].active,.osayu-zone-btn[data-zone="lower"].active{background:rgba(214,88,142,.5);border-color:rgba(255,130,185,.7)}
+.osayu-caption{margin-left:auto;font-size:12px;color:#cfd8ee;opacity:.9;pointer-events:none}
+.osayu-ai-caption{position:absolute;top:50px;left:10px;max-width:min(560px,72%);z-index:5;pointer-events:none;font-size:12px;line-height:1.5;color:#e2e9ff;background:rgba(10,14,24,.52);border-radius:6px;padding:5px 9px;text-shadow:0 1px 2px #000}
+.osayu-toolbar-note{font-size:11px;color:#aab6d3;padding:0 10px}
+.osayu-player-status{position:absolute;z-index:5;bottom:10px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#dce5ff;font-size:12px;pointer-events:none;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.osayu-player-status:empty{display:none}
+.osayu-motion-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2}
+.osayu-skin-wrap{position:relative;z-index:6;display:inline-flex}
+
+/* Story player */
+.osayu-story{position:relative;display:flex;flex-direction:column;width:100%;border-radius:10px;overflow:hidden;background:#0b0e16;color:#eef2fc;font-family:system-ui,"Hiragino Sans","Noto Sans CJK JP","Microsoft YaHei",sans-serif;user-select:none}
+.osayu-stage{position:relative;width:100%;aspect-ratio:16/10;max-height:68dvh;min-height:340px;background:#05070c;overflow:hidden;cursor:pointer}
+.osayu-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity .35s ease}
+.osayu-bg-next{z-index:2;pointer-events:none}
+.osayu-cg-host{position:absolute;inset:0;z-index:3;pointer-events:none}
+.osayu-cg-host canvas{position:absolute;inset:0;width:100%;height:100%}
+.osayu-fig-host{position:absolute;inset:0;z-index:4;pointer-events:none;transition:opacity .25s}
+.osayu-fig-slot{position:absolute;bottom:0;width:40%;height:94%;transition:opacity .2s}
+.osayu-fig-pos-0{left:30%;z-index:3}
+.osayu-fig-pos-1{left:-2%;z-index:2}
+.osayu-fig-pos-2{right:-2%;z-index:2}
+.osayu-fig-img{width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 6px 22px rgba(0,0,0,.45))}
+.osayu-fig-spine-host{position:relative;width:100%;height:100%}
+.osayu-fig-spine-host canvas{position:absolute;inset:0;width:100%;height:100%}
+.osayu-fx-layer{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:#000}
+@keyframes osayuFxFade{0%{opacity:.92}45%{opacity:.75}100%{opacity:0}}
+@keyframes osayuShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,4px)}40%{transform:translate(7px,-3px)}60%{transform:translate(-5px,-2px)}80%{transform:translate(5px,3px)}}
+.osayu-shaking{animation:osayuShake .5s ease}
+
+.osayu-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:rgba(0,0,0,.55);z-index:7}
+.osayu-video-areas{position:absolute;inset:0;z-index:8;pointer-events:none}
+.osayu-video-area{position:absolute;pointer-events:auto;border:1.5px solid rgba(255,210,140,.85);border-radius:10px;background:rgba(30,18,10,.28);color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 4px #000;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;cursor:pointer;animation:osayuAreaPulse 2s ease-in-out infinite;backdrop-filter:blur(1px)}
+.osayu-video-area:hover{background:rgba(214,120,60,.45)}
+@keyframes osayuAreaPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,200,120,.25)}50%{box-shadow:0 0 0 6px rgba(255,200,120,0)}}
+
+.osayu-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 10px;background:rgba(14,18,30,.96);border-bottom:1px solid rgba(255,255,255,.08);z-index:12}
+.osayu-tbtn{border:1px solid rgba(255,255,255,.18);background:rgba(36,44,68,.85);color:#e9eeff;border-radius:6px;padding:4px 9px;font-size:12px;line-height:1.4;cursor:pointer}
+.osayu-tbtn:hover{background:rgba(70,96,160,.55)}
+.osayu-tbtn.active{background:rgba(96,132,232,.5);border-color:rgba(150,180,255,.7)}
+.osayu-tspacer{flex:1}
+.osayu-progress-text{font-size:12px;color:#aeb9d8;font-variant-numeric:tabular-nums}
+
+.osayu-dialogue{position:relative;z-index:10;margin:0;background:linear-gradient(180deg,rgba(12,16,28,.9),rgba(8,10,20,.98));border-top:1px solid rgba(255,255,255,.1);padding:10px 18px 16px;min-height:118px;cursor:pointer;transition:opacity .2s}
+.osayu-progress{height:2px;background:rgba(255,255,255,.08);border-radius:2px;margin-bottom:8px;overflow:hidden}
+.osayu-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#6e9bff,#d47aff);transition:width .25s}
+.osayu-name-row{display:flex;align-items:center;gap:10px;min-height:22px}
+.osayu-name{font-size:15px;font-weight:700;color:#8fb6ff;letter-spacing:.03em}
+.osayu-voice-badge{font-size:10px;padding:1px 7px;border-radius:999px;border:1px solid rgba(143,182,255,.45);color:#9fc0ff;letter-spacing:.08em}
+.osayu-mini-btn{border:1px solid rgba(255,255,255,.2);background:transparent;color:#cfd9f5;border-radius:5px;font-size:11px;padding:2px 8px;cursor:pointer}
+.osayu-mini-btn:hover{background:rgba(255,255,255,.1)}
+.osayu-text{margin-top:6px;font-size:15.5px;line-height:1.78;min-height:52px;white-space:pre-wrap;color:#f2f5ff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.osayu-narration .osayu-text{color:#dfe7fa}
+.osayu-black-words .osayu-dialogue{background:#040405;min-height:140px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.osayu-black-words .osayu-text{font-size:18px;text-align:center;color:#f5f5f5}
+
+.osayu-options{position:absolute;z-index:20;left:50%;bottom:148px;transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;width:min(560px,86%);padding:14px;border-radius:12px;background:rgba(8,12,22,.82);backdrop-filter:blur(8px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.osayu-option-btn{border:1px solid rgba(143,182,255,.45);background:linear-gradient(90deg,rgba(40,60,110,.85),rgba(54,42,96,.85));color:#fff;border-radius:8px;padding:11px 16px;font-size:14px;line-height:1.4;cursor:pointer;text-align:center;transition:transform .12s,background .12s}
+.osayu-option-btn:hover{transform:translateY(-1px);background:linear-gradient(90deg,rgba(72,108,190,.95),rgba(98,72,170,.95))}
+
+.osayu-auto-indicator{position:absolute;top:8px;right:10px;z-index:25;padding:3px 10px;border-radius:999px;background:rgba(40,110,80,.8);color:#eafff4;font-size:11px;pointer-events:none}
+.osayu-finished{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(4,6,12,.62)}
+.osayu-finished-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 36px;border-radius:14px;background:rgba(18,24,42,.95);border:1px solid rgba(143,182,255,.3)}
+.osayu-finished-title{font-size:18px;font-weight:700;color:#e9f0ff}
+.osayu-log-panel{position:absolute;z-index:28;right:10px;top:44px;width:min(420px,88%);max-height:62dvh;display:flex;flex-direction:column;border-radius:10px;background:rgba(12,16,28,.96);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.osayu-log-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:12px;color:#b8c6ea;border-bottom:1px solid rgba(255,255,255,.1)}
+.osayu-log-body{overflow:auto;padding:6px 12px;user-select:text}
+.osayu-log-line{margin:6px 0;font-size:12.5px;line-height:1.6;color:#e4ebff}
+.osayu-story-error{position:relative;z-index:40;margin:8px 12px;padding:8px 12px;border-radius:6px;background:rgba(180,40,60,.85);color:#fff;font-size:13px}
+
+/* Role gallery / motion tab polish */
+#role-motions button{white-space:nowrap}
+.osayu-tag-note{font-size:11px;color:var(--muted,#8c96ab)}
