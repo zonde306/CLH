@@ -1,0 +1,273 @@
+.sa-spine-toolbar {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+.sa-face-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.sa-face-btn {
+  font-size: 11px;
+  padding: 3px 8px;
+  opacity: 0.88;
+}
+.sa-face-btn.active {
+  background: #5865f2;
+  color: #fff;
+  border-color: #5865f2;
+  opacity: 1;
+}
+
+#sa-reader, #sa-reader-host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.sa-reader-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  color: #f2f4fb;
+}
+.sa-stage {
+  position: relative;
+  width: min(100%, 316px);
+  margin: 0 auto;
+  aspect-ratio: 1 / 2;
+  max-height: 61vh;
+  background: radial-gradient(circle at 50% 35%, #263250 0%, #0d1220 72%);
+  border-radius: 10px;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+.sa-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  z-index: 1;
+}
+.sa-actor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.sa-slot-holder {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sa-slot-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sa-npc-img {
+  position: absolute;
+  bottom: 4%;
+  height: 92%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+.sa-video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba(4, 6, 12, 0.92);
+}
+.sa-video-el, .sa-video-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sa-video-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffd479;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+.sa-stage-advance {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 6;
+  border: 0;
+  background: rgba(0, 0, 0, 0.42);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+.sa-dialogue {
+  position: relative;
+  z-index: 5;
+  margin: 10px auto 0;
+  width: 100%;
+  max-width: 720px;
+  background: rgba(18, 24, 40, 0.94);
+  border: 1px solid rgba(120, 145, 215, 0.28);
+  border-radius: 10px;
+  padding: 10px 14px 8px;
+  min-height: 96px;
+}
+.sa-dialogue-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.sa-speaker {
+  font-weight: 700;
+  color: #8fc7ff;
+  font-size: 16px;
+}
+.sa-voice-replay {
+  border: 1px solid rgba(143, 199, 255, 0.4);
+  background: rgba(143, 199, 255, 0.12);
+  color: #cfe8ff;
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.sa-position {
+  margin-left: auto;
+  font-size: 12px;
+  color: #9aa6c4;
+}
+.sa-text {
+  font-size: 16px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  min-height: 2.4em;
+  cursor: pointer;
+}
+.sa-branches {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.sa-branch-btn {
+  flex: 1 1 auto;
+  width: auto;
+  text-align: center;
+  padding: 8px 14px;
+  font-size: 14px;
+  background: rgba(88, 101, 242, 0.2);
+  border-color: rgba(120, 145, 255, 0.55);
+  color: #fff;
+}
+.sa-branch-btn:hover {
+  background: rgba(88, 101, 242, 0.42);
+}
+.sa-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sa-bar .secondary-button {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+.sa-bar .secondary-button.active {
+  background: #5865f2;
+  border-color: #5865f2;
+  color: #fff;
+}
+.sa-story-controls {
+  position: static !important;
+}
+.sa-backlog-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(8, 11, 20, 0.94);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+}
+.sa-backlog-overlay[hidden] {
+  display: none !important;
+}
+.sa-backlog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.sa-backlog-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sa-backlog-row {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.sa-backlog-row.current {
+  background: rgba(88, 101, 242, 0.2);
+}
+.sa-backlog-speaker {
+  flex: 0 0 auto;
+  color: #8fc7ff;
+  font-weight: 600;
+}
+.sa-backlog-voice {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid rgba(143, 199, 255, 0.35);
+  color: #cfe8ff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.sa-reader-root.sa-clean .sa-dialogue,
+.sa-reader-root.sa-clean .sa-story-controls,
+.sa-reader-root.sa-clean .sa-video-badge {
+  display: none;
+}
+.sa-reader-root.sa-clean .sa-stage {
+  max-height: 82vh;
+}
