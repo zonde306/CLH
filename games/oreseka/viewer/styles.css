@@ -1,0 +1,198 @@
+.or-role-tools-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 6px 8px;
+  background: rgba(30, 24, 18, 0.06);
+  border-radius: 8px;
+}
+.or-tools-label {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-right: 4px;
+}
+.or-anim-btn.is-active,
+.or-r18-jump-btn:hover {
+  outline: 2px solid var(--accent, #d97836);
+  font-weight: 600;
+}
+.or-r18-jump-btn {
+  border-color: rgba(215, 90, 110, 0.45);
+}
+
+.or-reader {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+.or-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 420px;
+  max-height: 82vh;
+  margin: 0 auto;
+  background: #0e0c0b;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+}
+.or-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+.or-bg.or-bg-soft {
+  filter: blur(16px) brightness(0.55) saturate(1.15);
+  transform: scale(1.12);
+  opacity: 1;
+}
+.or-spine-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.or-topbar {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+  pointer-events: auto;
+}
+.or-counter,
+.or-title-badge {
+  background: rgba(16, 12, 10, 0.74);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.or-title-badge {
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.or-tool-btn {
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 16, 14, 0.78);
+  color: #f5ede6;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.or-tool-btn + .or-tool-btn,
+.or-topbar .or-tool-btn ~ .or-tool-btn {
+  margin-left: 0;
+}
+.or-tool-btn[aria-pressed="true"] {
+  border-color: #e39556;
+  color: #ffd4a8;
+}
+.or-voice-badge {
+  position: absolute;
+  right: 16px;
+  bottom: 126px;
+  z-index: 6;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(20, 14, 12, 0.8);
+  color: #fff;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.or-dialogue {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  min-height: 96px;
+  padding: 12px 44px 12px 18px;
+  border-radius: 10px;
+  background: rgba(14, 11, 10, 0.84);
+  border: 1px solid rgba(227, 149, 86, 0.3);
+  color: #f7f2ee;
+  z-index: 5;
+  box-sizing: border-box;
+}
+.or-speaker {
+  display: block;
+  color: #ffbe85;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.or-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.or-hint {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  color: #ffbe85;
+  font-size: 12px;
+}
+.or-backlog {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 5, 0.92);
+  z-index: 20;
+  padding: 20px 28px;
+  box-sizing: border-box;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+}
+.or-backlog[hidden] {
+  display: none;
+}
+.or-backlog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.or-backlog-list {
+  overflow: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.or-backlog-line {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eee;
+}
+.or-backlog-line strong {
+  display: block;
+  color: #ffbe85;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+.or-backlog-line span {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.or-position {
+  font-size: 12px;
+  opacity: 0.75;
+}
