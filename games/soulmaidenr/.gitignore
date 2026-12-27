@@ -1,0 +1,5 @@
+/cache/
+/library/
+/metadata/
+__pycache__/
+*.pyc
