@@ -1,0 +1,312 @@
+/* 桜の恋：学院物語X viewer: fixed dark rose palette independent of the shell theme. */
+.sakura-player-body {
+  background: radial-gradient(circle at 50% 35%, #2c1a26 0%, #120b11 72%);
+}
+
+.sakura-player-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 2px;
+  font-size: 12px;
+}
+
+.sakura-player-toolbar select,
+.sakura-player-toolbar button {
+  font-size: 12px;
+  padding: 3px 8px;
+  max-width: 100%;
+}
+
+.sakura-skin-select,
+.sakura-anim-select,
+.sa-bgm-select {
+  background: #24131f;
+  color: #f3dfe9;
+  border: 1px solid #6b3b55;
+  border-radius: 6px;
+}
+
+.sa-anim-count {
+  font-size: 11px;
+  color: #c7a9b8;
+}
+
+#sa-reader,
+#sa-reader-host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.sa-reader-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  color: #f5ecf1;
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+}
+
+.sa-stage {
+  position: relative;
+  width: min(100%, calc(72vh * 9 / 20));
+  min-width: min(100%, 280px);
+  aspect-ratio: 9 / 20;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 30%, #3c2434 0%, #140b12 75%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  outline: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.sa-bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.sa-figure-host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sa-figure-host .sakura-spine-mount {
+  position: absolute;
+  inset: 0;
+}
+
+.sa-figure-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.sa-stage-advance {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 190, 215, 0.35);
+  background: rgba(20, 12, 18, 0.72);
+  color: #ffd0e2;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sa-dialogue {
+  position: relative;
+  z-index: 2;
+  padding: 12px 14px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 180, 210, 0.18);
+  background: rgba(22, 13, 19, 0.9);
+  cursor: pointer;
+}
+
+.sa-dialogue-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 20px;
+}
+
+.sa-speaker {
+  color: #ff9ec4;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sa-position {
+  font-size: 12px;
+  color: #bfa6b8;
+  white-space: nowrap;
+}
+
+.sa-text {
+  margin-top: 6px;
+  min-height: 3.2em;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sa-text[data-end="1"] {
+  opacity: 0.78;
+}
+
+.sa-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sa-branches[hidden] {
+  display: none;
+}
+
+.sa-choice-title {
+  font-size: 12.5px;
+  color: #f0b6cf;
+}
+
+.sa-choice-btn {
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #7a4160;
+  background: #2a1824;
+  color: #ffe0ec;
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.sa-choice-btn:hover {
+  background: #3a2031;
+}
+
+.sa-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sa-bar button,
+.sa-bar select {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.sa-bar button {
+  background: #24131f;
+  color: #f3dfe9;
+  border: 1px solid #6b3b55;
+  cursor: pointer;
+}
+
+.sa-bar button[aria-pressed="true"] {
+  background: #8a4468;
+  border-color: #8a4468;
+  color: #fff;
+}
+
+.sa-backlog-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(10, 6, 10, 0.95);
+  color: #f3e6ee;
+  overflow: hidden;
+}
+
+.sa-backlog-overlay[hidden] {
+  display: none;
+}
+
+.sa-backlog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sa-backlog-head button {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid #6b3b55;
+  background: #24131f;
+  color: #f3dfe9;
+  cursor: pointer;
+}
+
+.sa-backlog-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.sa-backlog-row {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.sa-backlog-speaker {
+  flex: 0 0 auto;
+  color: #ff9ec4;
+}
+
+.sa-backlog-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.sa-story-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #c9b3c3;
+}
+
+.sa-clean .sa-dialogue,
+.sa-clean .sa-stage-advance,
+.sa-clean .sa-story-controls,
+.sa-clean .sa-backlog-overlay {
+  display: none;
+}
+
+.sa-clean .sa-stage {
+  width: min(100%, calc(86vh * 9 / 20));
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .sa-stage {
+    width: min(100%, calc(58vh * 9 / 20));
+  }
+  .sa-text {
+    font-size: 14px;
+  }
+}
