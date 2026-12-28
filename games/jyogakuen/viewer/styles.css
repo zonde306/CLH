@@ -1,0 +1,64 @@
+.jy-reader{outline:none}
+.jy-frame{position:relative;width:100%;max-height:76vh;background:#000;border-radius:10px;overflow:hidden;user-select:none}
+.jy-stage{position:absolute;left:0;top:0;width:940px;height:720px;transform-origin:0 0;background:#000;color:#fff;cursor:pointer;overflow:hidden}
+.jy-bg{position:absolute;left:0;top:0;width:940px;height:700px;background:#10131a;overflow:hidden}
+.jy-bg-img{position:absolute;left:0;top:0;width:940px;height:700px;object-fit:cover;background:#10131a}
+.jy-bg-next{position:absolute;left:0;top:0;width:940px;height:700px;object-fit:cover;z-index:2}
+.jy-movie-canvas{position:absolute;left:0;top:0;width:940px;height:700px;z-index:3;background:#000}
+.jy-bg.jy-movie-on .jy-movie-canvas{display:block}
+.jy-item{position:absolute;left:0;top:0;width:940px;height:700px;object-fit:contain;pointer-events:none;z-index:4}
+.jy-charas{position:absolute;inset:0;pointer-events:none;z-index:5}
+.jy-chara{position:absolute;top:15px;width:0;height:0;pointer-events:none}
+.jy-part{position:absolute;pointer-events:none;background-repeat:no-repeat}
+.jy-body,.jy-fashion,.jy-overface{left:-450px;top:0;width:900px;height:720px}
+.jy-eye{left:-120px;top:107px;width:240px;height:240px}
+.jy-lip{left:-120px;top:160px;width:240px;height:240px}
+.jy-missing{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:8px;background:rgba(20,24,32,.82);color:#ffd6d6;font-size:16px;pointer-events:none;z-index:20;max-width:80%;text-align:center}
+.jy-bgm-badge{position:absolute;right:14px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(12,16,24,.62);color:#dfe7f5;font-size:13px;pointer-events:none;z-index:15}
+.jy-dialogue{position:absolute;left:24px;right:24px;bottom:18px;min-height:148px;padding:16px 22px 18px;border-radius:14px;background:rgba(16,20,28,.86);border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 28px rgba(0,0,0,.35);box-sizing:border-box;z-index:25}
+.jy-dialogue.jy-hidden-box{opacity:0;transition:opacity .2s}
+.jy-dialogue.jy-hidden-box:hover{opacity:.85}
+.jy-speaker{font-size:24px;font-weight:700;line-height:1.3;margin-bottom:6px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.jy-text{font-size:23px;line-height:1.58;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85);white-space:pre-wrap;word-break:break-word}
+.jy-voice-btn{position:absolute;right:14px;top:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:12px;cursor:pointer}
+.jy-voice-btn:hover{background:rgba(255,255,255,.24)}
+.jy-nvl{position:absolute;left:30px;right:30px;top:36px;bottom:150px;padding:20px 24px;background:rgba(8,10,16,.82);border-radius:12px;font-size:23px;line-height:1.65;color:#fff;white-space:pre-wrap;overflow:auto;z-index:24;pointer-events:none}
+.jy-choices{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:10px;min-width:420px;max-width:80%;padding:18px 20px;border-radius:14px;background:rgba(14,18,26,.94);border:1px solid rgba(255,255,255,.25);z-index:30}
+.jy-choice-title{font-size:15px;color:#ffd98a;text-align:center;margin-bottom:2px}
+.jy-choice-btn{padding:11px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;text-align:left}
+.jy-choice-btn:hover{background:rgba(255,255,255,.22)}
+.jy-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,8,12,.72);z-index:35}
+.jy-end-title{font-size:30px;font-weight:700;letter-spacing:4px;color:#ffd98a}
+.jy-end-note{font-size:16px;color:#d8dee9;max-width:80%;text-align:center}
+.jy-position{font-size:12px;color:var(--muted,#9aa3b2)}
+.jy-controls{flex-wrap:wrap;gap:8px}
+.jy-controls .story-controls-navigation{flex-wrap:wrap}
+.jy-controls .secondary-button.active{outline:2px solid #ffd98a}
+.jy-log-panel{position:absolute;z-index:40;inset:6% 6%;background:rgba(18,22,30,.97);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;color:#eef2f7}
+.jy-log-panel[hidden]{display:none}
+.jy-log-head{display:flex;align-items:center;justify-content:space-between}
+.jy-log-title{font-size:16px;font-weight:700}
+.jy-log-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.jy-log-row{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:6px}
+.jy-log-row strong{margin-right:10px}
+.jy-log-row p{margin:4px 0 0;line-height:1.6;white-space:pre-wrap}
+.jy-tilt{animation:jy-tilt .5s ease-in-out}
+@keyframes jy-tilt{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-8px,4px) rotate(-.6deg)}40%{transform:translate(8px,-4px) rotate(.6deg)}60%{transform:translate(-6px,3px) rotate(-.4deg)}80%{transform:translate(6px,-3px) rotate(.4deg)}}
+@keyframes jy-jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-48px)}}
+@keyframes jy-bow{0%,100%{transform:rotate(0)}45%{transform:rotate(6deg)}}
+@keyframes jy-swing{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}60%{transform:rotate(5deg)}}
+@keyframes jy-vibe{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes jy-blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes jy-slideinL{from{opacity:0;transform:translateX(-260px)}to{opacity:1;transform:translateX(0)}}
+@keyframes jy-slideinR{from{opacity:0;transform:translateX(260px)}to{opacity:1;transform:translateX(0)}}
+@keyframes jy-slideoutL{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-260px)}}
+@keyframes jy-slideoutR{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(260px)}}
+.jy-act-jump{animation:jy-jump .6s ease-in-out}
+.jy-act-bow{animation:jy-bow .7s ease-in-out;transform-origin:470px 720px}
+.jy-act-swing{animation:jy-swing .55s ease-in-out;transform-origin:470px 720px}
+.jy-act-vibe{animation:jy-vibe .6s ease-in-out}
+.jy-act-blink,.jy-act-blink2{animation:jy-blink .5s ease-in-out}
+.jy-act-slideinL{animation:jy-slideinL .45s ease-out}
+.jy-act-slideinR{animation:jy-slideinR .45s ease-out}
+.jy-act-slideoutL{animation:jy-slideoutL .45s ease-out forwards}
+.jy-act-slideoutR{animation:jy-slideoutR .45s ease-out forwards}
