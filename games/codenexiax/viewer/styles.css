@@ -1,0 +1,162 @@
+.portrait-motion,
+#role-portrait-motion {
+  position: absolute;
+  inset: 0 0 34px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+}
+
+.codenexiax-portrait-motion {
+  position: absolute;
+  inset: 0 0 34px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+}
+
+.cnx-player-status {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 44px;
+  z-index: 5;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(12, 18, 34, 0.82);
+  color: #e5eefc;
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cnx-adv {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 6px;
+  background: #070b14;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cnx-adv-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: min(68vh, 720px);
+  background: #0b1020;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+}
+
+.cnx-adv-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+
+.cnx-adv-cg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cnx-adv-dialogue {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 5;
+  padding: 10px 16px 12px;
+  border-radius: 10px;
+  background: rgba(8, 13, 28, 0.84);
+  border: 1px solid rgba(138, 177, 255, 0.28);
+  color: #f3f6ff;
+  pointer-events: none;
+}
+
+.cnx-dialog-hidden .cnx-adv-dialogue {
+  visibility: hidden;
+}
+
+.cnx-adv-speaker {
+  font-weight: 700;
+  font-size: 14px;
+  color: #8ec5ff;
+  margin-bottom: 4px;
+}
+
+.cnx-adv-text {
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  max-height: 7.5em;
+  overflow-y: auto;
+}
+
+.cnx-adv-status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 7;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(120, 25, 35, 0.9);
+  color: #fff;
+  font-size: 13px;
+}
+
+.cnx-adv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #11192c;
+  color: #dbe7ff;
+}
+
+.cnx-adv-toolbar button,
+.cnx-adv-toolbar select {
+  border: 1px solid #33466e;
+  background: #1b2847;
+  color: #e8f0ff;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cnx-adv-jump {
+  flex: 1 1 240px;
+  min-width: 160px;
+}
+
+.cnx-adv-pos {
+  margin-left: auto;
+  font-size: 12px;
+  color: #b8c8ea;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cnxShakeAnim {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 4px); }
+  40% { transform: translate(7px, -5px); }
+  60% { transform: translate(-5px, 3px); }
+  80% { transform: translate(4px, -2px); }
+}
+
+.cnx-shake {
+  animation: cnxShakeAnim 0.36s ease;
+}
