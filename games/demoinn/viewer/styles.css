@@ -1,0 +1,205 @@
+.di-player-status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgba(12, 14, 22, 0.8);
+  color: #f4f2ee;
+  font-size: 13px;
+  z-index: 5;
+  pointer-events: none;
+  text-align: center;
+  max-width: 90%;
+}
+
+#role-portrait-motion,
+#role-portrait-motion.portrait-motion {
+  position: absolute;
+  inset: 0 0 34px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  background: radial-gradient(circle at 50% 30%, #2d2b42, #141420);
+  overflow: hidden;
+}
+
+#inline-motion-stage,
+#motion-stage {
+  position: relative;
+  min-height: 380px;
+  height: min(62dvh, 640px);
+  background: radial-gradient(circle at 50% 30%, #2d2b42, #141420);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#motion-stage {
+  min-height: 420px;
+  height: min(74dvh, 820px);
+}
+
+#story-dialog[data-story-engine="demoinn"] {
+  width: min(960px, calc(100% - 24px));
+}
+
+.di-adv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  background: #0b0c12;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.di-adv-stage {
+  position: relative;
+  width: 100%;
+  height: min(72dvh, 820px);
+  min-height: 480px;
+  display: flex;
+  justify-content: center;
+  background: #05060b;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.di-adv-frame {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  background: radial-gradient(circle at 50% 30%, #1d1e2e, #050609);
+  overflow: hidden;
+}
+
+.di-adv-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.di-adv-stills {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.di-adv-still-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.di-adv-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.di-adv-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  z-index: 4;
+}
+
+.di-adv-hud {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 7;
+  max-width: 78%;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(10, 12, 20, 0.62);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.di-adv-dialogue {
+  position: absolute;
+  left: 3.5%;
+  right: 3.5%;
+  bottom: 2.5%;
+  z-index: 6;
+  padding: 10px 14px 11px;
+  border-radius: 10px;
+  background: rgba(10, 12, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f2ee;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+.di-adv-speaker {
+  font-weight: 700;
+  font-size: 14px;
+  color: #f3c96b;
+  margin-bottom: 4px;
+}
+
+.di-adv-text {
+  font-size: 13px;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  min-height: 3.1em;
+  max-height: 8.2em;
+  overflow-y: auto;
+}
+
+.di-adv-hint {
+  text-align: right;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.58);
+  margin-top: 2px;
+}
+
+.di-ui-hidden .di-adv-dialogue,
+.di-ui-hidden .di-adv-hud {
+  display: none;
+}
+
+.di-adv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  flex-wrap: wrap;
+}
+
+.di-adv-toolbar .secondary-button.active {
+  border-color: #f3c96b;
+  color: #f3c96b;
+}
+
+.di-adv-slider {
+  flex: 1;
+  min-width: 140px;
+}
+
+.di-adv-pos {
+  font-size: 12px;
+  color: #cfd2e0;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,4536 @@
+{
+ "bg": {
+  "7daysBG_3": {
+   "bundle": "common/bg/0",
+   "asset": "7daysBG_3"
+  },
+  "7daysBG_5": {
+   "bundle": "common/bg/0",
+   "asset": "7daysBG_5"
+  },
+  "7daysBG_6": {
+   "bundle": "common/bg/0",
+   "asset": "7daysBG_6"
+  },
+  "4001_HCG1_001": {
+   "bundle": "common/bg/0",
+   "asset": "4001_HCG1_001"
+  },
+  "4001_HCG1_002": {
+   "bundle": "common/bg/0",
+   "asset": "4001_HCG1_002"
+  },
+  "4001_HCG1_003": {
+   "bundle": "common/bg/0",
+   "asset": "4001_HCG1_003"
+  },
+  "4001_HCG1_004": {
+   "bundle": "common/bg/1",
+   "asset": "4001_HCG1_004"
+  },
+  "4001_HCG2_001": {
+   "bundle": "common/bg/1",
+   "asset": "4001_HCG2_001"
+  },
+  "4001_HCG2_002": {
+   "bundle": "common/bg/1",
+   "asset": "4001_HCG2_002"
+  },
+  "4001_HCG2_003": {
+   "bundle": "common/bg/1",
+   "asset": "4001_HCG2_003"
+  },
+  "4001_HCG2_004": {
+   "bundle": "common/bg/1",
+   "asset": "4001_HCG2_004"
+  },
+  "4002_HCG1_001": {
+   "bundle": "common/bg/2",
+   "asset": "4002_HCG1_001"
+  },
+  "4002_HCG1_002": {
+   "bundle": "common/bg/2",
+   "asset": "4002_HCG1_002"
+  },
+  "4002_HCG1_003": {
+   "bundle": "common/bg/2",
+   "asset": "4002_HCG1_003"
+  },
+  "4002_HCG1_004": {
+   "bundle": "common/bg/2",
+   "asset": "4002_HCG1_004"
+  },
+  "4002_HCG2_001": {
+   "bundle": "common/bg/3",
+   "asset": "4002_HCG2_001"
+  },
+  "4002_HCG2_002": {
+   "bundle": "common/bg/3",
+   "asset": "4002_HCG2_002"
+  },
+  "4002_HCG2_003": {
+   "bundle": "common/bg/3",
+   "asset": "4002_HCG2_003"
+  },
+  "4002_HCG2_004": {
+   "bundle": "common/bg/4",
+   "asset": "4002_HCG2_004"
+  },
+  "4003_HCG1_001": {
+   "bundle": "common/bg/2",
+   "asset": "4003_HCG1_001"
+  },
+  "4003_HCG1_002": {
+   "bundle": "common/bg/4",
+   "asset": "4003_HCG1_002"
+  },
+  "4003_HCG1_003": {
+   "bundle": "common/bg/4",
+   "asset": "4003_HCG1_003"
+  },
+  "4003_HCG1_004": {
+   "bundle": "common/bg/4",
+   "asset": "4003_HCG1_004"
+  },
+  "4003_HCG2_001": {
+   "bundle": "common/bg/5",
+   "asset": "4003_HCG2_001"
+  },
+  "4003_HCG2_002": {
+   "bundle": "common/bg/5",
+   "asset": "4003_HCG2_002"
+  },
+  "4003_HCG2_003": {
+   "bundle": "common/bg/5",
+   "asset": "4003_HCG2_003"
+  },
+  "4003_HCG2_004": {
+   "bundle": "common/bg/6",
+   "asset": "4003_HCG2_004"
+  },
+  "4004_HCG1_001": {
+   "bundle": "common/bg/6",
+   "asset": "4004_HCG1_001"
+  },
+  "4004_HCG1_002": {
+   "bundle": "common/bg/6",
+   "asset": "4004_HCG1_002"
+  },
+  "4004_HCG1_003": {
+   "bundle": "common/bg/6",
+   "asset": "4004_HCG1_003"
+  },
+  "4004_HCG1_004": {
+   "bundle": "common/bg/7",
+   "asset": "4004_HCG1_004"
+  },
+  "4004_HCG2_001": {
+   "bundle": "common/bg/7",
+   "asset": "4004_HCG2_001"
+  },
+  "4004_HCG2_002": {
+   "bundle": "common/bg/7",
+   "asset": "4004_HCG2_002"
+  },
+  "4004_HCG2_003": {
+   "bundle": "common/bg/8",
+   "asset": "4004_HCG2_003"
+  },
+  "4004_HCG2_004": {
+   "bundle": "common/bg/8",
+   "asset": "4004_HCG2_004"
+  },
+  "4005_HCG1_001": {
+   "bundle": "common/bg/8",
+   "asset": "4005_HCG1_001"
+  },
+  "4005_HCG1_002": {
+   "bundle": "common/bg/8",
+   "asset": "4005_HCG1_002"
+  },
+  "4005_HCG1_003": {
+   "bundle": "common/bg/0",
+   "asset": "4005_HCG1_003"
+  },
+  "4005_HCG1_004": {
+   "bundle": "common/bg/9",
+   "asset": "4005_HCG1_004"
+  },
+  "4005_HCG1_005": {
+   "bundle": "common/bg/9",
+   "asset": "4005_HCG1_005"
+  },
+  "4005_HCG1_006": {
+   "bundle": "common/bg/9",
+   "asset": "4005_HCG1_006"
+  },
+  "4005_HCG2_001": {
+   "bundle": "common/bg/9",
+   "asset": "4005_HCG2_001"
+  },
+  "4005_HCG2_002": {
+   "bundle": "common/bg/10",
+   "asset": "4005_HCG2_002"
+  },
+  "4005_HCG2_003": {
+   "bundle": "common/bg/10",
+   "asset": "4005_HCG2_003"
+  },
+  "4005_HCG2_004": {
+   "bundle": "common/bg/10",
+   "asset": "4005_HCG2_004"
+  },
+  "4006_HCG1_001": {
+   "bundle": "common/bg/9",
+   "asset": "4006_HCG1_001"
+  },
+  "4006_HCG1_002": {
+   "bundle": "common/bg/11",
+   "asset": "4006_HCG1_002"
+  },
+  "4006_HCG1_003": {
+   "bundle": "common/bg/11",
+   "asset": "4006_HCG1_003"
+  },
+  "4006_HCG1_004": {
+   "bundle": "common/bg/11",
+   "asset": "4006_HCG1_004"
+  },
+  "4007_HCG1_001": {
+   "bundle": "common/bg/11",
+   "asset": "4007_HCG1_001"
+  },
+  "4007_HCG1_002": {
+   "bundle": "common/bg/11",
+   "asset": "4007_HCG1_002"
+  },
+  "4007_HCG1_003": {
+   "bundle": "common/bg/12",
+   "asset": "4007_HCG1_003"
+  },
+  "4007_HCG1_004": {
+   "bundle": "common/bg/12",
+   "asset": "4007_HCG1_004"
+  },
+  "4007_HCG1_BG": {
+   "bundle": "common/bg/1",
+   "asset": "4007_HCG1_BG"
+  },
+  "4008_HCG1_001": {
+   "bundle": "common/bg/12",
+   "asset": "4008_HCG1_001"
+  },
+  "4008_HCG1_002": {
+   "bundle": "common/bg/12",
+   "asset": "4008_HCG1_002"
+  },
+  "4008_HCG1_003": {
+   "bundle": "common/bg/12",
+   "asset": "4008_HCG1_003"
+  },
+  "4008_HCG1_004": {
+   "bundle": "common/bg/13",
+   "asset": "4008_HCG1_004"
+  },
+  "4009_HCG1_001": {
+   "bundle": "common/bg/13",
+   "asset": "4009_HCG1_001"
+  },
+  "4009_HCG1_002": {
+   "bundle": "common/bg/13",
+   "asset": "4009_HCG1_002"
+  },
+  "4009_HCG1_003": {
+   "bundle": "common/bg/13",
+   "asset": "4009_HCG1_003"
+  },
+  "4009_HCG1_004": {
+   "bundle": "common/bg/14",
+   "asset": "4009_HCG1_004"
+  },
+  "4010_HCG1_001": {
+   "bundle": "common/bg/14",
+   "asset": "4010_HCG1_001"
+  },
+  "4010_HCG1_002": {
+   "bundle": "common/bg/14",
+   "asset": "4010_HCG1_002"
+  },
+  "4010_HCG1_003": {
+   "bundle": "common/bg/14",
+   "asset": "4010_HCG1_003"
+  },
+  "4010_HCG1_004": {
+   "bundle": "common/bg/15",
+   "asset": "4010_HCG1_004"
+  },
+  "4011_HCG1_001": {
+   "bundle": "common/bg/15",
+   "asset": "4011_HCG1_001"
+  },
+  "4011_HCG1_002": {
+   "bundle": "common/bg/15",
+   "asset": "4011_HCG1_002"
+  },
+  "4011_HCG1_003": {
+   "bundle": "common/bg/15",
+   "asset": "4011_HCG1_003"
+  },
+  "4011_HCG1_004": {
+   "bundle": "common/bg/16",
+   "asset": "4011_HCG1_004"
+  },
+  "4012_HCG1_001": {
+   "bundle": "common/bg/16",
+   "asset": "4012_HCG1_001"
+  },
+  "4012_HCG1_002": {
+   "bundle": "common/bg/16",
+   "asset": "4012_HCG1_002"
+  },
+  "4012_HCG1_003": {
+   "bundle": "common/bg/16",
+   "asset": "4012_HCG1_003"
+  },
+  "4012_HCG1_004": {
+   "bundle": "common/bg/17",
+   "asset": "4012_HCG1_004"
+  },
+  "4013_HCG1_001": {
+   "bundle": "common/bg/17",
+   "asset": "4013_HCG1_001"
+  },
+  "4013_HCG1_002": {
+   "bundle": "common/bg/17",
+   "asset": "4013_HCG1_002"
+  },
+  "4013_HCG1_003": {
+   "bundle": "common/bg/18",
+   "asset": "4013_HCG1_003"
+  },
+  "4013_HCG1_004": {
+   "bundle": "common/bg/18",
+   "asset": "4013_HCG1_004"
+  },
+  "4014_HCG1_001": {
+   "bundle": "common/bg/18",
+   "asset": "4014_HCG1_001"
+  },
+  "4014_HCG1_002": {
+   "bundle": "common/bg/19",
+   "asset": "4014_HCG1_002"
+  },
+  "4014_HCG1_003": {
+   "bundle": "common/bg/19",
+   "asset": "4014_HCG1_003"
+  },
+  "4014_HCG1_004": {
+   "bundle": "common/bg/19",
+   "asset": "4014_HCG1_004"
+  },
+  "4015_HCG1_001": {
+   "bundle": "common/bg/20",
+   "asset": "4015_HCG1_001"
+  },
+  "4015_HCG1_002": {
+   "bundle": "common/bg/20",
+   "asset": "4015_HCG1_002"
+  },
+  "4015_HCG1_003": {
+   "bundle": "common/bg/20",
+   "asset": "4015_HCG1_003"
+  },
+  "4015_HCG1_004": {
+   "bundle": "common/bg/21",
+   "asset": "4015_HCG1_004"
+  },
+  "4016_HCG1_001": {
+   "bundle": "common/bg/21",
+   "asset": "4016_HCG1_001"
+  },
+  "4016_HCG1_002": {
+   "bundle": "common/bg/21",
+   "asset": "4016_HCG1_002"
+  },
+  "4016_HCG1_003": {
+   "bundle": "common/bg/22",
+   "asset": "4016_HCG1_003"
+  },
+  "4016_HCG1_004": {
+   "bundle": "common/bg/22",
+   "asset": "4016_HCG1_004"
+  },
+  "4017_HCG1_001": {
+   "bundle": "common/bg/17",
+   "asset": "4017_HCG1_001"
+  },
+  "4017_HCG1_002": {
+   "bundle": "common/bg/20",
+   "asset": "4017_HCG1_002"
+  },
+  "4017_HCG1_003": {
+   "bundle": "common/bg/21",
+   "asset": "4017_HCG1_003"
+  },
+  "4017_HCG1_004": {
+   "bundle": "common/bg/22",
+   "asset": "4017_HCG1_004"
+  },
+  "4018_HCG1_001": {
+   "bundle": "common/bg/22",
+   "asset": "4018_HCG1_001"
+  },
+  "4018_HCG1_002": {
+   "bundle": "common/bg/23",
+   "asset": "4018_HCG1_002"
+  },
+  "4018_HCG1_003": {
+   "bundle": "common/bg/23",
+   "asset": "4018_HCG1_003"
+  },
+  "4018_HCG1_004": {
+   "bundle": "common/bg/23",
+   "asset": "4018_HCG1_004"
+  },
+  "4019_HCG1_001": {
+   "bundle": "common/bg/23",
+   "asset": "4019_HCG1_001"
+  },
+  "4019_HCG1_002": {
+   "bundle": "common/bg/24",
+   "asset": "4019_HCG1_002"
+  },
+  "4019_HCG1_003": {
+   "bundle": "common/bg/24",
+   "asset": "4019_HCG1_003"
+  },
+  "4019_HCG1_004": {
+   "bundle": "common/bg/24",
+   "asset": "4019_HCG1_004"
+  },
+  "4020_HCG1_001": {
+   "bundle": "common/bg/23",
+   "asset": "4020_HCG1_001"
+  },
+  "4020_HCG1_002": {
+   "bundle": "common/bg/24",
+   "asset": "4020_HCG1_002"
+  },
+  "4020_HCG1_003": {
+   "bundle": "common/bg/18",
+   "asset": "4020_HCG1_003"
+  },
+  "4020_HCG1_004": {
+   "bundle": "common/bg/24",
+   "asset": "4020_HCG1_004"
+  },
+  "4020_HCG2_001": {
+   "bundle": "common/bg/25",
+   "asset": "4020_HCG2_001"
+  },
+  "4020_HCG2_002": {
+   "bundle": "common/bg/25",
+   "asset": "4020_HCG2_002"
+  },
+  "4020_HCG2_003": {
+   "bundle": "common/bg/25",
+   "asset": "4020_HCG2_003"
+  },
+  "4020_HCG2_004": {
+   "bundle": "common/bg/26",
+   "asset": "4020_HCG2_004"
+  },
+  "4021_HCG1_001": {
+   "bundle": "common/bg/26",
+   "asset": "4021_HCG1_001"
+  },
+  "4021_HCG1_002": {
+   "bundle": "common/bg/26",
+   "asset": "4021_HCG1_002"
+  },
+  "4021_HCG1_003": {
+   "bundle": "common/bg/26",
+   "asset": "4021_HCG1_003"
+  },
+  "4021_HCG1_004": {
+   "bundle": "common/bg/26",
+   "asset": "4021_HCG1_004"
+  },
+  "4021_HCG2_001": {
+   "bundle": "common/bg/27",
+   "asset": "4021_HCG2_001"
+  },
+  "4021_HCG2_002": {
+   "bundle": "common/bg/27",
+   "asset": "4021_HCG2_002"
+  },
+  "4021_HCG2_003": {
+   "bundle": "common/bg/27",
+   "asset": "4021_HCG2_003"
+  },
+  "4021_HCG2_004": {
+   "bundle": "common/bg/28",
+   "asset": "4021_HCG2_004"
+  },
+  "4022_HCG1_001": {
+   "bundle": "common/bg/28",
+   "asset": "4022_HCG1_001"
+  },
+  "4022_HCG1_002": {
+   "bundle": "common/bg/28",
+   "asset": "4022_HCG1_002"
+  },
+  "4022_HCG1_003": {
+   "bundle": "common/bg/28",
+   "asset": "4022_HCG1_003"
+  },
+  "4022_HCG1_004": {
+   "bundle": "common/bg/28",
+   "asset": "4022_HCG1_004"
+  },
+  "4022_HCG2_001": {
+   "bundle": "common/bg/29",
+   "asset": "4022_HCG2_001"
+  },
+  "4022_HCG2_002": {
+   "bundle": "common/bg/29",
+   "asset": "4022_HCG2_002"
+  },
+  "4022_HCG2_003": {
+   "bundle": "common/bg/29",
+   "asset": "4022_HCG2_003"
+  },
+  "4022_HCG2_004": {
+   "bundle": "common/bg/29",
+   "asset": "4022_HCG2_004"
+  },
+  "4023_HCG1_001": {
+   "bundle": "common/bg/30",
+   "asset": "4023_HCG1_001"
+  },
+  "4023_HCG1_002": {
+   "bundle": "common/bg/30",
+   "asset": "4023_HCG1_002"
+  },
+  "4023_HCG1_003": {
+   "bundle": "common/bg/30",
+   "asset": "4023_HCG1_003"
+  },
+  "4023_HCG1_004": {
+   "bundle": "common/bg/29",
+   "asset": "4023_HCG1_004"
+  },
+  "4023_HCG2_001": {
+   "bundle": "common/bg/31",
+   "asset": "4023_HCG2_001"
+  },
+  "4023_HCG2_002": {
+   "bundle": "common/bg/30",
+   "asset": "4023_HCG2_002"
+  },
+  "4023_HCG2_003": {
+   "bundle": "common/bg/31",
+   "asset": "4023_HCG2_003"
+  },
+  "4023_HCG2_004": {
+   "bundle": "common/bg/31",
+   "asset": "4023_HCG2_004"
+  },
+  "4024_HCG1_001": {
+   "bundle": "common/bg/32",
+   "asset": "4024_HCG1_001"
+  },
+  "4024_HCG1_002": {
+   "bundle": "common/bg/32",
+   "asset": "4024_HCG1_002"
+  },
+  "4024_HCG1_003": {
+   "bundle": "common/bg/32",
+   "asset": "4024_HCG1_003"
+  },
+  "4024_HCG1_004": {
+   "bundle": "common/bg/32",
+   "asset": "4024_HCG1_004"
+  },
+  "4024_HCG2_001": {
+   "bundle": "common/bg/32",
+   "asset": "4024_HCG2_001"
+  },
+  "4024_HCG2_002": {
+   "bundle": "common/bg/33",
+   "asset": "4024_HCG2_002"
+  },
+  "4024_HCG2_003": {
+   "bundle": "common/bg/32",
+   "asset": "4024_HCG2_003"
+  },
+  "4024_HCG2_004": {
+   "bundle": "common/bg/33",
+   "asset": "4024_HCG2_004"
+  },
+  "4025_HCG1_001": {
+   "bundle": "common/bg/33",
+   "asset": "4025_HCG1_001"
+  },
+  "4025_HCG1_002": {
+   "bundle": "common/bg/33",
+   "asset": "4025_HCG1_002"
+  },
+  "4025_HCG1_003": {
+   "bundle": "common/bg/34",
+   "asset": "4025_HCG1_003"
+  },
+  "4025_HCG1_004": {
+   "bundle": "common/bg/34",
+   "asset": "4025_HCG1_004"
+  },
+  "4025_HCG2_001": {
+   "bundle": "common/bg/34",
+   "asset": "4025_HCG2_001"
+  },
+  "4025_HCG2_002": {
+   "bundle": "common/bg/34",
+   "asset": "4025_HCG2_002"
+  },
+  "4025_HCG2_003": {
+   "bundle": "common/bg/35",
+   "asset": "4025_HCG2_003"
+  },
+  "4025_HCG2_004": {
+   "bundle": "common/bg/35",
+   "asset": "4025_HCG2_004"
+  },
+  "4026_HCG1_001": {
+   "bundle": "common/bg/33",
+   "asset": "4026_HCG1_001"
+  },
+  "4026_HCG1_002": {
+   "bundle": "common/bg/35",
+   "asset": "4026_HCG1_002"
+  },
+  "4026_HCG1_003": {
+   "bundle": "common/bg/35",
+   "asset": "4026_HCG1_003"
+  },
+  "4026_HCG1_004": {
+   "bundle": "common/bg/36",
+   "asset": "4026_HCG1_004"
+  },
+  "4026_HCG2_001": {
+   "bundle": "common/bg/36",
+   "asset": "4026_HCG2_001"
+  },
+  "4026_HCG2_002": {
+   "bundle": "common/bg/36",
+   "asset": "4026_HCG2_002"
+  },
+  "4026_HCG2_003": {
+   "bundle": "common/bg/36",
+   "asset": "4026_HCG2_003"
+  },
+  "4026_HCG2_004": {
+   "bundle": "common/bg/37",
+   "asset": "4026_HCG2_004"
+  },
+  "4027_HCG1_001": {
+   "bundle": "common/bg/37",
+   "asset": "4027_HCG1_001"
+  },
+  "4027_HCG1_002": {
+   "bundle": "common/bg/37",
+   "asset": "4027_HCG1_002"
+  },
+  "4027_HCG1_003": {
+   "bundle": "common/bg/37",
+   "asset": "4027_HCG1_003"
+  },
+  "4027_HCG1_004": {
+   "bundle": "common/bg/37",
+   "asset": "4027_HCG1_004"
+  },
+  "4027_HCG2_001": {
+   "bundle": "common/bg/38",
+   "asset": "4027_HCG2_001"
+  },
+  "4027_HCG2_002": {
+   "bundle": "common/bg/38",
+   "asset": "4027_HCG2_002"
+  },
+  "4027_HCG2_003": {
+   "bundle": "common/bg/38",
+   "asset": "4027_HCG2_003"
+  },
+  "4027_HCG2_004": {
+   "bundle": "common/bg/38",
+   "asset": "4027_HCG2_004"
+  },
+  "4028_HCG1_001": {
+   "bundle": "common/bg/39",
+   "asset": "4028_HCG1_001"
+  },
+  "4028_HCG1_002": {
+   "bundle": "common/bg/7",
+   "asset": "4028_HCG1_002"
+  },
+  "4028_HCG1_003": {
+   "bundle": "common/bg/39",
+   "asset": "4028_HCG1_003"
+  },
+  "4028_HCG1_004": {
+   "bundle": "common/bg/39",
+   "asset": "4028_HCG1_004"
+  },
+  "4028_HCG2_001": {
+   "bundle": "common/bg/39",
+   "asset": "4028_HCG2_001"
+  },
+  "4028_HCG2_002": {
+   "bundle": "common/bg/39",
+   "asset": "4028_HCG2_002"
+  },
+  "4028_HCG2_003": {
+   "bundle": "common/bg/39",
+   "asset": "4028_HCG2_003"
+  },
+  "4028_HCG2_004": {
+   "bundle": "common/bg/40",
+   "asset": "4028_HCG2_004"
+  },
+  "4029_HCG1_001": {
+   "bundle": "common/bg/40",
+   "asset": "4029_HCG1_001"
+  },
+  "4029_HCG1_002": {
+   "bundle": "common/bg/40",
+   "asset": "4029_HCG1_002"
+  },
+  "4029_HCG1_003": {
+   "bundle": "common/bg/40",
+   "asset": "4029_HCG1_003"
+  },
+  "4029_HCG1_004": {
+   "bundle": "common/bg/40",
+   "asset": "4029_HCG1_004"
+  },
+  "4029_HCG2_001": {
+   "bundle": "common/bg/41",
+   "asset": "4029_HCG2_001"
+  },
+  "4029_HCG2_002": {
+   "bundle": "common/bg/41",
+   "asset": "4029_HCG2_002"
+  },
+  "4029_HCG2_003": {
+   "bundle": "common/bg/41",
+   "asset": "4029_HCG2_003"
+  },
+  "4029_HCG2_004": {
+   "bundle": "common/bg/41",
+   "asset": "4029_HCG2_004"
+  },
+  "4030_HCG1_001": {
+   "bundle": "common/bg/42",
+   "asset": "4030_HCG1_001"
+  },
+  "4030_HCG1_002": {
+   "bundle": "common/bg/42",
+   "asset": "4030_HCG1_002"
+  },
+  "4030_HCG1_003": {
+   "bundle": "common/bg/42",
+   "asset": "4030_HCG1_003"
+  },
+  "4030_HCG1_004": {
+   "bundle": "common/bg/42",
+   "asset": "4030_HCG1_004"
+  },
+  "4030_HCG2_001": {
+   "bundle": "common/bg/42",
+   "asset": "4030_HCG2_001"
+  },
+  "4030_HCG2_002": {
+   "bundle": "common/bg/42",
+   "asset": "4030_HCG2_002"
+  },
+  "4030_HCG2_003": {
+   "bundle": "common/bg/43",
+   "asset": "4030_HCG2_003"
+  },
+  "4030_HCG2_004": {
+   "bundle": "common/bg/40",
+   "asset": "4030_HCG2_004"
+  },
+  "4031_HCG1_001": {
+   "bundle": "common/bg/43",
+   "asset": "4031_HCG1_001"
+  },
+  "4031_HCG1_002": {
+   "bundle": "common/bg/43",
+   "asset": "4031_HCG1_002"
+  },
+  "4031_HCG1_003": {
+   "bundle": "common/bg/43",
+   "asset": "4031_HCG1_003"
+  },
+  "4031_HCG1_004": {
+   "bundle": "common/bg/44",
+   "asset": "4031_HCG1_004"
+  },
+  "4031_HCG2_001": {
+   "bundle": "common/bg/44",
+   "asset": "4031_HCG2_001"
+  },
+  "4031_HCG2_002": {
+   "bundle": "common/bg/44",
+   "asset": "4031_HCG2_002"
+  },
+  "4031_HCG2_003": {
+   "bundle": "common/bg/44",
+   "asset": "4031_HCG2_003"
+  },
+  "4031_HCG2_004": {
+   "bundle": "common/bg/44",
+   "asset": "4031_HCG2_004"
+  },
+  "Arena02": {
+   "bundle": "common/bg/45",
+   "asset": "Arena02"
+  },
+  "ArenaBG01": {
+   "bundle": "common/bg/45",
+   "asset": "ArenaBG01"
+  },
+  "AVGBG1": {
+   "bundle": "common/bg/12",
+   "asset": "AVGBG1"
+  },
+  "AVGBG2": {
+   "bundle": "common/bg/45",
+   "asset": "AVGBG2"
+  },
+  "AVGBG3": {
+   "bundle": "common/bg/25",
+   "asset": "AVGBG3"
+  },
+  "AVGBG4": {
+   "bundle": "common/bg/45",
+   "asset": "AVGBG4"
+  },
+  "AVGBG5": {
+   "bundle": "common/bg/45",
+   "asset": "AVGBG5"
+  },
+  "AVGBG6": {
+   "bundle": "common/bg/43",
+   "asset": "AVGBG6"
+  },
+  "AVGBG7": {
+   "bundle": "common/bg/46",
+   "asset": "AVGBG7"
+  },
+  "AVGBG8": {
+   "bundle": "common/bg/46",
+   "asset": "AVGBG8"
+  },
+  "AVGBG9": {
+   "bundle": "common/bg/46",
+   "asset": "AVGBG9"
+  },
+  "AVGBG10": {
+   "bundle": "common/bg/46",
+   "asset": "AVGBG10"
+  },
+  "AVGBG11": {
+   "bundle": "common/bg/46",
+   "asset": "AVGBG11"
+  },
+  "AVGBG12": {
+   "bundle": "common/bg/46",
+   "asset": "AVGBG12"
+  },
+  "AVGBG13": {
+   "bundle": "common/bg/47",
+   "asset": "AVGBG13"
+  },
+  "AVGBG14": {
+   "bundle": "common/bg/47",
+   "asset": "AVGBG14"
+  },
+  "AVGBG15": {
+   "bundle": "common/bg/47",
+   "asset": "AVGBG15"
+  },
+  "AVGBG16": {
+   "bundle": "common/bg/47",
+   "asset": "AVGBG16"
+  },
+  "AVGBG17": {
+   "bundle": "common/bg/47",
+   "asset": "AVGBG17"
+  },
+  "AVGBG18": {
+   "bundle": "common/bg/47",
+   "asset": "AVGBG18"
+  },
+  "AVGBG19": {
+   "bundle": "common/bg/48",
+   "asset": "AVGBG19"
+  },
+  "AVGBG20": {
+   "bundle": "common/bg/46",
+   "asset": "AVGBG20"
+  },
+  "AVGBG21": {
+   "bundle": "common/bg/48",
+   "asset": "AVGBG21"
+  },
+  "AVGBG22": {
+   "bundle": "common/bg/48",
+   "asset": "AVGBG22"
+  },
+  "AVGBG23": {
+   "bundle": "common/bg/48",
+   "asset": "AVGBG23"
+  },
+  "BattleBG1": {
+   "bundle": "common/bg/48",
+   "asset": "BattleBG1"
+  },
+  "BattleBG2": {
+   "bundle": "common/bg/49",
+   "asset": "BattleBG2"
+  },
+  "BattleBG3": {
+   "bundle": "common/bg/49",
+   "asset": "BattleBG3"
+  },
+  "BattleBG4": {
+   "bundle": "common/bg/49",
+   "asset": "BattleBG4"
+  },
+  "BattleBG5": {
+   "bundle": "common/bg/49",
+   "asset": "BattleBG5"
+  },
+  "BattleBG6": {
+   "bundle": "common/bg/50",
+   "asset": "BattleBG6"
+  },
+  "battleBG_UI": {
+   "bundle": "common/bg/50",
+   "asset": "battleBG_UI"
+  },
+  "battleBG_UI_Day": {
+   "bundle": "common/bg/50",
+   "asset": "battleBG_UI_Day"
+  },
+  "beach_day": {
+   "bundle": "common/bg/49",
+   "asset": "beach_day"
+  },
+  "beach_day_2": {
+   "bundle": "common/bg/50",
+   "asset": "beach_day_2"
+  },
+  "BG_Black": {
+   "bundle": "common/bg/0",
+   "asset": "BG_Black"
+  },
+  "BG_SaveArea": {
+   "bundle": "common/bg/50",
+   "asset": "BG_SaveArea"
+  },
+  "BGLanding": {
+   "bundle": "common/bg/51",
+   "asset": "BGLanding"
+  },
+  "capsule_default": {
+   "bundle": "common/bg/51",
+   "asset": "capsule_default"
+  },
+  "capsule_default_fg": {
+   "bundle": "common/bg/51",
+   "asset": "capsule_default_fg"
+  },
+  "casino": {
+   "bundle": "common/bg/1",
+   "asset": "casino"
+  },
+  "ch0-1bg": {
+   "bundle": "common/bg/51",
+   "asset": "ch0-1bg"
+  },
+  "CH0-4031CG1": {
+   "bundle": "common/bg/51",
+   "asset": "CH0-4031CG1"
+  },
+  "CH0-4031CG2": {
+   "bundle": "common/bg/52",
+   "asset": "CH0-4031CG2"
+  },
+  "CH0-4031CG3": {
+   "bundle": "common/bg/52",
+   "asset": "CH0-4031CG3"
+  },
+  "CH0-4031CG4": {
+   "bundle": "common/bg/52",
+   "asset": "CH0-4031CG4"
+  },
+  "CH0-4031HMOVIE": {
+   "bundle": "common/bg/53",
+   "asset": "CH0-4031HMOVIE"
+  },
+  "ch1-1bg": {
+   "bundle": "common/bg/52",
+   "asset": "ch1-1bg"
+  },
+  "ch1-2bg": {
+   "bundle": "common/bg/52",
+   "asset": "ch1-2bg"
+  },
+  "ch2-1bg": {
+   "bundle": "common/bg/53",
+   "asset": "ch2-1bg"
+  },
+  "ch2-2bg": {
+   "bundle": "common/bg/53",
+   "asset": "ch2-2bg"
+  },
+  "ch3-1bg": {
+   "bundle": "common/bg/53",
+   "asset": "ch3-1bg"
+  },
+  "ch4-1bg": {
+   "bundle": "common/bg/54",
+   "asset": "ch4-1bg"
+  },
+  "ch5-1bg": {
+   "bundle": "common/bg/54",
+   "asset": "ch5-1bg"
+  },
+  "ch5-2bg": {
+   "bundle": "common/bg/54",
+   "asset": "ch5-2bg"
+  },
+  "ch6-1bg": {
+   "bundle": "common/bg/54",
+   "asset": "ch6-1bg"
+  },
+  "ch7-1bg": {
+   "bundle": "common/bg/54",
+   "asset": "ch7-1bg"
+  },
+  "ch8-1bg": {
+   "bundle": "common/bg/55",
+   "asset": "ch8-1bg"
+  },
+  "ch9-1bg": {
+   "bundle": "common/bg/55",
+   "asset": "ch9-1bg"
+  },
+  "ch10-1bg": {
+   "bundle": "common/bg/55",
+   "asset": "ch10-1bg"
+  },
+  "ch10-2bg": {
+   "bundle": "common/bg/55",
+   "asset": "ch10-2bg"
+  },
+  "ch11-2bg": {
+   "bundle": "common/bg/55",
+   "asset": "ch11-2bg"
+  },
+  "ch13-1bg": {
+   "bundle": "common/bg/56",
+   "asset": "ch13-1bg"
+  },
+  "ch13-2bg": {
+   "bundle": "common/bg/56",
+   "asset": "ch13-2bg"
+  },
+  "ch14-1bg": {
+   "bundle": "common/bg/56",
+   "asset": "ch14-1bg"
+  },
+  "ch15-1bg": {
+   "bundle": "common/bg/56",
+   "asset": "ch15-1bg"
+  },
+  "ch16-1bg": {
+   "bundle": "common/bg/56",
+   "asset": "ch16-1bg"
+  },
+  "ch17-1bg": {
+   "bundle": "common/bg/57",
+   "asset": "ch17-1bg"
+  },
+  "ch17-2bg": {
+   "bundle": "common/bg/57",
+   "asset": "ch17-2bg"
+  },
+  "ch18-1bg": {
+   "bundle": "common/bg/57",
+   "asset": "ch18-1bg"
+  },
+  "ch19-1bg": {
+   "bundle": "common/bg/57",
+   "asset": "ch19-1bg"
+  },
+  "ch19-2bg": {
+   "bundle": "common/bg/57",
+   "asset": "ch19-2bg"
+  },
+  "ch20-1bg": {
+   "bundle": "common/bg/58",
+   "asset": "ch20-1bg"
+  },
+  "ch21-1bg": {
+   "bundle": "common/bg/58",
+   "asset": "ch21-1bg"
+  },
+  "ch22-1bg": {
+   "bundle": "common/bg/58",
+   "asset": "ch22-1bg"
+  },
+  "ch23-1bg": {
+   "bundle": "common/bg/58",
+   "asset": "ch23-1bg"
+  },
+  "ch24-1bg": {
+   "bundle": "common/bg/59",
+   "asset": "ch24-1bg"
+  },
+  "ch25-1bg": {
+   "bundle": "common/bg/59",
+   "asset": "ch25-1bg"
+  },
+  "ch25-2bg": {
+   "bundle": "common/bg/59",
+   "asset": "ch25-2bg"
+  },
+  "ch26-2bg": {
+   "bundle": "common/bg/59",
+   "asset": "ch26-2bg"
+  },
+  "ch27-1bg": {
+   "bundle": "common/bg/59",
+   "asset": "ch27-1bg"
+  },
+  "ch27-2bg": {
+   "bundle": "common/bg/60",
+   "asset": "ch27-2bg"
+  },
+  "ch28-1bg": {
+   "bundle": "common/bg/60",
+   "asset": "ch28-1bg"
+  },
+  "ch29-1bg": {
+   "bundle": "common/bg/60",
+   "asset": "ch29-1bg"
+  },
+  "ch29-2bg": {
+   "bundle": "common/bg/60",
+   "asset": "ch29-2bg"
+  },
+  "ch30-1bg": {
+   "bundle": "common/bg/60",
+   "asset": "ch30-1bg"
+  },
+  "ch30-2bg": {
+   "bundle": "common/bg/61",
+   "asset": "ch30-2bg"
+  },
+  "ch31-1bg": {
+   "bundle": "common/bg/61",
+   "asset": "ch31-1bg"
+  },
+  "ch31-2bg": {
+   "bundle": "common/bg/58",
+   "asset": "ch31-2bg"
+  },
+  "ch33-1bg": {
+   "bundle": "common/bg/61",
+   "asset": "ch33-1bg"
+  },
+  "ch34-1bg": {
+   "bundle": "common/bg/61",
+   "asset": "ch34-1bg"
+  },
+  "ch37-1bg": {
+   "bundle": "common/bg/61",
+   "asset": "ch37-1bg"
+  },
+  "ch38-1bg": {
+   "bundle": "common/bg/61",
+   "asset": "ch38-1bg"
+  },
+  "ch39-1bg": {
+   "bundle": "common/bg/62",
+   "asset": "ch39-1bg"
+  },
+  "ch39-2bg": {
+   "bundle": "common/bg/62",
+   "asset": "ch39-2bg"
+  },
+  "ch40-1bg": {
+   "bundle": "common/bg/62",
+   "asset": "ch40-1bg"
+  },
+  "ch40-2bg": {
+   "bundle": "common/bg/62",
+   "asset": "ch40-2bg"
+  },
+  "Gachabg1": {
+   "bundle": "common/bg/62",
+   "asset": "Gachabg1"
+  },
+  "Gachabg17": {
+   "bundle": "common/bg/62",
+   "asset": "Gachabg17"
+  },
+  "stage01": {
+   "bundle": "common/bg/63",
+   "asset": "stage01"
+  },
+  "StationBG_Dark": {
+   "bundle": "common/bg/63",
+   "asset": "StationBG_Dark"
+  },
+  "StreetBG01": {
+   "bundle": "common/bg/63",
+   "asset": "StreetBG01"
+  },
+  "StreetBG02": {
+   "bundle": "common/bg/63",
+   "asset": "StreetBG02"
+  },
+  "tutorial_0": {
+   "bundle": "common/bg/63",
+   "asset": "tutorial_0"
+  },
+  "tutorial_1": {
+   "bundle": "common/bg/63",
+   "asset": "tutorial_1"
+  },
+  "unionWar_BG": {
+   "bundle": "common/bg/64",
+   "asset": "unionWar_BG"
+  },
+  "4006_HCG2_001": {
+   "bundle": "common/bg/64",
+   "asset": "4006_HCG2_001"
+  },
+  "4006_HCG2_002": {
+   "bundle": "common/bg/64",
+   "asset": "4006_HCG2_002"
+  },
+  "4006_HCG2_003": {
+   "bundle": "common/bg/65",
+   "asset": "4006_HCG2_003"
+  },
+  "4006_HCG2_004": {
+   "bundle": "common/bg/65",
+   "asset": "4006_HCG2_004"
+  },
+  "4007_HCG2_001": {
+   "bundle": "common/bg/65",
+   "asset": "4007_HCG2_001"
+  },
+  "4007_HCG2_002": {
+   "bundle": "common/bg/66",
+   "asset": "4007_HCG2_002"
+  },
+  "4007_HCG2_003": {
+   "bundle": "common/bg/66",
+   "asset": "4007_HCG2_003"
+  },
+  "4007_HCG2_004": {
+   "bundle": "common/bg/66",
+   "asset": "4007_HCG2_004"
+  },
+  "4008_HCG2_001": {
+   "bundle": "common/bg/67",
+   "asset": "4008_HCG2_001"
+  },
+  "4008_HCG2_002": {
+   "bundle": "common/bg/67",
+   "asset": "4008_HCG2_002"
+  },
+  "4008_HCG2_003": {
+   "bundle": "common/bg/67",
+   "asset": "4008_HCG2_003"
+  },
+  "4008_HCG2_004": {
+   "bundle": "common/bg/68",
+   "asset": "4008_HCG2_004"
+  },
+  "4009_HCG2_001": {
+   "bundle": "common/bg/68",
+   "asset": "4009_HCG2_001"
+  },
+  "4009_HCG2_002": {
+   "bundle": "common/bg/68",
+   "asset": "4009_HCG2_002"
+  },
+  "4009_HCG2_003": {
+   "bundle": "common/bg/69",
+   "asset": "4009_HCG2_003"
+  },
+  "4009_HCG2_004": {
+   "bundle": "common/bg/69",
+   "asset": "4009_HCG2_004"
+  },
+  "4010_HCG2_001": {
+   "bundle": "common/bg/69",
+   "asset": "4010_HCG2_001"
+  },
+  "4010_HCG2_002": {
+   "bundle": "common/bg/70",
+   "asset": "4010_HCG2_002"
+  },
+  "4010_HCG2_003": {
+   "bundle": "common/bg/70",
+   "asset": "4010_HCG2_003"
+  },
+  "4010_HCG2_004": {
+   "bundle": "common/bg/70",
+   "asset": "4010_HCG2_004"
+  },
+  "4011_HCG2_001": {
+   "bundle": "common/bg/71",
+   "asset": "4011_HCG2_001"
+  },
+  "4011_HCG2_002": {
+   "bundle": "common/bg/71",
+   "asset": "4011_HCG2_002"
+  },
+  "4011_HCG2_003": {
+   "bundle": "common/bg/71",
+   "asset": "4011_HCG2_003"
+  },
+  "4011_HCG2_004": {
+   "bundle": "common/bg/72",
+   "asset": "4011_HCG2_004"
+  },
+  "4012_HCG2_001": {
+   "bundle": "common/bg/72",
+   "asset": "4012_HCG2_001"
+  },
+  "4012_HCG2_002": {
+   "bundle": "common/bg/72",
+   "asset": "4012_HCG2_002"
+  },
+  "4012_HCG2_003": {
+   "bundle": "common/bg/73",
+   "asset": "4012_HCG2_003"
+  },
+  "4012_HCG2_004": {
+   "bundle": "common/bg/73",
+   "asset": "4012_HCG2_004"
+  },
+  "4013_HCG2_001": {
+   "bundle": "common/bg/73",
+   "asset": "4013_HCG2_001"
+  },
+  "4013_HCG2_002": {
+   "bundle": "common/bg/74",
+   "asset": "4013_HCG2_002"
+  },
+  "4013_HCG2_003": {
+   "bundle": "common/bg/74",
+   "asset": "4013_HCG2_003"
+  },
+  "4013_HCG2_004": {
+   "bundle": "common/bg/74",
+   "asset": "4013_HCG2_004"
+  },
+  "4014_HCG2_001": {
+   "bundle": "common/bg/75",
+   "asset": "4014_HCG2_001"
+  },
+  "4014_HCG2_002": {
+   "bundle": "common/bg/75",
+   "asset": "4014_HCG2_002"
+  },
+  "4014_HCG2_003": {
+   "bundle": "common/bg/75",
+   "asset": "4014_HCG2_003"
+  },
+  "4014_HCG2_004": {
+   "bundle": "common/bg/76",
+   "asset": "4014_HCG2_004"
+  },
+  "4015_HCG2_001": {
+   "bundle": "common/bg/76",
+   "asset": "4015_HCG2_001"
+  },
+  "4015_HCG2_002": {
+   "bundle": "common/bg/76",
+   "asset": "4015_HCG2_002"
+  },
+  "4015_HCG2_003": {
+   "bundle": "common/bg/77",
+   "asset": "4015_HCG2_003"
+  },
+  "4015_HCG2_004": {
+   "bundle": "common/bg/77",
+   "asset": "4015_HCG2_004"
+  },
+  "4016_HCG2_001": {
+   "bundle": "common/bg/77",
+   "asset": "4016_HCG2_001"
+  },
+  "4016_HCG2_002": {
+   "bundle": "common/bg/78",
+   "asset": "4016_HCG2_002"
+  },
+  "4016_HCG2_003": {
+   "bundle": "common/bg/78",
+   "asset": "4016_HCG2_003"
+  },
+  "4016_HCG2_004": {
+   "bundle": "common/bg/78",
+   "asset": "4016_HCG2_004"
+  },
+  "4017_HCG2_001": {
+   "bundle": "common/bg/79",
+   "asset": "4017_HCG2_001"
+  },
+  "4017_HCG2_002": {
+   "bundle": "common/bg/79",
+   "asset": "4017_HCG2_002"
+  },
+  "4017_HCG2_003": {
+   "bundle": "common/bg/79",
+   "asset": "4017_HCG2_003"
+  },
+  "4017_HCG2_004": {
+   "bundle": "common/bg/80",
+   "asset": "4017_HCG2_004"
+  },
+  "4018_HCG2_001": {
+   "bundle": "common/bg/80",
+   "asset": "4018_HCG2_001"
+  },
+  "4018_HCG2_002": {
+   "bundle": "common/bg/80",
+   "asset": "4018_HCG2_002"
+  },
+  "4018_HCG2_003": {
+   "bundle": "common/bg/81",
+   "asset": "4018_HCG2_003"
+  },
+  "4018_HCG2_004": {
+   "bundle": "common/bg/81",
+   "asset": "4018_HCG2_004"
+  },
+  "4019_HCG2_001": {
+   "bundle": "common/bg/81",
+   "asset": "4019_HCG2_001"
+  },
+  "4019_HCG2_002": {
+   "bundle": "common/bg/82",
+   "asset": "4019_HCG2_002"
+  },
+  "4019_HCG2_003": {
+   "bundle": "common/bg/82",
+   "asset": "4019_HCG2_003"
+  },
+  "4019_HCG2_004": {
+   "bundle": "common/bg/82",
+   "asset": "4019_HCG2_004"
+  },
+  "Gacha_BG_LIGHTCONE": {
+   "bundle": "common/bg/83",
+   "asset": "Gacha_BG_LIGHTCONE"
+  },
+  "4033_HCG1_001": {
+   "bundle": "common/bg/83",
+   "asset": "4033_HCG1_001"
+  },
+  "4033_HCG1_002": {
+   "bundle": "common/bg/83",
+   "asset": "4033_HCG1_002"
+  },
+  "4033_HCG1_003": {
+   "bundle": "common/bg/84",
+   "asset": "4033_HCG1_003"
+  },
+  "4033_HCG1_004": {
+   "bundle": "common/bg/84",
+   "asset": "4033_HCG1_004"
+  },
+  "4033_HCG2_001": {
+   "bundle": "common/bg/84",
+   "asset": "4033_HCG2_001"
+  },
+  "4033_HCG2_002": {
+   "bundle": "common/bg/85",
+   "asset": "4033_HCG2_002"
+  },
+  "4033_HCG2_003": {
+   "bundle": "common/bg/85",
+   "asset": "4033_HCG2_003"
+  },
+  "4033_HCG2_004": {
+   "bundle": "common/bg/85",
+   "asset": "4033_HCG2_004"
+  },
+  "4033_bg": {
+   "bundle": "common/bg/64",
+   "asset": "4033_bg"
+  },
+  "4034_HCG1_001": {
+   "bundle": "common/bg/86",
+   "asset": "4034_HCG1_001"
+  },
+  "4034_HCG1_002": {
+   "bundle": "common/bg/86",
+   "asset": "4034_HCG1_002"
+  },
+  "4034_HCG1_003": {
+   "bundle": "common/bg/86",
+   "asset": "4034_HCG1_003"
+  },
+  "4034_HCG1_004": {
+   "bundle": "common/bg/87",
+   "asset": "4034_HCG1_004"
+  },
+  "4034_HCG2_001": {
+   "bundle": "common/bg/87",
+   "asset": "4034_HCG2_001"
+  },
+  "4034_HCG2_002": {
+   "bundle": "common/bg/87",
+   "asset": "4034_HCG2_002"
+  },
+  "4034_HCG2_003": {
+   "bundle": "common/bg/88",
+   "asset": "4034_HCG2_003"
+  },
+  "4034_HCG2_004": {
+   "bundle": "common/bg/88",
+   "asset": "4034_HCG2_004"
+  },
+  "4032_HCG1_001": {
+   "bundle": "common/bg/87",
+   "asset": "4032_HCG1_001"
+  },
+  "4032_HCG1_002": {
+   "bundle": "common/bg/86",
+   "asset": "4032_HCG1_002"
+  },
+  "4032_HCG1_003": {
+   "bundle": "common/bg/88",
+   "asset": "4032_HCG1_003"
+  },
+  "4032_HCG1_004": {
+   "bundle": "common/bg/89",
+   "asset": "4032_HCG1_004"
+  },
+  "4032_HCG2_001": {
+   "bundle": "common/bg/89",
+   "asset": "4032_HCG2_001"
+  },
+  "4032_HCG2_002": {
+   "bundle": "common/bg/89",
+   "asset": "4032_HCG2_002"
+  },
+  "4032_HCG2_003": {
+   "bundle": "common/bg/90",
+   "asset": "4032_HCG2_003"
+  },
+  "4032_HCG2_004": {
+   "bundle": "common/bg/90",
+   "asset": "4032_HCG2_004"
+  },
+  "4035_HCG1_001": {
+   "bundle": "common/bg/90",
+   "asset": "4035_HCG1_001"
+  },
+  "4035_HCG1_002": {
+   "bundle": "common/bg/91",
+   "asset": "4035_HCG1_002"
+  },
+  "4035_HCG1_003": {
+   "bundle": "common/bg/91",
+   "asset": "4035_HCG1_003"
+  },
+  "4035_HCG1_004": {
+   "bundle": "common/bg/91",
+   "asset": "4035_HCG1_004"
+  },
+  "4035_HCG2_001": {
+   "bundle": "common/bg/92",
+   "asset": "4035_HCG2_001"
+  },
+  "4035_HCG2_002": {
+   "bundle": "common/bg/92",
+   "asset": "4035_HCG2_002"
+  },
+  "4035_HCG2_003": {
+   "bundle": "common/bg/92",
+   "asset": "4035_HCG2_003"
+  },
+  "4035_HCG2_004": {
+   "bundle": "common/bg/93",
+   "asset": "4035_HCG2_004"
+  },
+  "4036_HCG1_001": {
+   "bundle": "common/bg/93",
+   "asset": "4036_HCG1_001"
+  },
+  "4036_HCG1_002": {
+   "bundle": "common/bg/93",
+   "asset": "4036_HCG1_002"
+  },
+  "4036_HCG1_003": {
+   "bundle": "common/bg/94",
+   "asset": "4036_HCG1_003"
+  },
+  "4036_HCG1_004": {
+   "bundle": "common/bg/94",
+   "asset": "4036_HCG1_004"
+  },
+  "4036_HCG2_001": {
+   "bundle": "common/bg/94",
+   "asset": "4036_HCG2_001"
+  },
+  "4036_HCG2_002": {
+   "bundle": "common/bg/95",
+   "asset": "4036_HCG2_002"
+  },
+  "4036_HCG2_003": {
+   "bundle": "common/bg/95",
+   "asset": "4036_HCG2_003"
+  },
+  "4036_HCG2_004": {
+   "bundle": "common/bg/95",
+   "asset": "4036_HCG2_004"
+  },
+  "4037_HCG1_001": {
+   "bundle": "common/bg/96",
+   "asset": "4037_HCG1_001"
+  },
+  "4037_HCG1_002": {
+   "bundle": "common/bg/96",
+   "asset": "4037_HCG1_002"
+  },
+  "4037_HCG1_003": {
+   "bundle": "common/bg/96",
+   "asset": "4037_HCG1_003"
+  },
+  "4037_HCG1_004": {
+   "bundle": "common/bg/97",
+   "asset": "4037_HCG1_004"
+  },
+  "4037_HCG2_001": {
+   "bundle": "common/bg/97",
+   "asset": "4037_HCG2_001"
+  },
+  "4037_HCG2_002": {
+   "bundle": "common/bg/97",
+   "asset": "4037_HCG2_002"
+  },
+  "4037_HCG2_003": {
+   "bundle": "common/bg/98",
+   "asset": "4037_HCG2_003"
+  },
+  "4037_HCG2_004": {
+   "bundle": "common/bg/98",
+   "asset": "4037_HCG2_004"
+  },
+  "4038_HCG1_001": {
+   "bundle": "common/bg/98",
+   "asset": "4038_HCG1_001"
+  },
+  "4038_HCG1_002": {
+   "bundle": "common/bg/99",
+   "asset": "4038_HCG1_002"
+  },
+  "4038_HCG1_003": {
+   "bundle": "common/bg/99",
+   "asset": "4038_HCG1_003"
+  },
+  "4038_HCG1_004": {
+   "bundle": "common/bg/99",
+   "asset": "4038_HCG1_004"
+  },
+  "4038_HCG2_001": {
+   "bundle": "common/bg/100",
+   "asset": "4038_HCG2_001"
+  },
+  "4038_HCG2_002": {
+   "bundle": "common/bg/100",
+   "asset": "4038_HCG2_002"
+  },
+  "4038_HCG2_003": {
+   "bundle": "common/bg/100",
+   "asset": "4038_HCG2_003"
+  },
+  "4038_HCG2_004": {
+   "bundle": "common/bg/101",
+   "asset": "4038_HCG2_004"
+  },
+  "4039_HCG1_001": {
+   "bundle": "common/bg/101",
+   "asset": "4039_HCG1_001"
+  },
+  "4039_HCG1_002": {
+   "bundle": "common/bg/101",
+   "asset": "4039_HCG1_002"
+  },
+  "4039_HCG1_003": {
+   "bundle": "common/bg/102",
+   "asset": "4039_HCG1_003"
+  },
+  "4039_HCG1_004": {
+   "bundle": "common/bg/102",
+   "asset": "4039_HCG1_004"
+  },
+  "4039_HCG2_001": {
+   "bundle": "common/bg/102",
+   "asset": "4039_HCG2_001"
+  },
+  "4039_HCG2_002": {
+   "bundle": "common/bg/103",
+   "asset": "4039_HCG2_002"
+  },
+  "4039_HCG2_003": {
+   "bundle": "common/bg/103",
+   "asset": "4039_HCG2_003"
+  },
+  "4039_HCG2_004": {
+   "bundle": "common/bg/103",
+   "asset": "4039_HCG2_004"
+  },
+  "4040_HCG2_001": {
+   "bundle": "common/bg/104",
+   "asset": "4040_HCG2_001"
+  },
+  "4040_HCG2_002": {
+   "bundle": "common/bg/104",
+   "asset": "4040_HCG2_002"
+  },
+  "4040_HCG2_003": {
+   "bundle": "common/bg/104",
+   "asset": "4040_HCG2_003"
+  },
+  "4040_HCG2_004": {
+   "bundle": "common/bg/105",
+   "asset": "4040_HCG2_004"
+  },
+  "4041_HCG1_001": {
+   "bundle": "common/bg/105",
+   "asset": "4041_HCG1_001"
+  },
+  "4041_HCG1_002": {
+   "bundle": "common/bg/105",
+   "asset": "4041_HCG1_002"
+  },
+  "4041_HCG1_003": {
+   "bundle": "common/bg/106",
+   "asset": "4041_HCG1_003"
+  },
+  "4041_HCG1_004": {
+   "bundle": "common/bg/106",
+   "asset": "4041_HCG1_004"
+  },
+  "4041_HCG2_001": {
+   "bundle": "common/bg/106",
+   "asset": "4041_HCG2_001"
+  },
+  "4041_HCG2_002": {
+   "bundle": "common/bg/107",
+   "asset": "4041_HCG2_002"
+  },
+  "4041_HCG2_003": {
+   "bundle": "common/bg/107",
+   "asset": "4041_HCG2_003"
+  },
+  "4041_HCG2_004": {
+   "bundle": "common/bg/107",
+   "asset": "4041_HCG2_004"
+  },
+  "4042_HCG1_001": {
+   "bundle": "common/bg/108",
+   "asset": "4042_HCG1_001"
+  },
+  "4042_HCG1_002": {
+   "bundle": "common/bg/108",
+   "asset": "4042_HCG1_002"
+  },
+  "4042_HCG1_003": {
+   "bundle": "common/bg/108",
+   "asset": "4042_HCG1_003"
+  },
+  "4042_HCG1_004": {
+   "bundle": "common/bg/109",
+   "asset": "4042_HCG1_004"
+  },
+  "4042_HCG2_001": {
+   "bundle": "common/bg/109",
+   "asset": "4042_HCG2_001"
+  },
+  "4042_HCG2_002": {
+   "bundle": "common/bg/109",
+   "asset": "4042_HCG2_002"
+  },
+  "4042_HCG2_003": {
+   "bundle": "common/bg/110",
+   "asset": "4042_HCG2_003"
+  },
+  "4042_HCG2_004": {
+   "bundle": "common/bg/110",
+   "asset": "4042_HCG2_004"
+  },
+  "4043_HCG1_001": {
+   "bundle": "common/bg/110",
+   "asset": "4043_HCG1_001"
+  },
+  "4043_HCG1_002": {
+   "bundle": "common/bg/111",
+   "asset": "4043_HCG1_002"
+  },
+  "4043_HCG1_003": {
+   "bundle": "common/bg/111",
+   "asset": "4043_HCG1_003"
+  },
+  "4043_HCG1_004": {
+   "bundle": "common/bg/111",
+   "asset": "4043_HCG1_004"
+  },
+  "4043_HCG2_001": {
+   "bundle": "common/bg/112",
+   "asset": "4043_HCG2_001"
+  },
+  "4043_HCG2_002": {
+   "bundle": "common/bg/112",
+   "asset": "4043_HCG2_002"
+  },
+  "4043_HCG2_003": {
+   "bundle": "common/bg/112",
+   "asset": "4043_HCG2_003"
+  },
+  "4043_HCG2_004": {
+   "bundle": "common/bg/113",
+   "asset": "4043_HCG2_004"
+  },
+  "4044_HCG1_001": {
+   "bundle": "common/bg/113",
+   "asset": "4044_HCG1_001"
+  },
+  "4044_HCG1_002": {
+   "bundle": "common/bg/113",
+   "asset": "4044_HCG1_002"
+  },
+  "4044_HCG1_003": {
+   "bundle": "common/bg/114",
+   "asset": "4044_HCG1_003"
+  },
+  "4044_HCG1_004": {
+   "bundle": "common/bg/114",
+   "asset": "4044_HCG1_004"
+  },
+  "4044_HCG2_001": {
+   "bundle": "common/bg/114",
+   "asset": "4044_HCG2_001"
+  },
+  "4044_HCG2_002": {
+   "bundle": "common/bg/115",
+   "asset": "4044_HCG2_002"
+  },
+  "4044_HCG2_003": {
+   "bundle": "common/bg/115",
+   "asset": "4044_HCG2_003"
+  },
+  "4044_HCG2_004": {
+   "bundle": "common/bg/115",
+   "asset": "4044_HCG2_004"
+  },
+  "4045_HCG1_001": {
+   "bundle": "common/bg/116",
+   "asset": "4045_HCG1_001"
+  },
+  "4045_HCG1_002": {
+   "bundle": "common/bg/116",
+   "asset": "4045_HCG1_002"
+  },
+  "4045_HCG1_003": {
+   "bundle": "common/bg/116",
+   "asset": "4045_HCG1_003"
+  },
+  "4045_HCG1_004": {
+   "bundle": "common/bg/117",
+   "asset": "4045_HCG1_004"
+  },
+  "4045_HCG2_001": {
+   "bundle": "common/bg/117",
+   "asset": "4045_HCG2_001"
+  },
+  "4045_HCG2_002": {
+   "bundle": "common/bg/117",
+   "asset": "4045_HCG2_002"
+  },
+  "4045_HCG2_003": {
+   "bundle": "common/bg/118",
+   "asset": "4045_HCG2_003"
+  },
+  "4045_HCG2_004": {
+   "bundle": "common/bg/118",
+   "asset": "4045_HCG2_004"
+  },
+  "4046_HCG1_001": {
+   "bundle": "common/bg/118",
+   "asset": "4046_HCG1_001"
+  },
+  "4046_HCG1_002": {
+   "bundle": "common/bg/119",
+   "asset": "4046_HCG1_002"
+  },
+  "4046_HCG1_003": {
+   "bundle": "common/bg/119",
+   "asset": "4046_HCG1_003"
+  },
+  "4046_HCG1_004": {
+   "bundle": "common/bg/119",
+   "asset": "4046_HCG1_004"
+  },
+  "4046_HCG2_001": {
+   "bundle": "common/bg/65",
+   "asset": "4046_HCG2_001"
+  },
+  "4046_HCG2_002": {
+   "bundle": "common/bg/120",
+   "asset": "4046_HCG2_002"
+  },
+  "4046_HCG2_003": {
+   "bundle": "common/bg/120",
+   "asset": "4046_HCG2_003"
+  },
+  "4046_HCG2_004": {
+   "bundle": "common/bg/120",
+   "asset": "4046_HCG2_004"
+  },
+  "4047_HCG1_001": {
+   "bundle": "common/bg/121",
+   "asset": "4047_HCG1_001"
+  },
+  "4047_HCG1_002": {
+   "bundle": "common/bg/121",
+   "asset": "4047_HCG1_002"
+  },
+  "4047_HCG1_003": {
+   "bundle": "common/bg/121",
+   "asset": "4047_HCG1_003"
+  },
+  "4047_HCG1_004": {
+   "bundle": "common/bg/82",
+   "asset": "4047_HCG1_004"
+  },
+  "4047_HCG2_001": {
+   "bundle": "common/bg/122",
+   "asset": "4047_HCG2_001"
+  },
+  "4047_HCG2_002": {
+   "bundle": "common/bg/122",
+   "asset": "4047_HCG2_002"
+  },
+  "4047_HCG2_003": {
+   "bundle": "common/bg/122",
+   "asset": "4047_HCG2_003"
+  },
+  "4047_HCG2_004": {
+   "bundle": "common/bg/123",
+   "asset": "4047_HCG2_004"
+  },
+  "BattleBG7": {
+   "bundle": "common/bg/82",
+   "asset": "BattleBG7"
+  },
+  "4040_HCG1_001": {
+   "bundle": "common/bg/124",
+   "asset": "4040_HCG1_001"
+  },
+  "4040_HCG1_002": {
+   "bundle": "common/bg/124",
+   "asset": "4040_HCG1_002"
+  },
+  "4040_HCG1_003": {
+   "bundle": "common/bg/125",
+   "asset": "4040_HCG1_003"
+  },
+  "4040_HCG1_004": {
+   "bundle": "common/bg/125",
+   "asset": "4040_HCG1_004"
+  },
+  "4048_HCG1_001": {
+   "bundle": "common/bg/122",
+   "asset": "4048_HCG1_001"
+  },
+  "4048_HCG1_002": {
+   "bundle": "common/bg/122",
+   "asset": "4048_HCG1_002"
+  },
+  "4048_HCG1_003": {
+   "bundle": "common/bg/122",
+   "asset": "4048_HCG1_003"
+  },
+  "4048_HCG1_004": {
+   "bundle": "common/bg/122",
+   "asset": "4048_HCG1_004"
+  },
+  "4048_HCG2_001": {
+   "bundle": "common/bg/122",
+   "asset": "4048_HCG2_001"
+  },
+  "4048_HCG2_002": {
+   "bundle": "common/bg/122",
+   "asset": "4048_HCG2_002"
+  },
+  "4048_HCG2_003": {
+   "bundle": "common/bg/122",
+   "asset": "4048_HCG2_003"
+  },
+  "4048_HCG2_004": {
+   "bundle": "common/bg/122",
+   "asset": "4048_HCG2_004"
+  }
+ },
+ "bgBundles": [
+  "common/bg/0",
+  "common/bg/1",
+  "common/bg/10",
+  "common/bg/100",
+  "common/bg/101",
+  "common/bg/102",
+  "common/bg/103",
+  "common/bg/104",
+  "common/bg/105",
+  "common/bg/106",
+  "common/bg/107",
+  "common/bg/108",
+  "common/bg/109",
+  "common/bg/11",
+  "common/bg/110",
+  "common/bg/111",
+  "common/bg/112",
+  "common/bg/113",
+  "common/bg/114",
+  "common/bg/115",
+  "common/bg/116",
+  "common/bg/117",
+  "common/bg/118",
+  "common/bg/119",
+  "common/bg/12",
+  "common/bg/120",
+  "common/bg/121",
+  "common/bg/122",
+  "common/bg/123",
+  "common/bg/124",
+  "common/bg/125",
+  "common/bg/13",
+  "common/bg/14",
+  "common/bg/15",
+  "common/bg/16",
+  "common/bg/17",
+  "common/bg/18",
+  "common/bg/19",
+  "common/bg/2",
+  "common/bg/20",
+  "common/bg/21",
+  "common/bg/22",
+  "common/bg/23",
+  "common/bg/24",
+  "common/bg/25",
+  "common/bg/26",
+  "common/bg/27",
+  "common/bg/28",
+  "common/bg/29",
+  "common/bg/3",
+  "common/bg/30",
+  "common/bg/31",
+  "common/bg/32",
+  "common/bg/33",
+  "common/bg/34",
+  "common/bg/35",
+  "common/bg/36",
+  "common/bg/37",
+  "common/bg/38",
+  "common/bg/39",
+  "common/bg/4",
+  "common/bg/40",
+  "common/bg/41",
+  "common/bg/42",
+  "common/bg/43",
+  "common/bg/44",
+  "common/bg/45",
+  "common/bg/46",
+  "common/bg/47",
+  "common/bg/48",
+  "common/bg/49",
+  "common/bg/5",
+  "common/bg/50",
+  "common/bg/51",
+  "common/bg/52",
+  "common/bg/53",
+  "common/bg/54",
+  "common/bg/55",
+  "common/bg/56",
+  "common/bg/57",
+  "common/bg/58",
+  "common/bg/59",
+  "common/bg/6",
+  "common/bg/60",
+  "common/bg/61",
+  "common/bg/62",
+  "common/bg/63",
+  "common/bg/64",
+  "common/bg/65",
+  "common/bg/66",
+  "common/bg/67",
+  "common/bg/68",
+  "common/bg/69",
+  "common/bg/7",
+  "common/bg/70",
+  "common/bg/71",
+  "common/bg/72",
+  "common/bg/73",
+  "common/bg/74",
+  "common/bg/75",
+  "common/bg/76",
+  "common/bg/77",
+  "common/bg/78",
+  "common/bg/79",
+  "common/bg/8",
+  "common/bg/80",
+  "common/bg/81",
+  "common/bg/82",
+  "common/bg/83",
+  "common/bg/84",
+  "common/bg/85",
+  "common/bg/86",
+  "common/bg/87",
+  "common/bg/88",
+  "common/bg/89",
+  "common/bg/9",
+  "common/bg/90",
+  "common/bg/91",
+  "common/bg/92",
+  "common/bg/93",
+  "common/bg/94",
+  "common/bg/95",
+  "common/bg/96",
+  "common/bg/97",
+  "common/bg/98",
+  "common/bg/99"
+ ],
+ "bgmBundles": [
+  "audio/bgm/0",
+  "audio/bgm/1",
+  "audio/bgm/2",
+  "audio/bgm/3"
+ ],
+ "bgmKeys": {
+  "12.[AVGHScene]2023-06-29 17-46-06": {
+   "clip": "hscenebgm",
+   "exact": false
+  },
+  "13.[AVGHScene]2023-06-29 17-53-54": {
+   "clip": "hscenebgm",
+   "exact": false
+  },
+  "14. [AVGHScene]2023-06-29-18-01-17": {
+   "clip": "hscenebgm",
+   "exact": false
+  },
+  "14.damage002": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "18. [AVGHScene]2023-06-29-18-42-10": {
+   "clip": "hscenebgm",
+   "exact": false
+  },
+  "2. [AVGHScene]neonpurple": {
+   "clip": "hscenebgm",
+   "exact": false
+  },
+  "21.[AVGHScene]2023-07-19 11-36-42": {
+   "clip": "hscenebgm",
+   "exact": false
+  },
+  "22.[AVGHScene]2023-08-11 10-54-47": {
+   "clip": "hscenebgm",
+   "exact": false
+  },
+  "23.[AVGHScene]2023-08-11 11-00-33": {
+   "clip": "hscenebgm",
+   "exact": false
+  },
+  "24.[Mainpage]2023-09-25 15-22-37": {
+   "clip": "mainui",
+   "exact": false
+  },
+  "24.[Mainpage]2023-09-25 15-22-52": {
+   "clip": "mainui",
+   "exact": false
+  },
+  "24.[Mainpage]2023-09-25 15-22-71": {
+   "clip": "mainui",
+   "exact": false
+  },
+  "25.[Battle]2023-09-27 17-06-16": {
+   "clip": "battle",
+   "exact": false
+  },
+  "26.[Battle]2023-09-27 16-56-08": {
+   "clip": "battle",
+   "exact": false
+  },
+  "27.[Battle]2023-09-27 16-52-54": {
+   "clip": "battle",
+   "exact": false
+  },
+  "28.[Mainpage]": {
+   "clip": "mainui",
+   "exact": false
+  },
+  "29.[Mainpage]": {
+   "clip": "mainui",
+   "exact": false
+  },
+  "30.[Mainpage]": {
+   "clip": "mainui",
+   "exact": false
+  },
+  "4. [Battle]2023-06-29 14-49-31": {
+   "clip": "battle",
+   "exact": false
+  },
+  "4007_HCG1_BGM": {
+   "clip": "4007_hcg1_bgm",
+   "exact": true
+  },
+  "5. [Mainpage]2023-06-29 15-31-48": {
+   "clip": "mainui",
+   "exact": false
+  },
+  "7. [Battle]2023-06-29 15-51-00": {
+   "clip": "battle",
+   "exact": false
+  },
+  "8. [Battle]2023-06-29 16-50-59": {
+   "clip": "battle",
+   "exact": false
+  },
+  "9. [Mainpage]2023-06-29 16-57-14": {
+   "clip": "mainui",
+   "exact": false
+  },
+  "AVGNormal": {
+   "clip": "avgnormal",
+   "exact": true
+  },
+  "AVGNormal2": {
+   "clip": "avgnormal2",
+   "exact": true
+  },
+  "AVGNormal3": {
+   "clip": "avgnormal3",
+   "exact": true
+  },
+  "BossBattle2": {
+   "clip": "bossbattle2",
+   "exact": true
+  },
+  "Christmasbgm1": {
+   "clip": "avgnormal2",
+   "exact": false
+  },
+  "Christmasbgm2": {
+   "clip": "avgnormal2",
+   "exact": false
+  },
+  "Christmasbgm4": {
+   "clip": "avgnormal2",
+   "exact": false
+  },
+  "Christmasbgm5": {
+   "clip": "avgnormal2",
+   "exact": false
+  },
+  "Christmasbgm6": {
+   "clip": "avgnormal2",
+   "exact": false
+  },
+  "Halloweenbgm": {
+   "clip": "avgnormal2",
+   "exact": false
+  },
+  "chant-to-them-101581": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "citybgm": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "dangerbgm": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "epic-space-to-craft-12300": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "event2_bgm": {
+   "clip": "avgnormal2",
+   "exact": false
+  },
+  "event_bgm_2": {
+   "clip": "avgnormal2",
+   "exact": false
+  },
+  "funnybgm": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "happybgm(3)": {
+   "clip": "avgnormal3",
+   "exact": false
+  },
+  "happybgm(5)": {
+   "clip": "avgnormal3",
+   "exact": false
+  },
+  "happybgm_1": {
+   "clip": "avgnormal3",
+   "exact": false
+  },
+  "horrorbgm2": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "nightbgm": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "question": {
+   "clip": "avgnormal",
+   "exact": false
+  },
+  "tutoiral_bgm_1": {
+   "clip": "tutoiral_bgm_1",
+   "exact": true
+  },
+  "tutorial_bgm_2": {
+   "clip": "tutorial_bgm_2",
+   "exact": true
+  }
+ },
+ "bgmClips": {
+  "4007_HCG1_BGM": "4007_hcg1_bgm",
+  "AVGNormal": "avgnormal",
+  "AVGNormal2": "avgnormal2",
+  "AVGNormal3": "avgnormal3",
+  "Battle": "battle",
+  "BossBattle": "bossbattle",
+  "BossBattle2": "bossbattle2",
+  "HSCENEBGM": "hscenebgm",
+  "landingpageBGM": "landingpagebgm",
+  "mainUI": "mainui",
+  "mainui2": "mainui2",
+  "tutoiral_bgm_1": "tutoiral_bgm_1",
+  "tutorial_bgm_2": "tutorial_bgm_2"
+ },
+ "sfxBundles": [
+  "audio/sfx/0",
+  "audio/sfx/1",
+  "audio/sfx/2",
+  "audio/sfx/3",
+  "audio/sfx/4",
+  "audio/sfx/5",
+  "audio/sfx/6",
+  "audio/sfx/7",
+  "audio/sfx/8",
+  "audio/sfx/9"
+ ],
+ "sfxMap": {
+  "9 def_up_alt_full": "9 def_up_alt_full",
+  "9_def_up_alt_short": "9_def_up_alt_short",
+  "9mm-pistol-shoot-short-reverb-7152": "9mm-pistol-shoot-short-reverb-7152",
+  "acc_level_up": "acc_level_up",
+  "ahhhh-37191": "ahhhh-37191",
+  "air": "air",
+  "airplane-landing-6732": "airplane-landing-6732",
+  "aluminum-cans-31112": "aluminum-cans-31112",
+  "angry": "angry",
+  "ao": "ao",
+  "arha": "arha",
+  "arha_2": "arha_2",
+  "arrow_onhit(1)": "arrow_onhit(1)",
+  "arrow_starting(1)": "arrow_starting(1)",
+  "attack": "attack",
+  "attack2": "attack2",
+  "autodoor": "autodoor",
+  "avoid": "avoid",
+  "backward": "backward",
+  "Bag 01": "bag 01",
+  "bath": "bath",
+  "bathroom": "bathroom",
+  "battleeffect": "battleeffect",
+  "bells-1-72261": "bells-1-72261",
+  "bells2": "bells2",
+  "bighit": "bighit",
+  "bikestart": "bikestart",
+  "Blacksmith 3_3": "blacksmith 3_3",
+  "block-heel-footstep-1-184068": "block-heel-footstep-1-184068",
+  "block-heel-footstep-2-184069": "block-heel-footstep-2-184069",
+  "boom": "boom",
+  "boom2": "boom2",
+  "boom3": "boom3",
+  "bored": "bored",
+  "boring (2)": "boring (2)",
+  "boring": "boring",
+  "boringboring": "boringboring",
+  "bottle": "bottle",
+  "breathe(soft)_02": "breathe(soft)_02",
+  "bring": "bring",
+  "bringbring": "bringbring",
+  "bringmagic": "bringmagic",
+  "broken1": "broken1",
+  "broken2": "broken2",
+  "broken3": "broken3",
+  "bubu": "bubu",
+  "buff_anyshield(1)": "buff_anyshield(1)",
+  "buff_anyshield(2)": "buff_anyshield(2)",
+  "bulletfall": "bulletfall",
+  "bulletfly": "bulletfly",
+  "bullethit": "bullethit",
+  "bullethit2": "bullethit2",
+  "burst": "burst",
+  "but": "but",
+  "buttonSFX": "buttonsfx",
+  "camera": "camera",
+  "camera2": "camera2",
+  "can": "can",
+  "cannon1": "cannon1",
+  "cannon2": "cannon2",
+  "canroll": "canroll",
+  "canteen": "canteen",
+  "canteen2": "canteen2",
+  "car": "car",
+  "car2": "car2",
+  "car_door_off": "car_door_off",
+  "carchange": "carchange",
+  "carfast": "carfast",
+  "carhorn": "carhorn",
+  "carhorn2": "carhorn2",
+  "carstop": "carstop",
+  "carstop2": "carstop2",
+  "chainsaw1": "chainsaw1",
+  "chainsaw2": "chainsaw2",
+  "changescene": "changescene",
+  "charged-laser-7125": "charged-laser-7125",
+  "chase-running-9109": "chase-running-9109",
+  "cheer": "cheer",
+  "cheer2": "cheer2",
+  "cheer3": "cheer3",
+  "Christmas": "christmas",
+  "clap": "clap",
+  "clap_1": "clap_1",
+  "clean": "clean",
+  "closedoor": "closedoor",
+  "cloth": "cloth",
+  "cloth2": "cloth2",
+  "computing": "computing",
+  "cook": "cook",
+  "cook2": "cook2",
+  "cry1": "cry1",
+  "cry2": "cry2",
+  "cry3": "cry3",
+  "cry4": "cry4",
+  "cry_eli": "cry_eli",
+  "cryluvia": "cryluvia",
+  "cutedead": "cutedead",
+  "cutefall": "cutefall",
+  "cutejump": "cutejump",
+  "cutelevelup": "cutelevelup",
+  "cuterun": "cuterun",
+  "cutestep": "cutestep",
+  "darkmode": "darkmode",
+  "darkmode2": "darkmode2",
+  "darkmode3": "darkmode3",
+  "data": "data",
+  "def_up_alt_short": "def_up_alt_short",
+  "designed-fire-winds-swoosh-04-116788": "designed-fire-winds-swoosh-04-116788",
+  "didon": "didon",
+  "din": "din",
+  "ding": "ding",
+  "dishes": "dishes",
+  "dizzy": "dizzy",
+  "don2": "don2",
+  "dondondon": "dondondon",
+  "donL": "donl",
+  "donnnn": "donnnn",
+  "donnnnn": "donnnnn",
+  "doorbell": "doorbell",
+  "dooropen": "dooropen",
+  "downer-thorn-cinematic-trailer-sound-effects-123879": "downer-thorn-cinematic-trailer-sound-effects-123879",
+  "dragon_roar": "dragon_roar",
+  "drink": "drink",
+  "dryer_door_02-107777": "dryer_door_02-107777",
+  "earthquake": "earthquake",
+  "eat": "eat",
+  "ei": "ei",
+  "eiiiiiiiiiii": "eiiiiiiiiiii",
+  "electric": "electric",
+  "energyburst": "energyburst",
+  "energysave": "energysave",
+  "energyshoot": "energyshoot",
+  "enginestart": "enginestart",
+  "enginestart2": "enginestart2",
+  "explosion(1)": "explosion(1)",
+  "explosion(2)": "explosion(2)",
+  "explosion(3)": "explosion(3)",
+  "explosion(4)": "explosion(4)",
+  "eyebringbring": "eyebringbring",
+  "face-punch-91909": "face-punch-91909",
+  "fall": "fall",
+  "fall2": "fall2",
+  "fall3": "fall3",
+  "fear": "fear",
+  "fear2": "fear2",
+  "fear3": "fear3",
+  "fear4": "fear4",
+  "fingersnap": "fingersnap",
+  "fire": "fire",
+  "firework": "firework",
+  "firework2": "firework2",
+  "flash": "flash",
+  "flash2": "flash2",
+  "flashend": "flashend",
+  "flashend2": "flashend2",
+  "flashstart": "flashstart",
+  "flashstart2": "flashstart2",
+  "Foley Armour 07": "foley armour 07",
+  "footsteps-on-stairs_01-98640": "footsteps-on-stairs_01-98640",
+  "fring1": "fring1",
+  "fring2": "fring2",
+  "gameend": "gameend",
+  "gamestart": "gamestart",
+  "gateopen": "gateopen",
+  "ghost": "ghost",
+  "ghost1": "ghost1",
+  "ghost2": "ghost2",
+  "giant-kit-77973": "giant-kit-77973",
+  "girlsleep": "girlsleep",
+  "girlsleep2": "girlsleep2",
+  "girlsleep3": "girlsleep3",
+  "glory": "glory",
+  "gps": "gps",
+  "grass": "grass",
+  "gun-shots-from-a-distance-8-39860": "gun-shots-from-a-distance-8-39860",
+  "gunfall": "gunfall",
+  "gunLoaded": "gunloaded",
+  "gunLoaded_2": "gunloaded_2",
+  "gunshoot": "gunshoot",
+  "guzheng": "guzheng",
+  "ha": "ha",
+  "ha2": "ha2",
+  "haar": "haar",
+  "hair": "hair",
+  "har": "har",
+  "heal": "heal",
+  "heart": "heart",
+  "heeer": "heeer",
+  "helicopter": "helicopter",
+  "High_heel_walk1": "high_heel_walk1",
+  "hit": "hit",
+  "hit2": "hit2",
+  "hit_boom": "hit_boom",
+  "hitcharge-94996": "hitcharge-94996",
+  "hitdoor": "hitdoor",
+  "hold": "hold",
+  "holdsword": "holdsword",
+  "horrorbird": "horrorbird",
+  "hq-explosion-6288": "hq-explosion-6288",
+  "Hsfx": "hsfx",
+  "backside1": "backside1",
+  "backside2": "backside2",
+  "backside3": "backside3",
+  "cum1": "cum1",
+  "cum2": "cum2",
+  "cum3": "cum3",
+  "cumshoot1": "cumshoot1",
+  "cumshoot2": "cumshoot2",
+  "cumshoot3": "cumshoot3",
+  "cumshoot4": "cumshoot4",
+  "cumshoot5": "cumshoot5",
+  "cumshoot6": "cumshoot6",
+  "cumshoot7": "cumshoot7",
+  "cumshoot8": "cumshoot8",
+  "cumshoot9": "cumshoot9",
+  "cumshoot10": "cumshoot10",
+  "cumshoot11": "cumshoot11",
+  "cumshoot12": "cumshoot12",
+  "cumshoot13": "cumshoot13",
+  "cumshoot14": "cumshoot14",
+  "cumshoot15": "cumshoot15",
+  "deepfk1": "deepfk1",
+  "deepfk2": "deepfk2",
+  "deepfk3": "deepfk3",
+  "deepfk4": "deepfk4",
+  "deepfk5": "deepfk5",
+  "deepfk6": "deepfk6",
+  "deepfk7": "deepfk7",
+  "deepfk8": "deepfk8",
+  "deepfk9": "deepfk9",
+  "deepfk10(long)": "deepfk10(long)",
+  "deepfk10(short)": "deepfk10(short)",
+  "deepfk10": "deepfk10",
+  "deepfk11": "deepfk11",
+  "deepfk12": "deepfk12",
+  "femaleclimax1": "femaleclimax1",
+  "femaleclimax2": "femaleclimax2",
+  "femaleclimax3": "femaleclimax3",
+  "femaleclimax4": "femaleclimax4",
+  "femaleclimax5": "femaleclimax5",
+  "femaleclimax6": "femaleclimax6",
+  "fk(fast)": "fk(fast)",
+  "fk(mid)": "fk(mid)",
+  "fk(slow)": "fk(slow)",
+  "handjob(exfast)": "handjob(exfast)",
+  "handjob(exfast2)": "handjob(exfast2)",
+  "handjob(fast)": "handjob(fast)",
+  "handjob(mid)": "handjob(mid)",
+  "handjob(mid2)": "handjob(mid2)",
+  "handjob(slow)": "handjob(slow)",
+  "kiss": "kiss",
+  "kiss2": "kiss2",
+  "kisseat": "kisseat",
+  "lick(fast)": "lick(fast)",
+  "lick(slow)": "lick(slow)",
+  "mouthcum": "mouthcum",
+  "mouthcum_2": "mouthcum_2",
+  "mouthjob": "mouthjob",
+  "mouthjob_2": "mouthjob_2",
+  "normalfk_fast": "normalfk_fast",
+  "normalfk_mid(long)": "normalfk_mid(long)",
+  "normalfk_mid": "normalfk_mid",
+  "normalfk_slow(long)": "normalfk_slow(long)",
+  "normalfk_slow": "normalfk_slow",
+  "orgam1": "orgam1",
+  "orgam2": "orgam2",
+  "orgam3": "orgam3",
+  "orgam4": "orgam4",
+  "orgam5": "orgam5",
+  "orgam6": "orgam6",
+  "orgam7": "orgam7",
+  "putinside1": "putinside1",
+  "putinside2": "putinside2",
+  "putinside3": "putinside3",
+  "putinside4": "putinside4",
+  "topside1": "topside1",
+  "topside2": "topside2",
+  "topside3": "topside3",
+  "topside5": "topside5",
+  "watersound(fast)": "watersound(fast)",
+  "watersound(mid)": "watersound(mid)",
+  "watersound(slow)": "watersound(slow)",
+  "hugesword": "hugesword",
+  "hungry": "hungry",
+  "iron": "iron",
+  "ironpunch1": "ironpunch1",
+  "ironpunch2": "ironpunch2",
+  "jet-overhead-72101": "jet-overhead-72101",
+  "jpmusic": "jpmusic",
+  "jump": "jump",
+  "jumpup": "jumpup",
+  "kadong": "kadong",
+  "keyboard": "keyboard",
+  "kick1": "kick1",
+  "kick2": "kick2",
+  "kick3": "kick3",
+  "kick4": "kick4",
+  "kick5": "kick5",
+  "kickdoor": "kickdoor",
+  "kikikiki2": "kikikiki2",
+  "kikikikikiki": "kikikikikiki",
+  "knife-thrust-into-wall-7017": "knife-thrust-into-wall-7017",
+  "knockdoor": "knockdoor",
+  "knockdoor2": "knockdoor2",
+  "KO": "ko",
+  "laser": "laser",
+  "laser2": "laser2",
+  "laser3": "laser3",
+  "laugh": "laugh",
+  "laugh2": "laugh2",
+  "laugh3": "laugh3",
+  "laugh4": "laugh4",
+  "laughing-adult-woman1": "laughing-adult-woman1",
+  "laughing-adult-woman2": "laughing-adult-woman2",
+  "laughing-adult-woman3": "laughing-adult-woman3",
+  "lift": "lift",
+  "lightshooting": "lightshooting",
+  "living room": "living room",
+  "longpunch": "longpunch",
+  "lose": "lose",
+  "low-impactwav-14905": "low-impactwav-14905",
+  "machine gun": "machine gun",
+  "machinegun2": "machinegun2",
+  "magic_book(1)": "magic_book(1)",
+  "magicbuff": "magicbuff",
+  "magicbuff2": "magicbuff2",
+  "magicbuff3": "magicbuff3",
+  "magicewall": "magicewall",
+  "meat": "meat",
+  "mecha-sound-effects-designed-mecha-impact-01-120594": "mecha-sound-effects-designed-mecha-impact-01-120594",
+  "meow": "meow",
+  "Metal Weapon Swing 2_1": "metal weapon swing 2_1",
+  "metalhit": "metalhit",
+  "metalhit2": "metalhit2",
+  "metalhit3": "metalhit3",
+  "metalhit4": "metalhit4",
+  "missile-explosion-168600": "missile-explosion-168600",
+  "missile": "missile",
+  "missile_2": "missile_2",
+  "mn": "mn",
+  "monster-roar-6985": "monster-roar-6985",
+  "monsterattack": "monsterattack",
+  "mouth": "mouth",
+  "mun1": "mun1",
+  "nightbgm": "nightbgm",
+  "nockdoor": "nockdoor",
+  "noise": "noise",
+  "notclose": "notclose",
+  "offphone": "offphone",
+  "oldclock": "oldclock",
+  "on_floor": "on_floor",
+  "onecut": "onecut",
+  "OnHit": "onhit",
+  "OnHit_slash": "onhit_slash",
+  "Oooo": "oooo",
+  "openbiggate": "openbiggate",
+  "opendoor": "opendoor",
+  "opendoor2": "opendoor2",
+  "peoplerun": "peoplerun",
+  "peoplesound": "peoplesound",
+  "phone2": "phone2",
+  "phonefall": "phonefall",
+  "phonesfx": "phonesfx",
+  "plasma-gun-fire-162136": "plasma-gun-fire-162136",
+  "plasticbag": "plasticbag",
+  "PO": "po",
+  "portawc_pestillo-105834": "portawc_pestillo-105834",
+  "Positive Effect 15": "positive effect 15",
+  "powerlost": "powerlost",
+  "powerlost2": "powerlost2",
+  "powerup": "powerup",
+  "punch-1-166694": "punch-1-166694",
+  "punch-2-123106": "punch-2-123106",
+  "punch-6-166699": "punch-6-166699",
+  "question": "question",
+  "radio-static-6382": "radio-static-6382",
+  "radio": "radio",
+  "rain": "rain",
+  "rain2": "rain2",
+  "rainwalk": "rainwalk",
+  "real-explosions-real-gunshots-6939": "real-explosions-real-gunshots-6939",
+  "road": "road",
+  "robot1": "robot1",
+  "robot2": "robot2",
+  "robotdown": "robotdown",
+  "roboteffect": "roboteffect",
+  "robotlight": "robotlight",
+  "robotstart": "robotstart",
+  "Running 1": "running 1",
+  "running": "running",
+  "running3": "running3",
+  "Running_2": "running_2",
+  "runningaway": "runningaway",
+  "runonrock": "runonrock",
+  "sci-fi-weapon-charging-01-96645": "sci-fi-weapon-charging-01-96645",
+  "shakepaper": "shakepaper",
+  "shasha": "shasha",
+  "shine": "shine",
+  "shine2": "shine2",
+  "shine3": "shine3",
+  "shine4": "shine4",
+  "shine5": "shine5",
+  "shine6": "shine6",
+  "shine7": "shine7",
+  "shock": "shock",
+  "shock2": "shock2",
+  "shoot": "shoot",
+  "shovel": "shovel",
+  "shushushu": "shushushu",
+  "sidewalk": "sidewalk",
+  "skateboard-rolling-96991": "skateboard-rolling-96991",
+  "skill_energysword(2)": "skill_energysword(2)",
+  "slap-on-skin-31735": "slap-on-skin-31735",
+  "slash1-94367": "slash1-94367",
+  "sleep": "sleep",
+  "sleep2": "sleep2",
+  "sleep3": "sleep3",
+  "slip": "slip",
+  "slip2": "slip2",
+  "slot_machine_lose": "slot_machine_lose",
+  "slot_machine_slot_stop": "slot_machine_slot_stop",
+  "slot_machine_spin": "slot_machine_spin",
+  "slot_machine_win_2": "slot_machine_win_2",
+  "slowend": "slowend",
+  "slowmovment": "slowmovment",
+  "slowmovment2": "slowmovment2",
+  "smart": "smart",
+  "smell": "smell",
+  "smile": "smile",
+  "smile2": "smile2",
+  "smile3": "smile3",
+  "smoke": "smoke",
+  "snake": "snake",
+  "snake2": "snake2",
+  "snoring": "snoring",
+  "soda-can-opening-167415": "soda-can-opening-167415",
+  "soft": "soft",
+  "soft_2": "soft_2",
+  "soft_3": "soft_3",
+  "sound-effects-finger-snap-with-reverb-113861": "sound-effects-finger-snap-with-reverb-113861",
+  "speed": "speed",
+  "speedmove": "speedmove",
+  "spring": "spring",
+  "stairs": "stairs",
+  "standup": "standup",
+  "starlight": "starlight",
+  "stupid": "stupid",
+  "surprise": "surprise",
+  "sword": "sword",
+  "sword2": "sword2",
+  "sword3": "sword3",
+  "sword4": "sword4",
+  "swordbighit": "swordbighit",
+  "swordfall": "swordfall",
+  "swordfight": "swordfight",
+  "swordfight2": "swordfight2",
+  "swordfight3": "swordfight3",
+  "swordhit": "swordhit",
+  "swordlight": "swordlight",
+  "takegun": "takegun",
+  "tear": "tear",
+  "tear2": "tear2",
+  "tinnitus5": "tinnitus5",
+  "touch": "touch",
+  "transform1": "transform1",
+  "transform2": "transform2",
+  "transform3": "transform3",
+  "transition-futuristic-ufo-121421": "transition-futuristic-ufo-121421",
+  "trash-can-falling-41919": "trash-can-falling-41919",
+  "turnback": "turnback",
+  "turnback2": "turnback2",
+  "VFX_Heal": "vfx_heal",
+  "VFX_OnHit": "vfx_onhit",
+  "VFX_OnHit_Blue": "vfx_onhit_blue",
+  "VFX_OnHit_Dark": "vfx_onhit_dark",
+  "VFX_OnHit_Fire": "vfx_onhit_fire",
+  "VFX_OnHit_Light": "vfx_onhit_light",
+  "VFX_OnHit_slash": "vfx_onhit_slash",
+  "VFX_OnHit_Water": "vfx_onhit_water",
+  "VFX_OnHit_Wood": "vfx_onhit_wood",
+  "VFX_Purify": "vfx_purify",
+  "VFX_SpeedDownEffect": "vfx_speeddowneffect",
+  "VFX_TempAttackEffect": "vfx_tempattackeffect",
+  "VFX_TempHitEffect": "vfx_temphiteffect",
+  "victory": "victory",
+  "vivivivivivi": "vivivivivivi",
+  "Waaa": "waaa",
+  "walkonsand": "walkonsand",
+  "walkonsnow": "walkonsnow",
+  "walkonwood": "walkonwood",
+  "walkwet(louder)": "walkwet(louder)",
+  "walkwet": "walkwet",
+  "water": "water",
+  "watermon": "watermon",
+  "wawu": "wawu",
+  "weeeeeee": "weeeeeee",
+  "whipping": "whipping",
+  "whippingSFX": "whippingsfx",
+  "whippingSFX_2": "whippingsfx_2",
+  "wind-blow-141288": "wind-blow-141288",
+  "wind": "wind",
+  "wind1": "wind1",
+  "wind2": "wind2",
+  "windlow": "windlow",
+  "windstorm": "windstorm",
+  "woodsword": "woodsword",
+  "wrong": "wrong",
+  "wuwuwuwu": "wuwuwuwu",
+  "yiya": "yiya",
+  "yor": "yor",
+  "zipper": "zipper"
+ },
+ "voBundles": [
+  "audio/vo/0",
+  "audio/vo/1",
+  "audio/vo/10",
+  "audio/vo/11",
+  "audio/vo/12",
+  "audio/vo/13",
+  "audio/vo/14",
+  "audio/vo/15",
+  "audio/vo/16",
+  "audio/vo/17",
+  "audio/vo/18",
+  "audio/vo/19",
+  "audio/vo/2",
+  "audio/vo/20",
+  "audio/vo/21",
+  "audio/vo/22",
+  "audio/vo/23",
+  "audio/vo/24",
+  "audio/vo/25",
+  "audio/vo/26",
+  "audio/vo/27",
+  "audio/vo/28",
+  "audio/vo/29",
+  "audio/vo/3",
+  "audio/vo/30",
+  "audio/vo/31",
+  "audio/vo/32",
+  "audio/vo/33",
+  "audio/vo/34",
+  "audio/vo/35",
+  "audio/vo/4",
+  "audio/vo/5",
+  "audio/vo/6",
+  "audio/vo/7",
+  "audio/vo/8",
+  "audio/vo/9"
+ ],
+ "voMap": {
+  "4001_angry": "4001_angry",
+  "4001_battleStart": "4001_battlestart",
+  "4001_click1": "4001_click1",
+  "4001_click2": "4001_click2",
+  "4001_click3": "4001_click3",
+  "4001_dead": "4001_dead",
+  "4001_gacha": "4001_gacha",
+  "4001_happy": "4001_happy",
+  "4001_intro": "4001_intro",
+  "4001_intro2": "4001_intro2",
+  "4001_player": "4001_player",
+  "4001_question": "4001_question",
+  "4001_sad": "4001_sad",
+  "4001_shock": "4001_shock",
+  "4001_skill1": "4001_skill1",
+  "4001_skill2": "4001_skill2",
+  "4001_skill3": "4001_skill3",
+  "4001_sorry": "4001_sorry",
+  "4001_ultiSkill": "4001_ultiskill",
+  "4001_victory": "4001_victory",
+  "4002_angry": "4002_angry",
+  "4002_battleStart": "4002_battlestart",
+  "4002_click1": "4002_click1",
+  "4002_click2": "4002_click2",
+  "4002_click3": "4002_click3",
+  "4002_dead": "4002_dead",
+  "4002_gacha": "4002_gacha",
+  "4002_happy": "4002_happy",
+  "4002_intro": "4002_intro",
+  "4002_intro2": "4002_intro2",
+  "4002_player": "4002_player",
+  "4002_question": "4002_question",
+  "4002_sad": "4002_sad",
+  "4002_shock": "4002_shock",
+  "4002_skill1": "4002_skill1",
+  "4002_skill2": "4002_skill2",
+  "4002_skill3": "4002_skill3",
+  "4002_sorry": "4002_sorry",
+  "4002_ultiSkill": "4002_ultiskill",
+  "4002_victory": "4002_victory",
+  "4003_angry": "4003_angry",
+  "4003_battleStart": "4003_battlestart",
+  "4003_click1": "4003_click1",
+  "4003_click2": "4003_click2",
+  "4003_click3": "4003_click3",
+  "4003_dead": "4003_dead",
+  "4003_gacha": "4003_gacha",
+  "4003_happy": "4003_happy",
+  "4003_intro": "4003_intro",
+  "4003_intro2": "4003_intro2",
+  "4003_player": "4003_player",
+  "4003_question": "4003_question",
+  "4003_sad": "4003_sad",
+  "4003_shock": "4003_shock",
+  "4003_skill1": "4003_skill1",
+  "4003_skill2": "4003_skill2",
+  "4003_skill3": "4003_skill3",
+  "4003_sorry": "4003_sorry",
+  "4003_ultiSkill": "4003_ultiskill",
+  "4003_victory": "4003_victory",
+  "4004_angry": "4004_angry",
+  "4004_battleStart": "4004_battlestart",
+  "4004_click1": "4004_click1",
+  "4004_click2": "4004_click2",
+  "4004_click3": "4004_click3",
+  "4004_dead": "4004_dead",
+  "4004_gacha": "4004_gacha",
+  "4004_happy": "4004_happy",
+  "4004_intro": "4004_intro",
+  "4004_intro2": "4004_intro2",
+  "4004_player": "4004_player",
+  "4004_question": "4004_question",
+  "4004_sad": "4004_sad",
+  "4004_shock": "4004_shock",
+  "4004_skill1": "4004_skill1",
+  "4004_skill2": "4004_skill2",
+  "4004_skill3": "4004_skill3",
+  "4004_sorry": "4004_sorry",
+  "4004_ultiSkill": "4004_ultiskill",
+  "4004_victory": "4004_victory",
+  "4005_angry": "4005_angry",
+  "4005_battleStart": "4005_battlestart",
+  "4005_click1": "4005_click1",
+  "4005_click2": "4005_click2",
+  "4005_click3": "4005_click3",
+  "4005_dead": "4005_dead",
+  "4005_gacha": "4005_gacha",
+  "4005_happy": "4005_happy",
+  "4005_intro": "4005_intro",
+  "4005_intro2": "4005_intro2",
+  "4005_player": "4005_player",
+  "4005_question": "4005_question",
+  "4005_sad": "4005_sad",
+  "4005_shock": "4005_shock",
+  "4005_skill1": "4005_skill1",
+  "4005_skill2": "4005_skill2",
+  "4005_skill3": "4005_skill3",
+  "4005_sorry": "4005_sorry",
+  "4005_ultiSkill": "4005_ultiskill",
+  "4005_victory": "4005_victory",
+  "4006_angry": "4006_angry",
+  "4006_battleStart": "4006_battlestart",
+  "4006_click1": "4006_click1",
+  "4006_click2": "4006_click2",
+  "4006_click3": "4006_click3",
+  "4006_dead": "4006_dead",
+  "4006_gacha": "4006_gacha",
+  "4006_happy": "4006_happy",
+  "4006_intro": "4006_intro",
+  "4006_intro2": "4006_intro2",
+  "4006_player": "4006_player",
+  "4006_question": "4006_question",
+  "4006_sad": "4006_sad",
+  "4006_shock": "4006_shock",
+  "4006_skill1": "4006_skill1",
+  "4006_skill2": "4006_skill2",
+  "4006_skill3": "4006_skill3",
+  "4006_sorry": "4006_sorry",
+  "4006_ultiSkill": "4006_ultiskill",
+  "4006_victory": "4006_victory",
+  "4007_angry": "4007_angry",
+  "4007_battleStart": "4007_battlestart",
+  "4007_click1": "4007_click1",
+  "4007_click2": "4007_click2",
+  "4007_click3": "4007_click3",
+  "4007_dead": "4007_dead",
+  "4007_gacha": "4007_gacha",
+  "4007_happy": "4007_happy",
+  "4007_intro": "4007_intro",
+  "4007_intro2": "4007_intro2",
+  "4007_player": "4007_player",
+  "4007_question": "4007_question",
+  "4007_sad": "4007_sad",
+  "4007_shock": "4007_shock",
+  "4007_skill1": "4007_skill1",
+  "4007_skill2": "4007_skill2",
+  "4007_skill3": "4007_skill3",
+  "4007_sorry": "4007_sorry",
+  "4007_ultiSkill": "4007_ultiskill",
+  "4007_victory": "4007_victory",
+  "4008_angry": "4008_angry",
+  "4008_battleStart": "4008_battlestart",
+  "4008_click1": "4008_click1",
+  "4008_click2": "4008_click2",
+  "4008_click3": "4008_click3",
+  "4008_dead": "4008_dead",
+  "4008_gacha": "4008_gacha",
+  "4008_happy": "4008_happy",
+  "4008_intro": "4008_intro",
+  "4008_intro2": "4008_intro2",
+  "4008_player": "4008_player",
+  "4008_question": "4008_question",
+  "4008_sad": "4008_sad",
+  "4008_shock": "4008_shock",
+  "4008_skill1": "4008_skill1",
+  "4008_skill2": "4008_skill2",
+  "4008_skill3": "4008_skill3",
+  "4008_sorry": "4008_sorry",
+  "4008_ultiSkill": "4008_ultiskill",
+  "4008_victory": "4008_victory",
+  "4009_angry": "4009_angry",
+  "4009_battleStart": "4009_battlestart",
+  "4009_click1": "4009_click1",
+  "4009_click2": "4009_click2",
+  "4009_click3": "4009_click3",
+  "4009_dead": "4009_dead",
+  "4009_gacha": "4009_gacha",
+  "4009_happy": "4009_happy",
+  "4009_intro": "4009_intro",
+  "4009_intro2": "4009_intro2",
+  "4009_player": "4009_player",
+  "4009_question": "4009_question",
+  "4009_sad": "4009_sad",
+  "4009_shock": "4009_shock",
+  "4009_skill1": "4009_skill1",
+  "4009_skill2": "4009_skill2",
+  "4009_skill3": "4009_skill3",
+  "4009_sorry": "4009_sorry",
+  "4009_ultiSkill": "4009_ultiskill",
+  "4009_victory": "4009_victory",
+  "4010_angry": "4010_angry",
+  "4010_battleStart": "4010_battlestart",
+  "4010_click1": "4010_click1",
+  "4010_click2": "4010_click2",
+  "4010_click3": "4010_click3",
+  "4010_dead": "4010_dead",
+  "4010_gacha": "4010_gacha",
+  "4010_happy": "4010_happy",
+  "4010_intro": "4010_intro",
+  "4010_intro2": "4010_intro2",
+  "4010_player": "4010_player",
+  "4010_question": "4010_question",
+  "4010_sad": "4010_sad",
+  "4010_shock": "4010_shock",
+  "4010_skill1": "4010_skill1",
+  "4010_skill2": "4010_skill2",
+  "4010_skill3": "4010_skill3",
+  "4010_sorry": "4010_sorry",
+  "4010_ultiSkill": "4010_ultiskill",
+  "4010_victory": "4010_victory",
+  "4011_angry": "4011_angry",
+  "4011_battleStart": "4011_battlestart",
+  "4011_click1": "4011_click1",
+  "4011_click2": "4011_click2",
+  "4011_click3": "4011_click3",
+  "4011_dead": "4011_dead",
+  "4011_gacha": "4011_gacha",
+  "4011_happy": "4011_happy",
+  "4011_intro": "4011_intro",
+  "4011_intro2": "4011_intro2",
+  "4011_player": "4011_player",
+  "4011_question": "4011_question",
+  "4011_sad": "4011_sad",
+  "4011_shock": "4011_shock",
+  "4011_skill1": "4011_skill1",
+  "4011_skill2": "4011_skill2",
+  "4011_skill3": "4011_skill3",
+  "4011_sorry": "4011_sorry",
+  "4011_ultiSkill": "4011_ultiskill",
+  "4011_victory": "4011_victory",
+  "4012_angry": "4012_angry",
+  "4012_battleStart": "4012_battlestart",
+  "4012_click1": "4012_click1",
+  "4012_click2": "4012_click2",
+  "4012_click3": "4012_click3",
+  "4012_dead": "4012_dead",
+  "4012_gacha": "4012_gacha",
+  "4012_happy": "4012_happy",
+  "4012_intro": "4012_intro",
+  "4012_intro2": "4012_intro2",
+  "4012_player": "4012_player",
+  "4012_question": "4012_question",
+  "4012_sad": "4012_sad",
+  "4012_shock": "4012_shock",
+  "4012_skill1": "4012_skill1",
+  "4012_skill2": "4012_skill2",
+  "4012_skill3": "4012_skill3",
+  "4012_sorry": "4012_sorry",
+  "4012_ultiSkill": "4012_ultiskill",
+  "4012_victory": "4012_victory",
+  "4013_angry": "4013_angry",
+  "4013_battleStart": "4013_battlestart",
+  "4013_click1": "4013_click1",
+  "4013_click2": "4013_click2",
+  "4013_click3": "4013_click3",
+  "4013_dead": "4013_dead",
+  "4013_gacha": "4013_gacha",
+  "4013_happy": "4013_happy",
+  "4013_intro": "4013_intro",
+  "4013_intro2": "4013_intro2",
+  "4013_player": "4013_player",
+  "4013_question": "4013_question",
+  "4013_sad": "4013_sad",
+  "4013_shock": "4013_shock",
+  "4013_skill1": "4013_skill1",
+  "4013_skill2": "4013_skill2",
+  "4013_skill3": "4013_skill3",
+  "4013_sorry": "4013_sorry",
+  "4013_ultiSkill": "4013_ultiskill",
+  "4013_victory": "4013_victory",
+  "4014_angry": "4014_angry",
+  "4014_battleStart": "4014_battlestart",
+  "4014_click1": "4014_click1",
+  "4014_click2": "4014_click2",
+  "4014_click3": "4014_click3",
+  "4014_dead": "4014_dead",
+  "4014_gacha": "4014_gacha",
+  "4014_happy": "4014_happy",
+  "4014_intro": "4014_intro",
+  "4014_intro2": "4014_intro2",
+  "4014_player": "4014_player",
+  "4014_question": "4014_question",
+  "4014_sad": "4014_sad",
+  "4014_shock": "4014_shock",
+  "4014_skill1": "4014_skill1",
+  "4014_skill2": "4014_skill2",
+  "4014_skill3": "4014_skill3",
+  "4014_sorry": "4014_sorry",
+  "4014_ultiSkill": "4014_ultiskill",
+  "4014_victory": "4014_victory",
+  "4015_angry": "4015_angry",
+  "4015_battleStart": "4015_battlestart",
+  "4015_click1": "4015_click1",
+  "4015_click2": "4015_click2",
+  "4015_click3": "4015_click3",
+  "4015_dead": "4015_dead",
+  "4015_gacha": "4015_gacha",
+  "4015_happy": "4015_happy",
+  "4015_intro": "4015_intro",
+  "4015_intro2": "4015_intro2",
+  "4015_player": "4015_player",
+  "4015_question": "4015_question",
+  "4015_sad": "4015_sad",
+  "4015_shock": "4015_shock",
+  "4015_skill1": "4015_skill1",
+  "4015_skill2": "4015_skill2",
+  "4015_skill3": "4015_skill3",
+  "4015_sorry": "4015_sorry",
+  "4015_ultiSkill": "4015_ultiskill",
+  "4015_victory": "4015_victory",
+  "4016_angry": "4016_angry",
+  "4016_battleStart": "4016_battlestart",
+  "4016_click1": "4016_click1",
+  "4016_click2": "4016_click2",
+  "4016_click3": "4016_click3",
+  "4016_dead": "4016_dead",
+  "4016_gacha": "4016_gacha",
+  "4016_happy": "4016_happy",
+  "4016_intro": "4016_intro",
+  "4016_intro2": "4016_intro2",
+  "4016_player": "4016_player",
+  "4016_question": "4016_question",
+  "4016_sad": "4016_sad",
+  "4016_shock": "4016_shock",
+  "4016_skill1": "4016_skill1",
+  "4016_skill2": "4016_skill2",
+  "4016_skill3": "4016_skill3",
+  "4016_sorry": "4016_sorry",
+  "4016_ultiSkill": "4016_ultiskill",
+  "4016_victory": "4016_victory",
+  "4017_angry": "4017_angry",
+  "4017_battleStart": "4017_battlestart",
+  "4017_click1": "4017_click1",
+  "4017_click2": "4017_click2",
+  "4017_click3": "4017_click3",
+  "4017_dead": "4017_dead",
+  "4017_gacha": "4017_gacha",
+  "4017_happy": "4017_happy",
+  "4017_intro": "4017_intro",
+  "4017_intro2": "4017_intro2",
+  "4017_player": "4017_player",
+  "4017_question": "4017_question",
+  "4017_sad": "4017_sad",
+  "4017_shock": "4017_shock",
+  "4017_skill1": "4017_skill1",
+  "4017_skill2": "4017_skill2",
+  "4017_skill3": "4017_skill3",
+  "4017_sorry": "4017_sorry",
+  "4017_ultiSkill": "4017_ultiskill",
+  "4017_victory": "4017_victory",
+  "4018_angry": "4018_angry",
+  "4018_battleStart": "4018_battlestart",
+  "4018_click1": "4018_click1",
+  "4018_click2": "4018_click2",
+  "4018_click3": "4018_click3",
+  "4018_dead": "4018_dead",
+  "4018_gacha": "4018_gacha",
+  "4018_happy": "4018_happy",
+  "4018_intro": "4018_intro",
+  "4018_intro2": "4018_intro2",
+  "4018_player": "4018_player",
+  "4018_question": "4018_question",
+  "4018_sad": "4018_sad",
+  "4018_shock": "4018_shock",
+  "4018_skill1": "4018_skill1",
+  "4018_skill2": "4018_skill2",
+  "4018_skill3": "4018_skill3",
+  "4018_sorry": "4018_sorry",
+  "4018_ultiSkill": "4018_ultiskill",
+  "4018_victory": "4018_victory",
+  "4019_angry": "4019_angry",
+  "4019_battleStart": "4019_battlestart",
+  "4019_click1": "4019_click1",
+  "4019_click2": "4019_click2",
+  "4019_click3": "4019_click3",
+  "4019_dead": "4019_dead",
+  "4019_gacha": "4019_gacha",
+  "4019_happy": "4019_happy",
+  "4019_intro": "4019_intro",
+  "4019_intro2": "4019_intro2",
+  "4019_player": "4019_player",
+  "4019_question": "4019_question",
+  "4019_sad": "4019_sad",
+  "4019_shock": "4019_shock",
+  "4019_skill1": "4019_skill1",
+  "4019_skill2": "4019_skill2",
+  "4019_skill3": "4019_skill3",
+  "4019_sorry": "4019_sorry",
+  "4019_ultiSkill": "4019_ultiskill",
+  "4019_victory": "4019_victory",
+  "4020_angry": "4020_angry",
+  "4020_battleStart": "4020_battlestart",
+  "4020_click1": "4020_click1",
+  "4020_click2": "4020_click2",
+  "4020_click3": "4020_click3",
+  "4020_dead": "4020_dead",
+  "4020_gacha": "4020_gacha",
+  "4020_happy": "4020_happy",
+  "4020_intro": "4020_intro",
+  "4020_intro2": "4020_intro2",
+  "4020_player": "4020_player",
+  "4020_question": "4020_question",
+  "4020_sad": "4020_sad",
+  "4020_shock": "4020_shock",
+  "4020_skill1": "4020_skill1",
+  "4020_skill2": "4020_skill2",
+  "4020_skill3": "4020_skill3",
+  "4020_sorry": "4020_sorry",
+  "4020_ultiSkill": "4020_ultiskill",
+  "4020_victory": "4020_victory",
+  "4021_angry": "4021_angry",
+  "4021_battleStart": "4021_battlestart",
+  "4021_click1": "4021_click1",
+  "4021_click2": "4021_click2",
+  "4021_click3": "4021_click3",
+  "4021_dead": "4021_dead",
+  "4021_gacha": "4021_gacha",
+  "4021_happy": "4021_happy",
+  "4021_intro": "4021_intro",
+  "4021_intro2": "4021_intro2",
+  "4021_player": "4021_player",
+  "4021_question": "4021_question",
+  "4021_sad": "4021_sad",
+  "4021_shock": "4021_shock",
+  "4021_skill1": "4021_skill1",
+  "4021_skill2": "4021_skill2",
+  "4021_skill3": "4021_skill3",
+  "4021_sorry": "4021_sorry",
+  "4021_ultiSkill": "4021_ultiskill",
+  "4021_victory": "4021_victory",
+  "4022_angry": "4022_angry",
+  "4022_battleStart": "4022_battlestart",
+  "4022_click1": "4022_click1",
+  "4022_click2": "4022_click2",
+  "4022_click3": "4022_click3",
+  "4022_dead": "4022_dead",
+  "4022_gacha": "4022_gacha",
+  "4022_happy": "4022_happy",
+  "4022_intro": "4022_intro",
+  "4022_intro2": "4022_intro2",
+  "4022_player": "4022_player",
+  "4022_question": "4022_question",
+  "4022_sad": "4022_sad",
+  "4022_shock": "4022_shock",
+  "4022_skill1": "4022_skill1",
+  "4022_skill2": "4022_skill2",
+  "4022_skill3": "4022_skill3",
+  "4022_sorry": "4022_sorry",
+  "4022_ultiSkill": "4022_ultiskill",
+  "4022_victory": "4022_victory",
+  "4023_angry": "4023_angry",
+  "4023_battleStart": "4023_battlestart",
+  "4023_click1": "4023_click1",
+  "4023_click2": "4023_click2",
+  "4023_click3": "4023_click3",
+  "4023_dead": "4023_dead",
+  "4023_gacha": "4023_gacha",
+  "4023_happy": "4023_happy",
+  "4023_intro": "4023_intro",
+  "4023_intro2": "4023_intro2",
+  "4023_player": "4023_player",
+  "4023_question": "4023_question",
+  "4023_sad": "4023_sad",
+  "4023_shock": "4023_shock",
+  "4023_skill1": "4023_skill1",
+  "4023_skill2": "4023_skill2",
+  "4023_skill3": "4023_skill3",
+  "4023_sorry": "4023_sorry",
+  "4023_ultiSkill": "4023_ultiskill",
+  "4023_victory": "4023_victory",
+  "4024_angry": "4024_angry",
+  "4024_battleStart": "4024_battlestart",
+  "4024_click1": "4024_click1",
+  "4024_click2": "4024_click2",
+  "4024_click3": "4024_click3",
+  "4024_dead": "4024_dead",
+  "4024_gacha": "4024_gacha",
+  "4024_happy": "4024_happy",
+  "4024_intro": "4024_intro",
+  "4024_intro2": "4024_intro2",
+  "4024_player": "4024_player",
+  "4024_question": "4024_question",
+  "4024_sad": "4024_sad",
+  "4024_shock": "4024_shock",
+  "4024_skill1": "4024_skill1",
+  "4024_skill2": "4024_skill2",
+  "4024_skill3": "4024_skill3",
+  "4024_sorry": "4024_sorry",
+  "4024_ultiSkill": "4024_ultiskill",
+  "4024_victory": "4024_victory",
+  "4025_angry": "4025_angry",
+  "4025_battleStart": "4025_battlestart",
+  "4025_click1": "4025_click1",
+  "4025_click2": "4025_click2",
+  "4025_click3": "4025_click3",
+  "4025_dead": "4025_dead",
+  "4025_gacha": "4025_gacha",
+  "4025_happy": "4025_happy",
+  "4025_intro": "4025_intro",
+  "4025_intro2": "4025_intro2",
+  "4025_player": "4025_player",
+  "4025_question": "4025_question",
+  "4025_sad": "4025_sad",
+  "4025_shock": "4025_shock",
+  "4025_skill1": "4025_skill1",
+  "4025_skill2": "4025_skill2",
+  "4025_skill3": "4025_skill3",
+  "4025_sorry": "4025_sorry",
+  "4025_ultiSkill": "4025_ultiskill",
+  "4025_victory": "4025_victory",
+  "4026_angry": "4026_angry",
+  "4026_battleStart": "4026_battlestart",
+  "4026_click1": "4026_click1",
+  "4026_click2": "4026_click2",
+  "4026_click3": "4026_click3",
+  "4026_dead": "4026_dead",
+  "4026_gacha": "4026_gacha",
+  "4026_happy": "4026_happy",
+  "4026_intro": "4026_intro",
+  "4026_intro2": "4026_intro2",
+  "4026_player": "4026_player",
+  "4026_question": "4026_question",
+  "4026_sad": "4026_sad",
+  "4026_shock": "4026_shock",
+  "4026_skill1": "4026_skill1",
+  "4026_skill2": "4026_skill2",
+  "4026_skill3": "4026_skill3",
+  "4026_sorry": "4026_sorry",
+  "4026_ultiSkill": "4026_ultiskill",
+  "4026_victory": "4026_victory",
+  "4027_angry": "4027_angry",
+  "4027_battleStart": "4027_battlestart",
+  "4027_click1": "4027_click1",
+  "4027_click2": "4027_click2",
+  "4027_click3": "4027_click3",
+  "4027_dead": "4027_dead",
+  "4027_gacha": "4027_gacha",
+  "4027_happy": "4027_happy",
+  "4027_intro": "4027_intro",
+  "4027_intro2": "4027_intro2",
+  "4027_player": "4027_player",
+  "4027_question": "4027_question",
+  "4027_sad": "4027_sad",
+  "4027_shock": "4027_shock",
+  "4027_skill1": "4027_skill1",
+  "4027_skill2": "4027_skill2",
+  "4027_skill3": "4027_skill3",
+  "4027_sorry": "4027_sorry",
+  "4027_ultiSkill": "4027_ultiskill",
+  "4027_victory": "4027_victory",
+  "4028_angry": "4028_angry",
+  "4028_battleStart": "4028_battlestart",
+  "4028_click1": "4028_click1",
+  "4028_click2": "4028_click2",
+  "4028_click3": "4028_click3",
+  "4028_dead": "4028_dead",
+  "4028_gacha": "4028_gacha",
+  "4028_happy": "4028_happy",
+  "4028_intro": "4028_intro",
+  "4028_intro2": "4028_intro2",
+  "4028_player": "4028_player",
+  "4028_question": "4028_question",
+  "4028_sad": "4028_sad",
+  "4028_shock": "4028_shock",
+  "4028_skill1": "4028_skill1",
+  "4028_skill2": "4028_skill2",
+  "4028_skill3": "4028_skill3",
+  "4028_sorry": "4028_sorry",
+  "4028_ultiSkill": "4028_ultiskill",
+  "4028_victory": "4028_victory",
+  "4029_angry": "4029_angry",
+  "4029_battleStart": "4029_battlestart",
+  "4029_click1": "4029_click1",
+  "4029_click2": "4029_click2",
+  "4029_click3": "4029_click3",
+  "4029_dead": "4029_dead",
+  "4029_gacha": "4029_gacha",
+  "4029_happy": "4029_happy",
+  "4029_intro": "4029_intro",
+  "4029_intro2": "4029_intro2",
+  "4029_player": "4029_player",
+  "4029_question": "4029_question",
+  "4029_sad": "4029_sad",
+  "4029_shock": "4029_shock",
+  "4029_skill1": "4029_skill1",
+  "4029_skill2": "4029_skill2",
+  "4029_skill3": "4029_skill3",
+  "4029_sorry": "4029_sorry",
+  "4029_ultiSkill": "4029_ultiskill",
+  "4029_victory": "4029_victory",
+  "4030_angry": "4030_angry",
+  "4030_battleStart": "4030_battlestart",
+  "4030_click1": "4030_click1",
+  "4030_click2": "4030_click2",
+  "4030_click3": "4030_click3",
+  "4030_dead": "4030_dead",
+  "4030_gacha": "4030_gacha",
+  "4030_happy": "4030_happy",
+  "4030_intro": "4030_intro",
+  "4030_intro2": "4030_intro2",
+  "4030_player": "4030_player",
+  "4030_question": "4030_question",
+  "4030_sad": "4030_sad",
+  "4030_shock": "4030_shock",
+  "4030_skill1": "4030_skill1",
+  "4030_skill2": "4030_skill2",
+  "4030_skill3": "4030_skill3",
+  "4030_sorry": "4030_sorry",
+  "4030_ultiSkill": "4030_ultiskill",
+  "4030_victory": "4030_victory",
+  "4031_angry": "4031_angry",
+  "4031_battleStart": "4031_battlestart",
+  "4031_click1": "4031_click1",
+  "4031_click2": "4031_click2",
+  "4031_click3": "4031_click3",
+  "4031_dead": "4031_dead",
+  "4031_gacha": "4031_gacha",
+  "4031_happy": "4031_happy",
+  "4031_intro": "4031_intro",
+  "4031_intro2": "4031_intro2",
+  "4031_player": "4031_player",
+  "4031_question": "4031_question",
+  "4031_sad": "4031_sad",
+  "4031_shock": "4031_shock",
+  "4031_skill1": "4031_skill1",
+  "4031_skill2": "4031_skill2",
+  "4031_skill3": "4031_skill3",
+  "4031_sorry": "4031_sorry",
+  "4031_ultiSkill": "4031_ultiskill",
+  "4031_victory": "4031_victory",
+  "common1_angry": "common1_angry",
+  "common1_battleStart": "common1_battlestart",
+  "common1_click1": "common1_click1",
+  "common1_click2": "common1_click2",
+  "common1_click3": "common1_click3",
+  "common1_dead": "common1_dead",
+  "common1_gacha": "common1_gacha",
+  "common1_happy": "common1_happy",
+  "common1_intro": "common1_intro",
+  "common1_intro2": "common1_intro2",
+  "common1_player": "common1_player",
+  "common1_question": "common1_question",
+  "common1_sad": "common1_sad",
+  "common1_shock": "common1_shock",
+  "common1_skill1": "common1_skill1",
+  "common1_skill2": "common1_skill2",
+  "common1_skill3": "common1_skill3",
+  "common1_sorry": "common1_sorry",
+  "common1_ultiSkill": "common1_ultiskill",
+  "common1_victory": "common1_victory",
+  "common2_angry": "common2_angry",
+  "common2_battleStart": "common2_battlestart",
+  "common2_click1": "common2_click1",
+  "common2_click2": "common2_click2",
+  "common2_click3": "common2_click3",
+  "common2_dead": "common2_dead",
+  "common2_gacha": "common2_gacha",
+  "common2_happy": "common2_happy",
+  "common2_intro": "common2_intro",
+  "common2_intro2": "common2_intro2",
+  "common2_player": "common2_player",
+  "common2_question": "common2_question",
+  "common2_sad": "common2_sad",
+  "common2_shock": "common2_shock",
+  "common2_skill1": "common2_skill1",
+  "common2_skill2": "common2_skill2",
+  "common2_skill3": "common2_skill3",
+  "common2_sorry": "common2_sorry",
+  "common2_ultiSkill": "common2_ultiskill",
+  "common2_victory": "common2_victory",
+  "common3_angry": "common3_angry",
+  "common3_battleStart": "common3_battlestart",
+  "common3_click1": "common3_click1",
+  "common3_click2": "common3_click2",
+  "common3_click3": "common3_click3",
+  "common3_dead": "common3_dead",
+  "common3_gacha": "common3_gacha",
+  "common3_happy": "common3_happy",
+  "common3_intro": "common3_intro",
+  "common3_intro2": "common3_intro2",
+  "common3_player": "common3_player",
+  "common3_question": "common3_question",
+  "common3_sad": "common3_sad",
+  "common3_shock": "common3_shock",
+  "common3_skill1": "common3_skill1",
+  "common3_skill2": "common3_skill2",
+  "common3_skill3": "common3_skill3",
+  "common3_sorry": "common3_sorry",
+  "common3_ultiSkill": "common3_ultiskill",
+  "common3_victory": "common3_victory",
+  "common4_angry": "common4_angry",
+  "common4_battleStart": "common4_battlestart",
+  "common4_click1": "common4_click1",
+  "common4_click2": "common4_click2",
+  "common4_click3": "common4_click3",
+  "common4_dead": "common4_dead",
+  "common4_gacha": "common4_gacha",
+  "common4_happy": "common4_happy",
+  "common4_intro": "common4_intro",
+  "common4_intro2": "common4_intro2",
+  "common4_player": "common4_player",
+  "common4_question": "common4_question",
+  "common4_sad": "common4_sad",
+  "common4_shock": "common4_shock",
+  "common4_skill1": "common4_skill1",
+  "common4_skill2": "common4_skill2",
+  "common4_skill3": "common4_skill3",
+  "common4_sorry": "common4_sorry",
+  "common4_ultiSkill": "common4_ultiskill",
+  "common4_victory": "common4_victory",
+  "common5_angry": "common5_angry",
+  "common5_battleStart": "common5_battlestart",
+  "common5_click1": "common5_click1",
+  "common5_click2": "common5_click2",
+  "common5_click3": "common5_click3",
+  "common5_dead": "common5_dead",
+  "common5_gacha": "common5_gacha",
+  "common5_happy": "common5_happy",
+  "common5_intro": "common5_intro",
+  "common5_intro2": "common5_intro2",
+  "common5_player": "common5_player",
+  "common5_question": "common5_question",
+  "common5_sad": "common5_sad",
+  "common5_shock": "common5_shock",
+  "common5_skill1": "common5_skill1",
+  "common5_skill2": "common5_skill2",
+  "common5_skill3": "common5_skill3",
+  "common5_sorry": "common5_sorry",
+  "common5_ultiSkill": "common5_ultiskill",
+  "common5_victory": "common5_victory",
+  "common6_angry": "common6_angry",
+  "common6_battleStart": "common6_battlestart",
+  "common6_click1": "common6_click1",
+  "common6_click2": "common6_click2",
+  "common6_click3": "common6_click3",
+  "common6_dead": "common6_dead",
+  "common6_gacha": "common6_gacha",
+  "common6_happy": "common6_happy",
+  "common6_intro": "common6_intro",
+  "common6_intro2": "common6_intro2",
+  "common6_player": "common6_player",
+  "common6_question": "common6_question",
+  "common6_sad": "common6_sad",
+  "common6_shock": "common6_shock",
+  "common6_skill1": "common6_skill1",
+  "common6_skill2": "common6_skill2",
+  "common6_skill3": "common6_skill3",
+  "common6_sorry": "common6_sorry",
+  "common6_ultiSkill": "common6_ultiskill",
+  "common6_victory": "common6_victory",
+  "common7_angry": "common7_angry",
+  "common7_battleStart": "common7_battlestart",
+  "common7_click1": "common7_click1",
+  "common7_click2": "common7_click2",
+  "common7_click3": "common7_click3",
+  "common7_dead": "common7_dead",
+  "common7_gacha": "common7_gacha",
+  "common7_happy": "common7_happy",
+  "common7_intro": "common7_intro",
+  "common7_intro2": "common7_intro2",
+  "common7_player": "common7_player",
+  "common7_question": "common7_question",
+  "common7_sad": "common7_sad",
+  "common7_shock": "common7_shock",
+  "common7_skill1": "common7_skill1",
+  "common7_skill2": "common7_skill2",
+  "common7_skill3": "common7_skill3",
+  "common7_sorry": "common7_sorry",
+  "common7_ultiSkill": "common7_ultiskill",
+  "common7_victory": "common7_victory",
+  "common8_angry": "common8_angry",
+  "common8_battleStart": "common8_battlestart",
+  "common8_click1": "common8_click1",
+  "common8_click2": "common8_click2",
+  "common8_click3": "common8_click3",
+  "common8_dead": "common8_dead",
+  "common8_gacha": "common8_gacha",
+  "common8_happy": "common8_happy",
+  "common8_intro": "common8_intro",
+  "common8_intro2": "common8_intro2",
+  "common8_player": "common8_player",
+  "common8_question": "common8_question",
+  "common8_sad": "common8_sad",
+  "common8_shock": "common8_shock",
+  "common8_skill1": "common8_skill1",
+  "common8_skill2": "common8_skill2",
+  "common8_skill3": "common8_skill3",
+  "common8_sorry": "common8_sorry",
+  "common8_ultiSkill": "common8_ultiskill",
+  "common8_victory": "common8_victory",
+  "common9_angry": "common9_angry",
+  "common9_battleStart": "common9_battlestart",
+  "common9_click1": "common9_click1",
+  "common9_click2": "common9_click2",
+  "common9_click3": "common9_click3",
+  "common9_dead": "common9_dead",
+  "common9_gacha": "common9_gacha",
+  "common9_happy": "common9_happy",
+  "common9_intro": "common9_intro",
+  "common9_intro2": "common9_intro2",
+  "common9_player": "common9_player",
+  "common9_question": "common9_question",
+  "common9_sad": "common9_sad",
+  "common9_shock": "common9_shock",
+  "common9_skill1": "common9_skill1",
+  "common9_skill2": "common9_skill2",
+  "common9_skill3": "common9_skill3",
+  "common9_sorry": "common9_sorry",
+  "common9_ultiSkill": "common9_ultiskill",
+  "common9_victory": "common9_victory",
+  "common10_angry": "common10_angry",
+  "common10_battleStart": "common10_battlestart",
+  "common10_click1": "common10_click1",
+  "common10_click2": "common10_click2",
+  "common10_click3": "common10_click3",
+  "common10_dead": "common10_dead",
+  "common10_gacha": "common10_gacha",
+  "common10_happy": "common10_happy",
+  "common10_intro": "common10_intro",
+  "common10_intro2": "common10_intro2",
+  "common10_player": "common10_player",
+  "common10_question": "common10_question",
+  "common10_sad": "common10_sad",
+  "common10_shock": "common10_shock",
+  "common10_skill1": "common10_skill1",
+  "common10_skill2": "common10_skill2",
+  "common10_skill3": "common10_skill3",
+  "common10_sorry": "common10_sorry",
+  "common10_ultiSkill": "common10_ultiskill",
+  "common10_victory": "common10_victory",
+  "4032_angry": "4032_angry",
+  "4032_battle_start": "4032_battle_start",
+  "4032_click1": "4032_click1",
+  "4032_click2": "4032_click2",
+  "4032_click3": "4032_click3",
+  "4032_dead": "4032_dead",
+  "4032_gacha": "4032_gacha",
+  "4032_happy": "4032_happy",
+  "4032_intro": "4032_intro",
+  "4032_intro2": "4032_intro2",
+  "4032_player": "4032_player",
+  "4032_question": "4032_question",
+  "4032_sad": "4032_sad",
+  "4032_shock": "4032_shock",
+  "4032_skill1": "4032_skill1",
+  "4032_skill2": "4032_skill2",
+  "4032_skill3": "4032_skill3",
+  "4032_sorry": "4032_sorry",
+  "4032_ultiSkill": "4032_ultiskill",
+  "4032_win": "4032_win",
+  "4033_angry": "4033_angry",
+  "4033_battle_start": "4033_battle_start",
+  "4033_click1": "4033_click1",
+  "4033_click2": "4033_click2",
+  "4033_click3": "4033_click3",
+  "4033_dead": "4033_dead",
+  "4033_gacha": "4033_gacha",
+  "4033_happy": "4033_happy",
+  "4033_intro": "4033_intro",
+  "4033_intro2": "4033_intro2",
+  "4033_player": "4033_player",
+  "4033_question": "4033_question",
+  "4033_sad": "4033_sad",
+  "4033_shock": "4033_shock",
+  "4033_skill1": "4033_skill1",
+  "4033_skill2": "4033_skill2",
+  "4033_skill3": "4033_skill3",
+  "4033_sorry": "4033_sorry",
+  "4033_ultiSkill": "4033_ultiskill",
+  "4033_win": "4033_win",
+  "4034_angry": "4034_angry",
+  "4034_battle_start": "4034_battle_start",
+  "4034_click1": "4034_click1",
+  "4034_click2": "4034_click2",
+  "4034_click3": "4034_click3",
+  "4034_dead": "4034_dead",
+  "4034_gacha": "4034_gacha",
+  "4034_happy": "4034_happy",
+  "4034_intro": "4034_intro",
+  "4034_intro2": "4034_intro2",
+  "4034_player": "4034_player",
+  "4034_question": "4034_question",
+  "4034_sad": "4034_sad",
+  "4034_shock": "4034_shock",
+  "4034_skill1": "4034_skill1",
+  "4034_skill2": "4034_skill2",
+  "4034_skill3": "4034_skill3",
+  "4034_sorry": "4034_sorry",
+  "4034_ultiSkill": "4034_ultiskill",
+  "4034_win": "4034_win",
+  "4035_angry": "4035_angry",
+  "4035_battle_start": "4035_battle_start",
+  "4035_click1": "4035_click1",
+  "4035_click2": "4035_click2",
+  "4035_click3": "4035_click3",
+  "4035_dead": "4035_dead",
+  "4035_gacha": "4035_gacha",
+  "4035_happy": "4035_happy",
+  "4035_intro": "4035_intro",
+  "4035_intro2": "4035_intro2",
+  "4035_player": "4035_player",
+  "4035_question": "4035_question",
+  "4035_sad": "4035_sad",
+  "4035_shock": "4035_shock",
+  "4035_skill1": "4035_skill1",
+  "4035_skill2": "4035_skill2",
+  "4035_skill3": "4035_skill3",
+  "4035_sorry": "4035_sorry",
+  "4035_ultiSkill": "4035_ultiskill",
+  "4035_win": "4035_win",
+  "4036_angry": "4036_angry",
+  "4036_battle_start": "4036_battle_start",
+  "4036_click1": "4036_click1",
+  "4036_click2": "4036_click2",
+  "4036_click3": "4036_click3",
+  "4036_dead": "4036_dead",
+  "4036_gacha": "4036_gacha",
+  "4036_happy": "4036_happy",
+  "4036_intro": "4036_intro",
+  "4036_intro2": "4036_intro2",
+  "4036_player": "4036_player",
+  "4036_question": "4036_question",
+  "4036_sad": "4036_sad",
+  "4036_shock": "4036_shock",
+  "4036_skill1": "4036_skill1",
+  "4036_skill2": "4036_skill2",
+  "4036_skill3": "4036_skill3",
+  "4036_sorry": "4036_sorry",
+  "4036_ultiSkill": "4036_ultiskill",
+  "4036_win": "4036_win",
+  "4037_angry": "4037_angry",
+  "4037_battle_start": "4037_battle_start",
+  "4037_click1": "4037_click1",
+  "4037_click2": "4037_click2",
+  "4037_click3": "4037_click3",
+  "4037_dead": "4037_dead",
+  "4037_gacha": "4037_gacha",
+  "4037_happy": "4037_happy",
+  "4037_intro": "4037_intro",
+  "4037_intro2": "4037_intro2",
+  "4037_player": "4037_player",
+  "4037_question": "4037_question",
+  "4037_sad": "4037_sad",
+  "4037_shock": "4037_shock",
+  "4037_skill1": "4037_skill1",
+  "4037_skill2": "4037_skill2",
+  "4037_skill3": "4037_skill3",
+  "4037_sorry": "4037_sorry",
+  "4037_ultiSkill": "4037_ultiskill",
+  "4037_win": "4037_win",
+  "4038_angry": "4038_angry",
+  "4038_battle_start": "4038_battle_start",
+  "4038_click1": "4038_click1",
+  "4038_click2": "4038_click2",
+  "4038_click3": "4038_click3",
+  "4038_dead": "4038_dead",
+  "4038_gacha": "4038_gacha",
+  "4038_happy": "4038_happy",
+  "4038_intro": "4038_intro",
+  "4038_intro2": "4038_intro2",
+  "4038_player": "4038_player",
+  "4038_question": "4038_question",
+  "4038_sad": "4038_sad",
+  "4038_shock": "4038_shock",
+  "4038_skill1": "4038_skill1",
+  "4038_skill2": "4038_skill2",
+  "4038_skill3": "4038_skill3",
+  "4038_sorry": "4038_sorry",
+  "4038_ultiSkill": "4038_ultiskill",
+  "4038_win": "4038_win",
+  "4039_angry": "4039_angry",
+  "4039_battle_start": "4039_battle_start",
+  "4039_click1": "4039_click1",
+  "4039_click2": "4039_click2",
+  "4039_click3": "4039_click3",
+  "4039_dead": "4039_dead",
+  "4039_gacha": "4039_gacha",
+  "4039_happy": "4039_happy",
+  "4039_intro": "4039_intro",
+  "4039_intro2": "4039_intro2",
+  "4039_player": "4039_player",
+  "4039_question": "4039_question",
+  "4039_sad": "4039_sad",
+  "4039_shock": "4039_shock",
+  "4039_skill1": "4039_skill1",
+  "4039_skill2": "4039_skill2",
+  "4039_skill3": "4039_skill3",
+  "4039_sorry": "4039_sorry",
+  "4039_ultiSkill": "4039_ultiskill",
+  "4039_win": "4039_win",
+  "4040_angry": "4040_angry",
+  "4040_battle_start": "4040_battle_start",
+  "4040_click1": "4040_click1",
+  "4040_click2": "4040_click2",
+  "4040_click3": "4040_click3",
+  "4040_dead": "4040_dead",
+  "4040_gacha": "4040_gacha",
+  "4040_happy": "4040_happy",
+  "4040_intro": "4040_intro",
+  "4040_intro2": "4040_intro2",
+  "4040_player": "4040_player",
+  "4040_question": "4040_question",
+  "4040_sad": "4040_sad",
+  "4040_shock": "4040_shock",
+  "4040_skill1": "4040_skill1",
+  "4040_skill2": "4040_skill2",
+  "4040_skill3": "4040_skill3",
+  "4040_sorry": "4040_sorry",
+  "4040_ultiSkill": "4040_ultiskill",
+  "4040_win": "4040_win",
+  "4041_angry": "4041_angry",
+  "4041_battle_start": "4041_battle_start",
+  "4041_click1": "4041_click1",
+  "4041_click2": "4041_click2",
+  "4041_click3": "4041_click3",
+  "4041_dead": "4041_dead",
+  "4041_gacha": "4041_gacha",
+  "4041_happy": "4041_happy",
+  "4041_intro": "4041_intro",
+  "4041_intro2": "4041_intro2",
+  "4041_player": "4041_player",
+  "4041_question": "4041_question",
+  "4041_sad": "4041_sad",
+  "4041_shock": "4041_shock",
+  "4041_skill1": "4041_skill1",
+  "4041_skill2": "4041_skill2",
+  "4041_skill3": "4041_skill3",
+  "4041_sorry": "4041_sorry",
+  "4041_ultiSkill": "4041_ultiskill",
+  "4041_win": "4041_win",
+  "4042_angry": "4042_angry",
+  "4042_battle_start": "4042_battle_start",
+  "4042_click1": "4042_click1",
+  "4042_click2": "4042_click2",
+  "4042_click3": "4042_click3",
+  "4042_dead": "4042_dead",
+  "4042_gacha": "4042_gacha",
+  "4042_happy": "4042_happy",
+  "4042_intro": "4042_intro",
+  "4042_intro2": "4042_intro2",
+  "4042_player": "4042_player",
+  "4042_question": "4042_question",
+  "4042_sad": "4042_sad",
+  "4042_shock": "4042_shock",
+  "4042_skill1": "4042_skill1",
+  "4042_skill2": "4042_skill2",
+  "4042_skill3": "4042_skill3",
+  "4042_sorry": "4042_sorry",
+  "4042_ultiSkill": "4042_ultiskill",
+  "4042_win": "4042_win",
+  "4043_angry": "4043_angry",
+  "4043_battle_start": "4043_battle_start",
+  "4043_click1": "4043_click1",
+  "4043_click2": "4043_click2",
+  "4043_click3": "4043_click3",
+  "4043_dead": "4043_dead",
+  "4043_gacha": "4043_gacha",
+  "4043_happy": "4043_happy",
+  "4043_intro": "4043_intro",
+  "4043_intro2": "4043_intro2",
+  "4043_player": "4043_player",
+  "4043_question": "4043_question",
+  "4043_sad": "4043_sad",
+  "4043_shock": "4043_shock",
+  "4043_skill1": "4043_skill1",
+  "4043_skill2": "4043_skill2",
+  "4043_skill3": "4043_skill3",
+  "4043_sorry": "4043_sorry",
+  "4043_ultiSkill": "4043_ultiskill",
+  "4043_win": "4043_win",
+  "4044_angry": "4044_angry",
+  "4044_battle_start": "4044_battle_start",
+  "4044_click1": "4044_click1",
+  "4044_click2": "4044_click2",
+  "4044_click3": "4044_click3",
+  "4044_dead": "4044_dead",
+  "4044_gacha": "4044_gacha",
+  "4044_happy": "4044_happy",
+  "4044_intro": "4044_intro",
+  "4044_intro2": "4044_intro2",
+  "4044_player": "4044_player",
+  "4044_question": "4044_question",
+  "4044_sad": "4044_sad",
+  "4044_shock": "4044_shock",
+  "4044_skill1": "4044_skill1",
+  "4044_skill2": "4044_skill2",
+  "4044_skill3": "4044_skill3",
+  "4044_sorry": "4044_sorry",
+  "4044_ultiSkill": "4044_ultiskill",
+  "4044_win": "4044_win",
+  "4045_angry": "4045_angry",
+  "4045_battle_start": "4045_battle_start",
+  "4045_click1": "4045_click1",
+  "4045_click2": "4045_click2",
+  "4045_click3": "4045_click3",
+  "4045_dead": "4045_dead",
+  "4045_gacha": "4045_gacha",
+  "4045_happy": "4045_happy",
+  "4045_intro": "4045_intro",
+  "4045_intro2": "4045_intro2",
+  "4045_player": "4045_player",
+  "4045_question": "4045_question",
+  "4045_sad": "4045_sad",
+  "4045_shock": "4045_shock",
+  "4045_skill1": "4045_skill1",
+  "4045_skill2": "4045_skill2",
+  "4045_skill3": "4045_skill3",
+  "4045_sorry": "4045_sorry",
+  "4045_ultiSkill": "4045_ultiskill",
+  "4045_win": "4045_win",
+  "4046_angry": "4046_angry",
+  "4046_battle_start": "4046_battle_start",
+  "4046_click1": "4046_click1",
+  "4046_click2": "4046_click2",
+  "4046_click3": "4046_click3",
+  "4046_dead": "4046_dead",
+  "4046_gacha": "4046_gacha",
+  "4046_happy": "4046_happy",
+  "4046_intro": "4046_intro",
+  "4046_intro2": "4046_intro2",
+  "4046_player": "4046_player",
+  "4046_question": "4046_question",
+  "4046_sad": "4046_sad",
+  "4046_shock": "4046_shock",
+  "4046_skill1": "4046_skill1",
+  "4046_skill2": "4046_skill2",
+  "4046_skill3": "4046_skill3",
+  "4046_sorry": "4046_sorry",
+  "4046_ultiSkill": "4046_ultiskill",
+  "4046_win": "4046_win",
+  "4047_angry": "4047_angry",
+  "4047_battle_start": "4047_battle_start",
+  "4047_click1": "4047_click1",
+  "4047_click2": "4047_click2",
+  "4047_click3": "4047_click3",
+  "4047_dead": "4047_dead",
+  "4047_gacha": "4047_gacha",
+  "4047_happy": "4047_happy",
+  "4047_intro": "4047_intro",
+  "4047_intro2": "4047_intro2",
+  "4047_player": "4047_player",
+  "4047_question": "4047_question",
+  "4047_sad": "4047_sad",
+  "4047_shock": "4047_shock",
+  "4047_skill1": "4047_skill1",
+  "4047_skill2": "4047_skill2",
+  "4047_skill3": "4047_skill3",
+  "4047_sorry": "4047_sorry",
+  "4047_ultiSkill": "4047_ultiskill",
+  "4047_win": "4047_win",
+  "4048_angry": "4048_angry",
+  "4048_battle_start": "4048_battle_start",
+  "4048_click1": "4048_click1",
+  "4048_click2": "4048_click2",
+  "4048_click3": "4048_click3",
+  "4048_dead": "4048_dead",
+  "4048_gacha": "4048_gacha",
+  "4048_happy": "4048_happy",
+  "4048_intro": "4048_intro",
+  "4048_intro2": "4048_intro2",
+  "4048_player": "4048_player",
+  "4048_question": "4048_question",
+  "4048_sad": "4048_sad",
+  "4048_shock": "4048_shock",
+  "4048_skill1": "4048_skill1",
+  "4048_skill2": "4048_skill2",
+  "4048_skill3": "4048_skill3",
+  "4048_sorry": "4048_sorry",
+  "4048_ultiSkill": "4048_ultiskill",
+  "4048_win": "4048_win"
+ },
+ "video": {
+  "CH0-4031HMOVIE": {
+   "bundle": "herovideo/0",
+   "asset": "CH0-4031HMOVIE"
+  },
+  "4001_video_1": {
+   "bundle": "herovideo/0",
+   "asset": "4001_video_1"
+  },
+  "4001_video_2": {
+   "bundle": "herovideo/1",
+   "asset": "4001_video_2"
+  },
+  "4002_video_1": {
+   "bundle": "herovideo/2",
+   "asset": "4002_video_1"
+  },
+  "4002_video_2": {
+   "bundle": "herovideo/2",
+   "asset": "4002_video_2"
+  },
+  "4003_video_1": {
+   "bundle": "herovideo/3",
+   "asset": "4003_video_1"
+  },
+  "4003_video_2": {
+   "bundle": "herovideo/4",
+   "asset": "4003_video_2"
+  },
+  "4004_video_1": {
+   "bundle": "herovideo/5",
+   "asset": "4004_video_1"
+  },
+  "4004_video_2": {
+   "bundle": "herovideo/6",
+   "asset": "4004_video_2"
+  },
+  "4005_video_1": {
+   "bundle": "herovideo/7",
+   "asset": "4005_video_1"
+  },
+  "4005_video_2": {
+   "bundle": "herovideo/8",
+   "asset": "4005_video_2"
+  },
+  "4006_video_1": {
+   "bundle": "herovideo/9",
+   "asset": "4006_video_1"
+  },
+  "4006_video_2": {
+   "bundle": "herovideo/6",
+   "asset": "4006_video_2"
+  },
+  "4007_video_1": {
+   "bundle": "herovideo/10",
+   "asset": "4007_video_1"
+  },
+  "4007_video_2": {
+   "bundle": "herovideo/9",
+   "asset": "4007_video_2"
+  },
+  "4008_video_1": {
+   "bundle": "herovideo/11",
+   "asset": "4008_video_1"
+  },
+  "4008_video_2": {
+   "bundle": "herovideo/11",
+   "asset": "4008_video_2"
+  },
+  "4009_video_1": {
+   "bundle": "herovideo/12",
+   "asset": "4009_video_1"
+  },
+  "4009_video_2": {
+   "bundle": "herovideo/13",
+   "asset": "4009_video_2"
+  },
+  "4010_video_1": {
+   "bundle": "herovideo/14",
+   "asset": "4010_video_1"
+  },
+  "4010_video_2": {
+   "bundle": "herovideo/15",
+   "asset": "4010_video_2"
+  },
+  "4011_video_1": {
+   "bundle": "herovideo/12",
+   "asset": "4011_video_1"
+  },
+  "4011_video_2": {
+   "bundle": "herovideo/16",
+   "asset": "4011_video_2"
+  },
+  "4012_video_1": {
+   "bundle": "herovideo/15",
+   "asset": "4012_video_1"
+  },
+  "4012_video_2": {
+   "bundle": "herovideo/16",
+   "asset": "4012_video_2"
+  },
+  "4013_video_1": {
+   "bundle": "herovideo/17",
+   "asset": "4013_video_1"
+  },
+  "4013_video_2": {
+   "bundle": "herovideo/18",
+   "asset": "4013_video_2"
+  },
+  "4014_video_1": {
+   "bundle": "herovideo/17",
+   "asset": "4014_video_1"
+  },
+  "4014_video_2": {
+   "bundle": "herovideo/18",
+   "asset": "4014_video_2"
+  },
+  "4015_video_1": {
+   "bundle": "herovideo/19",
+   "asset": "4015_video_1"
+  },
+  "4015_video_2": {
+   "bundle": "herovideo/20",
+   "asset": "4015_video_2"
+  },
+  "4016_video_1": {
+   "bundle": "herovideo/21",
+   "asset": "4016_video_1"
+  },
+  "4016_video_2": {
+   "bundle": "herovideo/20",
+   "asset": "4016_video_2"
+  },
+  "4017_video_1": {
+   "bundle": "herovideo/22",
+   "asset": "4017_video_1"
+  },
+  "4017_video_2": {
+   "bundle": "herovideo/23",
+   "asset": "4017_video_2"
+  },
+  "4018_video_1": {
+   "bundle": "herovideo/23",
+   "asset": "4018_video_1"
+  },
+  "4018_video_2": {
+   "bundle": "herovideo/21",
+   "asset": "4018_video_2"
+  },
+  "4019_video_1": {
+   "bundle": "herovideo/19",
+   "asset": "4019_video_1"
+  },
+  "4019_video_2": {
+   "bundle": "herovideo/24",
+   "asset": "4019_video_2"
+  },
+  "4020_video_1": {
+   "bundle": "herovideo/25",
+   "asset": "4020_video_1"
+  },
+  "4020_video_2": {
+   "bundle": "herovideo/25",
+   "asset": "4020_video_2"
+  },
+  "4021_video_1": {
+   "bundle": "herovideo/26",
+   "asset": "4021_video_1"
+  },
+  "4021_video_2": {
+   "bundle": "herovideo/26",
+   "asset": "4021_video_2"
+  },
+  "4022_video_1": {
+   "bundle": "herovideo/27",
+   "asset": "4022_video_1"
+  },
+  "4022_video_2": {
+   "bundle": "herovideo/27",
+   "asset": "4022_video_2"
+  },
+  "4023_video_1": {
+   "bundle": "herovideo/28",
+   "asset": "4023_video_1"
+  },
+  "4023_video_2": {
+   "bundle": "herovideo/28",
+   "asset": "4023_video_2"
+  },
+  "4024_video_1": {
+   "bundle": "herovideo/29",
+   "asset": "4024_video_1"
+  },
+  "4024_video_2": {
+   "bundle": "herovideo/29",
+   "asset": "4024_video_2"
+  },
+  "4025_video_1": {
+   "bundle": "herovideo/30",
+   "asset": "4025_video_1"
+  },
+  "4025_video_2": {
+   "bundle": "herovideo/14",
+   "asset": "4025_video_2"
+  },
+  "4026_video_1": {
+   "bundle": "herovideo/30",
+   "asset": "4026_video_1"
+  },
+  "4026_video_2": {
+   "bundle": "herovideo/31",
+   "asset": "4026_video_2"
+  },
+  "4027_video_1": {
+   "bundle": "herovideo/31",
+   "asset": "4027_video_1"
+  },
+  "4027_video_2": {
+   "bundle": "herovideo/32",
+   "asset": "4027_video_2"
+  },
+  "4028_video_1": {
+   "bundle": "herovideo/32",
+   "asset": "4028_video_1"
+  },
+  "4028_video_2": {
+   "bundle": "herovideo/33",
+   "asset": "4028_video_2"
+  },
+  "4029_video_1": {
+   "bundle": "herovideo/34",
+   "asset": "4029_video_1"
+  },
+  "4029_video_2": {
+   "bundle": "herovideo/34",
+   "asset": "4029_video_2"
+  },
+  "4030_video_1": {
+   "bundle": "herovideo/35",
+   "asset": "4030_video_1"
+  },
+  "4030_video_2": {
+   "bundle": "herovideo/35",
+   "asset": "4030_video_2"
+  },
+  "4031_video_1": {
+   "bundle": "herovideo/36",
+   "asset": "4031_video_1"
+  },
+  "4031_video_2": {
+   "bundle": "herovideo/37",
+   "asset": "4031_video_2"
+  },
+  "4032_video_1": {
+   "bundle": "herovideo/42",
+   "asset": "4032_video_1"
+  },
+  "4032_video_2": {
+   "bundle": "herovideo/43",
+   "asset": "4032_video_2"
+  },
+  "4033_video_1": {
+   "bundle": "herovideo/38",
+   "asset": "4033_video_1"
+  },
+  "4033_video_2": {
+   "bundle": "herovideo/39",
+   "asset": "4033_video_2"
+  },
+  "4034_video_1": {
+   "bundle": "herovideo/40",
+   "asset": "4034_video_1"
+  },
+  "4034_video_2": {
+   "bundle": "herovideo/41",
+   "asset": "4034_video_2"
+  },
+  "4035_video_1": {
+   "bundle": "herovideo/44",
+   "asset": "4035_video_1"
+  },
+  "4035_video_2": {
+   "bundle": "herovideo/45",
+   "asset": "4035_video_2"
+  },
+  "4036_video_1": {
+   "bundle": "herovideo/46",
+   "asset": "4036_video_1"
+  },
+  "4036_video_2": {
+   "bundle": "herovideo/47",
+   "asset": "4036_video_2"
+  },
+  "4037_video_1": {
+   "bundle": "herovideo/48",
+   "asset": "4037_video_1"
+  },
+  "4037_video_2": {
+   "bundle": "herovideo/49",
+   "asset": "4037_video_2"
+  },
+  "4038_video_1": {
+   "bundle": "herovideo/50",
+   "asset": "4038_video_1"
+  },
+  "4038_video_2": {
+   "bundle": "herovideo/51",
+   "asset": "4038_video_2"
+  },
+  "4039_video_1": {
+   "bundle": "herovideo/52",
+   "asset": "4039_video_1"
+  },
+  "4039_video_2": {
+   "bundle": "herovideo/53",
+   "asset": "4039_video_2"
+  },
+  "4040_video_1": {
+   "bundle": "herovideo/54",
+   "asset": "4040_video_1"
+  },
+  "4040_video_2": {
+   "bundle": "herovideo/55",
+   "asset": "4040_video_2"
+  },
+  "4041_video_1": {
+   "bundle": "herovideo/56",
+   "asset": "4041_video_1"
+  },
+  "4041_video_2": {
+   "bundle": "herovideo/57",
+   "asset": "4041_video_2"
+  },
+  "4042_video_1": {
+   "bundle": "herovideo/58",
+   "asset": "4042_video_1"
+  },
+  "4042_video_2": {
+   "bundle": "herovideo/59",
+   "asset": "4042_video_2"
+  },
+  "4043_video_1": {
+   "bundle": "herovideo/60",
+   "asset": "4043_video_1"
+  },
+  "4043_video_2": {
+   "bundle": "herovideo/61",
+   "asset": "4043_video_2"
+  },
+  "4044_video_1": {
+   "bundle": "herovideo/62",
+   "asset": "4044_video_1"
+  },
+  "4044_video_2": {
+   "bundle": "herovideo/63",
+   "asset": "4044_video_2"
+  },
+  "4045_video_1": {
+   "bundle": "herovideo/64",
+   "asset": "4045_video_1"
+  },
+  "4045_video_2": {
+   "bundle": "herovideo/65",
+   "asset": "4045_video_2"
+  },
+  "4046_video_1": {
+   "bundle": "herovideo/66",
+   "asset": "4046_video_1"
+  },
+  "4046_video_2": {
+   "bundle": "herovideo/67",
+   "asset": "4046_video_2"
+  },
+  "4047_video_1": {
+   "bundle": "herovideo/68",
+   "asset": "4047_video_1"
+  },
+  "4047_video_2": {
+   "bundle": "herovideo/69",
+   "asset": "4047_video_2"
+  },
+  "4048_video_1": {
+   "bundle": "herovideo/70",
+   "asset": "4048_video_1"
+  },
+  "4048_video_2": {
+   "bundle": "herovideo/71",
+   "asset": "4048_video_2"
+  }
+ },
+ "videoBundles": [
+  "herovideo/0",
+  "herovideo/1",
+  "herovideo/10",
+  "herovideo/11",
+  "herovideo/12",
+  "herovideo/13",
+  "herovideo/14",
+  "herovideo/15",
+  "herovideo/16",
+  "herovideo/17",
+  "herovideo/18",
+  "herovideo/19",
+  "herovideo/2",
+  "herovideo/20",
+  "herovideo/21",
+  "herovideo/22",
+  "herovideo/23",
+  "herovideo/24",
+  "herovideo/25",
+  "herovideo/26",
+  "herovideo/27",
+  "herovideo/28",
+  "herovideo/29",
+  "herovideo/3",
+  "herovideo/30",
+  "herovideo/31",
+  "herovideo/32",
+  "herovideo/33",
+  "herovideo/34",
+  "herovideo/35",
+  "herovideo/36",
+  "herovideo/37",
+  "herovideo/38",
+  "herovideo/39",
+  "herovideo/4",
+  "herovideo/40",
+  "herovideo/41",
+  "herovideo/42",
+  "herovideo/43",
+  "herovideo/44",
+  "herovideo/45",
+  "herovideo/46",
+  "herovideo/47",
+  "herovideo/48",
+  "herovideo/49",
+  "herovideo/5",
+  "herovideo/50",
+  "herovideo/51",
+  "herovideo/52",
+  "herovideo/53",
+  "herovideo/54",
+  "herovideo/55",
+  "herovideo/56",
+  "herovideo/57",
+  "herovideo/58",
+  "herovideo/59",
+  "herovideo/6",
+  "herovideo/60",
+  "herovideo/61",
+  "herovideo/62",
+  "herovideo/63",
+  "herovideo/64",
+  "herovideo/65",
+  "herovideo/66",
+  "herovideo/67",
+  "herovideo/68",
+  "herovideo/69",
+  "herovideo/7",
+  "herovideo/70",
+  "herovideo/71",
+  "herovideo/8",
+  "herovideo/9"
+ ]
+}
