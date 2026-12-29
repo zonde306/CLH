@@ -1,0 +1,446 @@
+{
+ "root": {
+  "3": {
+   "table": "SysHeroData",
+   "cls": "SysHero"
+  },
+  "20": {
+   "table": "SysAvatarData",
+   "cls": "SysAvatar"
+  },
+  "24": {
+   "table": "SysDialogData",
+   "cls": "SysDialog"
+  },
+  "25": {
+   "table": "SysDialogGroupData",
+   "cls": "SysDialogGroup"
+  },
+  "49": {
+   "table": "SysTaskSerialData",
+   "cls": "SysTaskSerial"
+  },
+  "81": {
+   "table": "SysFactionData",
+   "cls": "SysFaction"
+  },
+  "92": {
+   "table": "SysWordData",
+   "cls": "SysWord"
+  },
+  "93": {
+   "table": "SysWordGroupData",
+   "cls": "SysWordGroup"
+  }
+ },
+ "classes": {
+  "SysHero": {
+   "1": {
+    "n": "HeroID",
+    "t": "int"
+   },
+   "2": {
+    "n": "SeasonID",
+    "t": "int"
+   },
+   "3": {
+    "n": "TribeID",
+    "t": "int"
+   },
+   "4": {
+    "n": "CareerList",
+    "t": "string"
+   },
+   "5": {
+    "n": "AvatarID",
+    "t": "int"
+   },
+   "6": {
+    "n": "ArmFits",
+    "t": "string"
+   },
+   "7": {
+    "n": "Quality",
+    "t": "int"
+   },
+   "8": {
+    "n": "Strength",
+    "t": "double"
+   },
+   "9": {
+    "n": "Chief",
+    "t": "double"
+   },
+   "10": {
+    "n": "Strategy",
+    "t": "double"
+   },
+   "11": {
+    "n": "Speed",
+    "t": "double"
+   },
+   "12": {
+    "n": "Politics",
+    "t": "double"
+   },
+   "13": {
+    "n": "StrengthLv",
+    "t": "double"
+   },
+   "14": {
+    "n": "ChiefLv",
+    "t": "double"
+   },
+   "15": {
+    "n": "StrategyLv",
+    "t": "double"
+   },
+   "16": {
+    "n": "SpeedLv",
+    "t": "double"
+   },
+   "17": {
+    "n": "PoliticsLv",
+    "t": "double"
+   },
+   "18": {
+    "n": "Weight",
+    "t": "int"
+   },
+   "19": {
+    "n": "DestroySkills",
+    "t": "int"
+   },
+   "20": {
+    "n": "Enabled",
+    "t": "int"
+   },
+   "21": {
+    "n": "OrderBy",
+    "t": "int"
+   },
+   "22": {
+    "n": "Info",
+    "t": "string"
+   },
+   "23": {
+    "n": "Recommend",
+    "t": "string"
+   },
+   "24": {
+    "n": "RecommendSkill",
+    "t": "string"
+   },
+   "25": {
+    "n": "SeasonW",
+    "t": "int"
+   },
+   "26": {
+    "n": "WordGroupID",
+    "t": "int"
+   },
+   "27": {
+    "n": "Hex",
+    "t": "int"
+   },
+   "28": {
+    "n": "SpecialWordID",
+    "t": "string"
+   },
+   "29": {
+    "n": "IsFeedCard",
+    "t": "int"
+   },
+   "30": {
+    "n": "MutexHero",
+    "t": "string"
+   },
+   "31": {
+    "n": "VoiceID",
+    "t": "int"
+   },
+   "32": {
+    "n": "DetailBG",
+    "t": "int"
+   },
+   "33": {
+    "n": "ComboFate",
+    "t": "int[]"
+   },
+   "34": {
+    "n": "Sound",
+    "t": "int[]"
+   }
+  },
+  "SysAvatar": {
+   "1": {
+    "n": "AvatarID",
+    "t": "int"
+   },
+   "2": {
+    "n": "Icon",
+    "t": "int"
+   },
+   "3": {
+    "n": "Skeleton",
+    "t": "int[]"
+   },
+   "4": {
+    "n": "SkeletonFemale",
+    "t": "int[]"
+   },
+   "5": {
+    "n": "Quality",
+    "t": "int"
+   },
+   "6": {
+    "n": "Weight",
+    "t": "int"
+   },
+   "7": {
+    "n": "CanUse",
+    "t": "int"
+   },
+   "8": {
+    "n": "Order",
+    "t": "int"
+   },
+   "9": {
+    "n": "SkeletonSpeed",
+    "t": "double"
+   }
+  },
+  "SysDialog": {
+   "1": {
+    "n": "DialogID",
+    "t": "int"
+   },
+   "2": {
+    "n": "DialogGroupID",
+    "t": "int"
+   },
+   "3": {
+    "n": "Params",
+    "t": "string"
+   },
+   "4": {
+    "n": "Action",
+    "t": "string"
+   },
+   "5": {
+    "n": "NPCID",
+    "t": "int"
+   },
+   "6": {
+    "n": "Pos",
+    "t": "int"
+   },
+   "7": {
+    "n": "Audio",
+    "t": "string"
+   },
+   "8": {
+    "n": "Bg",
+    "t": "string"
+   },
+   "9": {
+    "n": "SNPCID",
+    "t": "int"
+   },
+   "10": {
+    "n": "FactionID",
+    "t": "int"
+   },
+   "11": {
+    "n": "FaceID",
+    "t": "int"
+   }
+  },
+  "SysDialogGroup": {
+   "1": {
+    "n": "DialogGroupID",
+    "t": "int"
+   },
+   "2": {
+    "n": "Type",
+    "t": "string"
+   },
+   "3": {
+    "n": "List",
+    "t": "string"
+   },
+   "4": {
+    "n": "JPList",
+    "t": "string"
+   },
+   "5": {
+    "n": "VideoId",
+    "t": "int"
+   }
+  },
+  "SysTaskSerial": {
+   "1": {
+    "n": "TaskSerialID",
+    "t": "int"
+   },
+   "2": {
+    "n": "SeasonW",
+    "t": "int"
+   },
+   "3": {
+    "n": "Num",
+    "t": "int"
+   },
+   "4": {
+    "n": "Award",
+    "t": "string"
+   },
+   "5": {
+    "n": "OrderID",
+    "t": "int"
+   },
+   "6": {
+    "n": "Trigger",
+    "t": "string"
+   },
+   "7": {
+    "n": "StoryDialog",
+    "t": "string"
+   },
+   "8": {
+    "n": "Desc",
+    "t": "string"
+   },
+   "9": {
+    "n": "Enabled",
+    "t": "int"
+   },
+   "10": {
+    "n": "RecycleTime",
+    "t": "int"
+   },
+   "11": {
+    "n": "RecycleMode",
+    "t": "string"
+   }
+  },
+  "SysFaction": {
+   "1": {
+    "n": "FactionID",
+    "t": "int"
+   },
+   "2": {
+    "n": "Name",
+    "t": "string"
+   },
+   "3": {
+    "n": "JPName",
+    "t": "string"
+   },
+   "4": {
+    "n": "TopLimit",
+    "t": "int"
+   },
+   "5": {
+    "n": "Status",
+    "t": "int"
+   },
+   "6": {
+    "n": "CityID",
+    "t": "int"
+   },
+   "7": {
+    "n": "Enabled",
+    "t": "int"
+   },
+   "8": {
+    "n": "Rate",
+    "t": "string"
+   },
+   "9": {
+    "n": "TypeRate",
+    "t": "string"
+   },
+   "10": {
+    "n": "Notice",
+    "t": "string"
+   },
+   "11": {
+    "n": "FactionStr",
+    "t": "string"
+   },
+   "12": {
+    "n": "Duty",
+    "t": "int[]"
+   },
+   "13": {
+    "n": "SiegeGate",
+    "t": "int[]"
+   },
+   "14": {
+    "n": "IsSystem",
+    "t": "int"
+   },
+   "15": {
+    "n": "ChiefID",
+    "t": "int"
+   },
+   "16": {
+    "n": "Color",
+    "t": "string"
+   },
+   "17": {
+    "n": "StoryGroupID",
+    "t": "string"
+   },
+   "18": {
+    "n": "UnionID",
+    "t": "int"
+   },
+   "19": {
+    "n": "Hero",
+    "t": "string"
+   },
+   "20": {
+    "n": "Color2",
+    "t": "string"
+   },
+   "21": {
+    "n": "MilitaryID",
+    "t": "int"
+   }
+  },
+  "SysWord": {
+   "1": {
+    "n": "WordID",
+    "t": "int"
+   }
+  },
+  "SysWordGroup": {
+   "1": {
+    "n": "WordGroupID",
+    "t": "int"
+   },
+   "2": {
+    "n": "Victory",
+    "t": "int"
+   },
+   "3": {
+    "n": "Defeat",
+    "t": "int"
+   },
+   "4": {
+    "n": "Fail",
+    "t": "int"
+   },
+   "5": {
+    "n": "Normal",
+    "t": "string"
+   },
+   "6": {
+    "n": "CV",
+    "t": "string"
+   }
+  }
+ }
+}
