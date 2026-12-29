@@ -1,0 +1,148 @@
+.sp-player-status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgba(12, 14, 22, 0.78);
+  color: #f4f2ee;
+  font-size: 13px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#role-portrait-motion,
+#role-portrait-motion.portrait-motion {
+  position: absolute;
+  inset: 0 0 34px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  background: radial-gradient(circle at 50% 30%, #2d2b42, #141420);
+  overflow: hidden;
+}
+
+#inline-motion-stage,
+#motion-stage {
+  position: relative;
+  min-height: 380px;
+  height: min(62dvh, 640px);
+  background: radial-gradient(circle at 50% 30%, #2d2b42, #141420);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#motion-stage {
+  min-height: 420px;
+  height: min(72dvh, 820px);
+}
+
+#story-dialog[data-story-engine="thesinphantom"] {
+  width: min(1240px, calc(100% - 26px));
+}
+
+.sp-adv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  background: #0b0c12;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sp-adv-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 340px;
+  max-height: 76dvh;
+  background: radial-gradient(circle at 50% 30%, #1d1e2e, #050609);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.sp-adv-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.sp-adv-hud {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  z-index: 6;
+  max-width: 60%;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(10, 12, 20, 0.65);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.sp-adv-dialogue {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 2.5%;
+  z-index: 5;
+  padding: 12px 20px 14px;
+  border-radius: 10px;
+  background: rgba(12, 14, 24, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f2ee;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.sp-adv-speaker {
+  font-weight: 700;
+  font-size: clamp(15px, 1.6vw, 20px);
+  color: #f3c96b;
+  margin-bottom: 4px;
+}
+
+.sp-adv-text {
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  min-height: 2.2em;
+}
+
+.sp-adv-hint {
+  text-align: right;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 2px;
+}
+
+.sp-adv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px;
+  flex-wrap: wrap;
+}
+
+.sp-adv-jump {
+  flex: 1;
+  min-width: 180px;
+  background: #171925;
+  color: #eee;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
