@@ -1,0 +1,94 @@
+.yb-player-status {
+  position: absolute; inset: auto 0 12px 0; text-align: center;
+  font-size: 13px; color: var(--muted, #aaa); pointer-events: none; z-index: 5;
+}
+.yb-adv {
+  display: flex; flex-direction: column; gap: 10px; width: 100%;
+}
+.yb-adv-stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  min-height: 380px; max-height: 78vh;
+  background: #0d0f16; border-radius: 10px; overflow: hidden;
+  outline: none; cursor: pointer; user-select: none;
+}
+.yb-adv-stage:focus-visible { box-shadow: 0 0 0 2px #8fb8ff; }
+.yb-adv-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 1; transition: opacity .2s ease;
+}
+.yb-adv-canvas { pointer-events: none; }
+.yb-adv-flash {
+  position: absolute; inset: 0; background: #fff; z-index: 6;
+  pointer-events: none; transition: opacity .25s ease;
+}
+.yb-dream .yb-adv-stage { box-shadow: inset 0 0 90px rgba(80, 120, 255, .35); }
+.yb-adv-dialogue {
+  position: absolute; left: 4%; right: 4%; bottom: 3%; z-index: 5;
+  padding: 14px 22px 18px; border-radius: 10px;
+  background: rgba(12, 14, 22, 0.82); border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px); color: #f4f5fa; cursor: pointer;
+  min-height: 96px; pointer-events: auto;
+}
+.yb-dialog-hidden .yb-adv-dialogue { opacity: 0; pointer-events: none; }
+.yb-adv-speaker {
+  font-weight: 700; font-size: 16px; color: #ffd58a; margin-bottom: 6px; min-height: 20px;
+}
+.yb-adv-text {
+  font-size: 17px; line-height: 1.65; letter-spacing: .02em;
+  white-space: pre-wrap; word-break: break-word;
+}
+.yb-adv-next-hint {
+  position: absolute; right: 16px; bottom: 8px; font-size: 12px; color: rgba(255, 255, 255, .55);
+}
+.yb-chapter-card .yb-adv-dialogue {
+  left: 18%; right: 18%; bottom: 36%; background: rgba(10, 12, 20, 0.78); text-align: center;
+}
+.yb-chapter-card .yb-adv-speaker { display: none; }
+.yb-chapter-card .yb-adv-text { font-size: 24px; font-weight: 700; color: #ffe3a3; }
+.yb-adv-branches {
+  position: absolute; inset: 0; z-index: 8;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: rgba(8, 10, 18, 0.55); cursor: default;
+}
+.yb-adv-branches[hidden] { display: none; }
+.yb-adv-branch-title { font-size: 20px; font-weight: 700; color: #ffe3a3; margin-bottom: 6px; }
+.yb-branch-button {
+  min-width: min(440px, 80%); padding: 13px 26px; border-radius: 999px;
+  border: 1px solid rgba(255, 215, 140, .55); background: rgba(28, 30, 46, .92);
+  color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.yb-branch-button:hover { background: rgba(76, 56, 92, .96); transform: translateY(-1px); }
+.yb-adv-status {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 9;
+  background: rgba(10, 12, 20, .85); color: #ffe3a3; padding: 6px 14px;
+  border-radius: 999px; font-size: 13px; pointer-events: none; max-width: 90%;
+}
+.yb-adv-end-banner {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: 10px; padding: 10px 18px;
+  background: rgba(20, 22, 34, .95); border: 1px solid rgba(255, 213, 138, .4);
+  border-radius: 10px; color: #fff; cursor: default;
+}
+.yb-adv-end-banner[hidden] { display: none; }
+.yb-adv-backlog {
+  position: absolute; inset: 5% 8%; z-index: 11;
+  background: rgba(12, 14, 24, .94); border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 12px; padding: 16px 20px; overflow-y: auto; cursor: default;
+  color: #eee; font-size: 14px; line-height: 1.6;
+}
+.yb-adv-backlog[hidden] { display: none; }
+.yb-adv-backlog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 700; }
+.yb-adv-log-line { padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, .06); cursor: pointer; }
+.yb-adv-log-line:hover { background: rgba(255, 255, 255, .06); }
+.yb-adv-log-speaker { color: #ffd58a; font-weight: 600; margin-right: 4px; }
+.yb-adv-toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.yb-adv-toolbar button, .yb-adv-jump {
+  padding: 7px 14px; border-radius: 7px; font-size: 13px;
+  border: 1px solid rgba(255, 255, 255, .16); background: var(--panel-2, #22263a);
+  color: var(--text, #eee); cursor: pointer;
+}
+.yb-adv-toolbar button[aria-pressed="true"] { background: #54458a; border-color: #9e86ff; }
+.yb-adv-jump { max-width: 360px; }
+.yb-adv-pos { margin-left: auto; font-variant-numeric: tabular-nums; opacity: .8; font-size: 13px; }
