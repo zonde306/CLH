@@ -1,0 +1,206 @@
+#ejr-reader {
+  width: 100%;
+}
+#ejr-reader .ejr-story-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: min(80vh, 900px);
+  min-height: 540px;
+  background: #0e0d14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  color: #f5f0fa;
+}
+#ejr-reader:fullscreen .ejr-story-wrap,
+#ejr-reader .ejr-story-wrap:fullscreen {
+  height: 100vh;
+  min-height: 100vh;
+  border-radius: 0;
+  border: 0;
+}
+#ejr-reader .ejr-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+  overflow: hidden;
+  background: #07070b;
+  cursor: pointer;
+}
+#ejr-reader .ejr-bg-empty {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, #2d2238 0%, #12101b 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+#ejr-reader .ejr-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+#ejr-reader .ejr-camera {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: 50% 50%;
+  transition: transform 0.45s ease;
+  pointer-events: none;
+}
+#ejr-reader .ejr-actors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#ejr-reader .ejr-actors canvas {
+  position: absolute;
+  inset: 0;
+}
+#ejr-reader .ejr-stage-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 4;
+  pointer-events: none;
+}
+#ejr-reader .ejr-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(22, 16, 30, 0.72);
+  color: #f3c5de;
+  backdrop-filter: blur(6px);
+}
+#ejr-reader .ejr-anim-select {
+  pointer-events: auto;
+  max-width: 240px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(22, 16, 30, 0.82);
+  color: #f5f0fa;
+  font-size: 12px;
+}
+#ejr-reader .ejr-dialog {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 3;
+  min-height: 104px;
+  padding: 14px 22px 12px;
+  background: linear-gradient(180deg, rgba(22, 18, 32, 0.96), rgba(14, 12, 20, 0.98));
+  border-top: 1px solid rgba(232, 139, 180, 0.28);
+  cursor: pointer;
+  user-select: none;
+}
+#ejr-reader .ejr-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+#ejr-reader .ejr-speaker {
+  font-size: 17px;
+  font-weight: 700;
+  color: #f29ec8;
+}
+#ejr-reader .ejr-speaker.ejr-narration-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(245, 240, 250, 0.55);
+}
+#ejr-reader .ejr-replay-btn {
+  border: 1px solid rgba(242, 158, 200, 0.35);
+  background: rgba(242, 158, 200, 0.1);
+  color: #f6bedd;
+  border-radius: 8px;
+  font-size: 12px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+#ejr-reader .ejr-replay-btn:hover {
+  background: rgba(242, 158, 200, 0.22);
+}
+#ejr-reader .ejr-text {
+  font-size: 17px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #f7f3fc;
+}
+#ejr-reader .ejr-pos {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  opacity: 0.8;
+}
+#ejr-reader .ejr-backlog {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: rgba(12, 10, 18, 0.96);
+  backdrop-filter: blur(8px);
+  color: #f5f0fa;
+  padding: 14px 18px;
+}
+#ejr-reader .ejr-backlog[hidden] {
+  display: none;
+}
+#ejr-reader .ejr-backlog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+#ejr-reader .ejr-backlog-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#ejr-reader .ejr-backlog-item {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#ejr-reader .ejr-backlog-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+#ejr-reader .ejr-backlog-item.ejr-current {
+  border-color: rgba(242, 158, 200, 0.5);
+}
+#ejr-reader .ejr-backlog-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f29ec8;
+  margin-bottom: 2px;
+}
+#ejr-reader .ejr-backlog-text {
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
